@@ -59,19 +59,19 @@
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-emerald-200 text-emerald-700 text-xs font-bold shadow-sm">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>พร้อมให้บริการ</span>
+              <span>ພ້ອມໃຫ້ບໍລິການ/span>
             </span>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 to-rose-100 border border-pink-200 text-pink-700 text-xs font-bold">
-              <span>เปิด/แก้ไข/ถามได้ 👑 ✨</span>
+              <span> ເປີດຮ້ານ/ໍຕິດຕໍ່ສອບຖາມ 👑 ✨</span>
             </span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-980 tracking-tight">
             🎀 Pmellow.shop 🎀
           </h1>
 
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-            ศูนย์รวมแอปพรีเมียม แอปแต่งรูป และความบันเทิงครบวงจร ส่งไว ปลอดภัย มีรับประกันตลอดการใช้งาน 💖
+            ແຫຼ່ງລວມແອັບພຣີມຽມຄົບວົງຈອນ—ເຄື່ອງມືແຕ່ງຮູບ,ຄວາມບັນເທີງທຸກຮູບແບບ,ໄດ້ຮັບແອັບໄວ,ປອດໄພ ແລະ ພ້ອມກັບການຮັບປະກັນ! 💖 💖
           </p>
 
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
@@ -127,9 +127,10 @@
       </div>
 
       <div class="flex gap-2.5 pt-1">
-        <button id="confirm-order-btn" type="button" class="flex-1 py-3 rounded-2xl btn-teal text-white font-bold text-sm shadow-md transition-opacity hover:opacity-95">
-          ยืนยัน &amp; คัดลอกคำสั่งซื้อ
-        </button>
+        <a id="confirm-order-btn" href="https://wa.me/8562056581224" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md transition-colors text-center flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>ส่งคำสั่งซื้อผ่าน WhatsApp</span>
+        </a>
       </div>
     </div>
   </div>
@@ -188,37 +189,35 @@
         },
         {
           id: '#004',
-          badgeBg: 'bg-purple-50 text-purple-600 border-purple-200',
+          badgeBg: 'bg-pink-50 text-pink-600 border-pink-200',
           category: 'photo',
-          name: 'Canva Pro',
+          name: 'BeautyCam',
           artHtml: `
-            <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-violet-500 flex flex-col items-center justify-center text-white shadow-inner">
-              <span class="text-4xl font-black italic tracking-tight">Canva</span>
-              <span class="text-xs font-bold uppercase tracking-widest opacity-90 mt-1">Pro</span>
+            <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-pink-400 via-rose-400 to-pink-500 flex flex-col items-center justify-center text-white shadow-inner gap-1">
+              <span class="text-4xl font-black tracking-tight">BC</span>
+              <span class="text-xs font-bold tracking-wide opacity-95">BeautyCam</span>
             </div>
           `,
           packages: [
-            { label: '30 วัน', price: '₭29,000' },
-            { label: '90 วัน', price: '₭75,000' },
-            { label: '1 ปี', price: '₭189,000' }
+            { label: '1 วัน', price: '₭29,000' },
+            { label: '7 วัน', price: '₭55,000' },
           ]
         },
         {
           id: '#005',
-          badgeBg: 'bg-rose-50 text-rose-600 border-rose-200',
-          category: 'media',
-          name: 'YouTube Premium',
+          badgeBg: 'bg-purple-50 text-purple-600 border-purple-200',
+          category: 'photo',
+          name: 'Wink',
           artHtml: `
-            <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-red-500 to-rose-600 flex flex-col items-center justify-center text-white shadow-inner gap-1">
-              <div class="w-16 h-11 rounded-2xl bg-white/95 flex items-center justify-center">
-                <div class="w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-red-600 border-b-[8px] border-b-transparent ml-1"></div>
-              </div>
-              <span class="text-xs font-bold mt-1">No Ads • Music</span>
+            <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-fuchsia-400 via-purple-500 to-indigo-500 flex flex-col items-center justify-center text-white shadow-inner gap-1">
+              <span class="text-4xl font-black tracking-tight">Wink</span>
+              <span class="text-xs font-bold tracking-wide opacity-90">AI Video &amp; Photo</span>
             </div>
           `,
           packages: [
-            { label: '30 วัน (เมลร้าน)', price: '₭35,000' },
-            { label: '30 วัน (เมลตัวเอง)', price: '₭45,000' }
+            { label: '1 วัน', price: '₭29,000' },
+            { label: '7 วัน', price: '₭55,000' },
+           
           ]
         }
       ];
@@ -275,6 +274,17 @@
         });
       }
 
+      const WHATSAPP_NUMBER = '8562056581224';
+
+      function updateWhatsAppLink() {
+        const btn = document.getElementById('confirm-order-btn');
+        if (!selectedProduct) return;
+        const pkg = selectedProduct.packages[selectedPackageIdx];
+        const contact = document.getElementById('customer-contact').value.trim() || 'ไม่ระบุ';
+        const message = `สวัสดีครับ/ค่ะ สั่งซื้อ ${selectedProduct.name} (${selectedProduct.id})\nแพ็กเกจ: ${pkg.label} (${pkg.price})\nช่องทางติดต่อ: ${contact}`;
+        btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
       function openOrderModal(productId) {
         selectedProduct = PRODUCTS.find(p => p.id === productId);
         if (!selectedProduct) return;
@@ -282,6 +292,7 @@
 
         document.getElementById('modal-product-title').textContent = `สั่งซื้อ ${selectedProduct.name} (${selectedProduct.id})`;
         renderModalPackages();
+        updateWhatsAppLink();
 
         const modal = document.getElementById('order-modal');
         modal.classList.remove('hidden');
@@ -304,6 +315,7 @@
           btn.addEventListener('click', () => {
             selectedPackageIdx = Number(btn.getAttribute('data-pkg-idx'));
             renderModalPackages();
+            updateWhatsAppLink();
           });
         });
       }
@@ -315,25 +327,11 @@
       }
 
       document.getElementById('close-modal-btn').addEventListener('click', closeOrderModal);
+      document.getElementById('customer-contact').addEventListener('input', updateWhatsAppLink);
 
       document.getElementById('confirm-order-btn').addEventListener('click', () => {
-        if (!selectedProduct) return;
-        const pkg = selectedProduct.packages[selectedPackageIdx];
-        const contact = document.getElementById('customer-contact').value.trim() || 'ไม่ระบุ';
-        const summary = `สั่งซื้อ ${selectedProduct.name} (${selectedProduct.id}) | แพ็กเกจ: ${pkg.label} ${pkg.price} | ติดต่อ: ${contact}`;
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(summary).catch(() => {});
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = summary;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          ta.remove();
-        }
-
-        showToast('คัดลอกคำสั่งซื้อแล้ว! ส่งให้แอดมินได้เลย 💖');
+        updateWhatsAppLink();
+        showToast('กำลังเปิดแชท WhatsApp เพื่อส่งคำสั่งซื้อ...');
         closeOrderModal();
       });
 
