@@ -62,7 +62,7 @@
               <span>ພ້ອມໃຫ້ບໍລິການ/span>
             </span>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 to-rose-100 border border-pink-200 text-pink-700 text-xs font-bold">
-              <span> ເປີດຮ້ານ/ໍຕິດຕໍ່ສອບຖາມ 👑 ✨</span>
+              <span> ເປີດຮ້ານ/ຕິດຕໍ່ສອບຖາມ 👑 ✨ </span>
             </span>
           </div>
 
@@ -76,13 +76,15 @@
 
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-teal-200 text-slate-700 text-xs font-semibold shadow-sm">
-              <span>⚡ ส่งไวตามคิว</span>
+              <span>⚡ສົ່ງໄວຕາມຄິວ ✅</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-teal-200 text-slate-700 text-xs font-semibold shadow-sm">
-              <span>🛡️ รับประกันตลอดอายุ</span>
+              <span>🛡️💞ຮັບປະກັນອາຍຸການໃຊ້ງານ👌🏻🔥</span>
             </span>
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-pink-200 text-slate-700 text-xs font-semibold shadow-sm">
-              <span>💬 แอดมินดูแลตลอด</span>
+              <span>💬ແອັດມິນດູແລຕະຫຼອດ
+		</span><span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-pink-200 text-slate-700 text-xs font-semibold shadow-sm">
+              <span> 💯+8562056581224
             </span>
           </div>
         </div>
@@ -92,13 +94,13 @@
     <!-- Category Filter Tabs -->
     <section class="flex flex-wrap items-center justify-center gap-2.5">
       <button type="button" data-cat="all" class="cat-tab px-5 py-2.5 rounded-full text-sm font-bold btn-teal text-white shadow-md transition-all">
-        ทั้งหมด (5)
+        ສິນຄ້າທັງໝົດ (5)
       </button>
       <button type="button" data-cat="photo" class="cat-tab px-5 py-2.5 rounded-full text-sm font-bold bg-white/90 hover:bg-white text-slate-700 border border-teal-200 shadow-sm transition-all">
-        📸 แต่งรูป &amp; วิดีโอ
+        📸 ແອັບແຕ່ງຮູບ &amp; ວິດີໂອ
       </button>
       <button type="button" data-cat="media" class="cat-tab px-5 py-2.5 rounded-full text-sm font-bold bg-white/90 hover:bg-white text-slate-700 border border-teal-200 shadow-sm transition-all">
-        🎬 ดูหนัง &amp; เรียน
+        🎬 ເບິ້ງໜັງ &amp; ຮຽນ
       </button>
     </section>
 
@@ -150,9 +152,9 @@
             </div>
           `,
           packages: [
-            { label: '1 วัน', price: '₭15,000' },
-            { label: '5 วัน', price: '₭19,000' },
-            { label: '7 วัน', price: '₭25,000' }
+            { label: '1 ມື້', price: '₭15,000' },
+            { label: '5 ມື້', price: '₭19,000' },
+            { label: '7 ມື້', price: '₭25,000' }
           ]
         },
         {
@@ -166,9 +168,9 @@
             </div>
           `,
           packages: [
-            { label: '1 วัน', price: '₭10,000' },
-            { label: '7 วัน', price: '₭35,000' },
-            { label: '30 วัน', price: '₭85,000' }
+            { label: '1 ມື້', price: '₭10,000' },
+            { label: '7 ມື້', price: '₭35,000' },
+            { label: '30 ມື້', price: '₭85,000' }
           ]
         },
         {
@@ -183,8 +185,8 @@
             </div>
           `,
           packages: [
-            { label: 'Super 30 วัน', price: '₭45,000' },
-            { label: 'Max 30 วัน', price: '₭85,000' }
+            { label: 'Super 30 ມື້', price: '₭45,000' },
+            { label: 'Max 30 ມື້', price: '₭85,000' }
           ]
         },
         {
@@ -199,8 +201,8 @@
             </div>
           `,
           packages: [
-            { label: '1 วัน', price: '₭29,000' },
-            { label: '7 วัน', price: '₭55,000' },
+            { label: '1 ມື້', price: '₭29,000' },
+            { label: '7 ມື້', price: '₭55,000' },
           ]
         },
         {
@@ -215,8 +217,8 @@
             </div>
           `,
           packages: [
-            { label: '1 วัน', price: '₭29,000' },
-            { label: '7 วัน', price: '₭55,000' },
+            { label: '1 ມື້', price: '₭29,000' },
+            { label: '7 ມື້', price: '₭55,000' },
            
           ]
         }
@@ -280,8 +282,8 @@
         const btn = document.getElementById('confirm-order-btn');
         if (!selectedProduct) return;
         const pkg = selectedProduct.packages[selectedPackageIdx];
-        const contact = document.getElementById('customer-contact').value.trim() || 'ไม่ระบุ';
-        const message = `สวัสดีครับ/ค่ะ สั่งซื้อ ${selectedProduct.name} (${selectedProduct.id})\nแพ็กเกจ: ${pkg.label} (${pkg.price})\nช่องทางติดต่อ: ${contact}`;
+        const contact = document.getElementById('customer-contact').value.trim() || 'Whatsapp';
+        const message = `ສະບາຍດີ, ຂ້ອຍຢາກສັ່ງຊື້ສິນຄ້າ♥✨. ${selectedProduct.name} (${selectedProduct.id})\nສິນຄ້າ: ${pkg.label} (${pkg.price})🌟\nເບີໂທລູກຄ້າ: ${contact}`;
         btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       }
 
