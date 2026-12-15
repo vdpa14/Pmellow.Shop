@@ -1126,11 +1126,11 @@ function playSongAtIndex(idx){
 }
 if(audio){
   audio.addEventListener("ended",()=>{if(!userPausedMusic)playSongAtIndex(currentSongIndex+1)});
-  audio.addEventListener("error",()=>{if(musicPlaying&&!userPausedMusic)setTimeout(()=>playSongAtIndex(currentSongIndex+1),300)});
+  audio.addEventListener("error",()=>{if(musicPlaying&&!userPausedMusic)setTimeout(()=>playSongAtIndex(currentSongIndex),300)});
 }
 function toggleMusic(e){
   if(e)e.stopPropagation();if(!audio)return;
-  if(!musicPlaying){userPausedMusic=false;if(!audio.src)playSongAtIndex(currentSongIndex);else{audio.volume=.35;audio.play().then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>showToast("ແຕະອີກຄັ້ງເພື່ອເປີດເພງ 🎶"))}}
+  if(!musicPlaying){userPausedMusic=false;if(!audio.src)playSongAtIndex(currentSongIndex);else{audio.volume=.25;audio.play().then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>showToast("ແຕະອີກຄັ້ງເພື່ອເປີດເພງ 🎶"))}}
   else{userPausedMusic=true;audio.pause();musicPlaying=false;updateMusicButtonUI()}
 }
 function initAutoStartPlaylist(){
