@@ -157,7 +157,7 @@
     }
 
     /* ==========================================
-       Fast Entry Splash Loader (~1.6s Total)
+       Fast Entry Splash Loader (~1.4s Total)
        ========================================== */
     .entry-loader {
       position: fixed;
@@ -285,7 +285,7 @@
     }
 
     /* ==========================================
-       Full-Screen Background Video + Crisp Anime / Pixel Sky Vibe
+       Full-Screen Background Video + Smooth Slow Playback (-3%)
        ========================================== */
     .bg-video-wrap {
       position: fixed;
@@ -312,11 +312,14 @@
       min-height: 100%;
       width: 100%;
       height: 100%;
-      transform: translate(-50%, -50%) scale(1.03);
+      transform: translate3d(-50%, -50%, 0) scale(1.03);
+      -webkit-transform: translate3d(-50%, -50%, 0) scale(1.03);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       object-fit: cover;
       filter: blur(2px) brightness(1.08) contrast(1.08) saturate(1.38);
       -webkit-filter: blur(2px) brightness(1.08) contrast(1.08) saturate(1.38);
-      will-change: transform, filter;
+      will-change: transform;
     }
 
     [data-theme="dark"] .bg-video-wrap video {
@@ -369,10 +372,7 @@
       );
     }
 
-    /* ==========================================
-       BACKMOST LAYER (z-index: 0): Page-Wide Line-Art & Chibi Cat Watermarks
-       Strictly non-interactive and separated behind all UI cards
-       ========================================== */
+    /* Backmost Theme Chibi Cat & Paw Line-Art Layer (Never Blocks Text) */
     .backmost-theme-cats-layer {
       position: fixed;
       inset: 0;
@@ -383,64 +383,12 @@
       pointer-events: none;
       user-select: none;
       overflow: hidden;
+      opacity: 0.36;
+      transition: opacity 0.3s ease;
     }
 
-    .bg-lineart-cat {
-      position: absolute;
-      opacity: 0.28;
-      filter: drop-shadow(0 4px 10px rgba(255, 122, 162, 0.2));
-      animation: catGentleFloat 6s ease-in-out infinite alternate;
-    }
-
-    [data-theme="dark"] .bg-lineart-cat {
-      opacity: 0.22;
-    }
-
-    .bg-lineart-cat.cat-pos-1 {
-      top: 12%;
-      left: 3%;
-      width: 112px;
-      transform: rotate(-8deg);
-    }
-
-    .bg-lineart-cat.cat-pos-2 {
-      top: 22%;
-      right: 3%;
-      width: 118px;
-      transform: rotate(9deg);
-      animation-delay: -2s;
-    }
-
-    .bg-lineart-cat.cat-pos-3 {
-      bottom: 14%;
-      left: 4%;
-      width: 104px;
-      transform: rotate(6deg);
-      animation-delay: -3.5s;
-    }
-
-    .bg-lineart-cat.cat-pos-4 {
-      bottom: 16%;
-      right: 4%;
-      width: 108px;
-      transform: rotate(-7deg);
-      animation-delay: -1.5s;
-    }
-
-    @keyframes catGentleFloat {
-      0% { transform: translateY(0px) rotate(-4deg); }
-      100% { transform: translateY(-9px) rotate(4deg); }
-    }
-
-    @media (max-width: 640px) {
-      .bg-lineart-cat {
-        width: 78px !important;
-        opacity: 0.22;
-      }
-      .bg-lineart-cat.cat-pos-1 { top: 10%; left: -8px; }
-      .bg-lineart-cat.cat-pos-2 { top: 28%; right: -8px; }
-      .bg-lineart-cat.cat-pos-3 { bottom: 13%; left: -6px; }
-      .bg-lineart-cat.cat-pos-4 { bottom: 15%; right: -6px; }
+    [data-theme="dark"] .backmost-theme-cats-layer {
+      opacity: 0.26;
     }
 
     /* Soft Pastel Ambient Bokeh Dots Behind Cards */
@@ -751,8 +699,7 @@
     }
 
     /* ==========================================
-       Full-Width Parallel Neon Welcome Sign
-       With Dedicated Backmost Chibi & Line-Art Cat Layer (z-index: 0)
+       Full-Width Parallel Neon Welcome Sign + Backmost Chibi Cat Layer
        ========================================== */
     .hero-card {
       position: relative;
@@ -812,8 +759,8 @@
       overflow: hidden;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.94) 0%,
-        rgba(255, 244, 249, 0.92) 100%
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 244, 249, 0.94) 100%
       );
       border: 2px solid rgba(255, 143, 177, 0.85);
       border-radius: 24px;
@@ -828,8 +775,8 @@
     [data-theme="dark"] .hero-inner-layer {
       background: linear-gradient(
         180deg,
-        rgba(44, 27, 40, 0.94) 0%,
-        rgba(33, 20, 30, 0.92) 100%
+        rgba(44, 27, 40, 0.95) 0%,
+        rgba(33, 20, 30, 0.94) 100%
       );
       border-color: rgba(255, 143, 177, 0.55);
       box-shadow:
@@ -837,7 +784,7 @@
         inset 0 0 18px rgba(255, 133, 173, 0.25);
     }
 
-    /* Layer 0 (Backmost inside Welcome Frame): Chibi & Line-Art Cat Illustrations */
+    /* Separate Backmost Layer Inside Welcome Frame (z-index: 0, never covers text) */
     .welcome-chibi-bg-layer {
       position: absolute;
       inset: 0;
@@ -845,87 +792,23 @@
       pointer-events: none;
       user-select: none;
       overflow: hidden;
+      opacity: 0.28;
     }
 
-    .welcome-cat-art {
-      position: absolute;
-      pointer-events: none;
+    [data-theme="dark"] .welcome-chibi-bg-layer {
+      opacity: 0.22;
     }
 
-    /* Top-Left Peeking Chibi Cat */
-    .welcome-cat-tl {
-      top: -6px;
-      left: 6px;
-      width: 92px;
-      height: 82px;
-      opacity: 0.42;
-      animation: catPeekBob 3.4s ease-in-out infinite alternate;
+    .welcome-chibi-bg-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    /* Top-Right Peeking Chibi Cat with Ribbon */
-    .welcome-cat-tr {
-      top: -6px;
-      right: 6px;
-      width: 92px;
-      height: 82px;
-      opacity: 0.42;
-      animation: catPeekBob 3.8s ease-in-out infinite alternate-reverse;
-    }
-
-    /* Bottom-Left Delicate Line-Art Cat & Paw Prints */
-    .welcome-cat-bl {
-      bottom: -8px;
-      left: 10px;
-      width: 86px;
-      height: 76px;
-      opacity: 0.34;
-    }
-
-    /* Bottom-Right Delicate Line-Art Cat & Paw Prints */
-    .welcome-cat-br {
-      bottom: -8px;
-      right: 10px;
-      width: 86px;
-      height: 76px;
-      opacity: 0.34;
-    }
-
-    [data-theme="dark"] .welcome-cat-tl,
-    [data-theme="dark"] .welcome-cat-tr {
-      opacity: 0.32;
-    }
-
-    [data-theme="dark"] .welcome-cat-bl,
-    [data-theme="dark"] .welcome-cat-br {
-      opacity: 0.26;
-    }
-
-    @keyframes catPeekBob {
-      0% { transform: translateY(0px) rotate(-2deg); }
-      100% { transform: translateY(4px) rotate(2deg); }
-    }
-
-    @media (max-width: 560px) {
-      .welcome-cat-tl, .welcome-cat-tr {
-        width: 68px;
-        height: 60px;
-        opacity: 0.34;
-      }
-      .welcome-cat-bl, .welcome-cat-br {
-        width: 64px;
-        height: 56px;
-        opacity: 0.26;
-      }
-    }
-
-    /* Layer 1 (Frosted Shield): Keeps text razor-sharp and never obscured */
-    .welcome-frosted-shield {
+    /* Foreground Text Content Layer Above Chibi Cats (z-index: 2) */
+    .hero-content-layer {
       position: relative;
       z-index: 2;
-      border-radius: 18px;
-      padding: 2px 4px;
-      backdrop-filter: blur(1.5px);
-      -webkit-backdrop-filter: blur(1.5px);
     }
 
     .hero-top {
@@ -1096,11 +979,15 @@
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.68;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.58);
+      border-radius: 18px;
+      padding: 8px 12px;
     }
 
     [data-theme="dark"] .hero-note {
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      text-shadow: none;
+      background: rgba(34, 21, 31, 0.58);
     }
 
     /* Section Title */
@@ -1564,13 +1451,11 @@
       flex-shrink: 0;
     }
 
-    /* ==========================================
-       Multi-Step Contact Admin Modals (Popup 1 -> Loading -> Popup 2)
-       ========================================== */
+    /* Contact Admin Choice Modal */
     .admin-card {
       background: var(--surface);
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       border-radius: 32px;
       border: 2.5px solid var(--pink-main);
       box-shadow: var(--shadow);
@@ -1578,12 +1463,12 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: popIn 0.2s ease;
     }
 
     @keyframes popIn {
-      from { transform: scale(0.9) translateY(10px); opacity: 0; }
-      to { transform: scale(1) translateY(0); opacity: 1; }
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
 
     .admin-card-head {
@@ -1621,11 +1506,7 @@
       gap: 12px;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .admin-choice-btn:hover {
-      transform: translateY(-2px);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
     .admin-choice-btn:active {
@@ -1689,85 +1570,6 @@
       background: linear-gradient(135deg, #163a30 0%, #1d4d3f 100%);
       border-color: #34d399;
       color: #a7f3d0;
-    }
-
-    .admin-line {
-      background: linear-gradient(135deg, #ecfccb 0%, #d9f99d 100%);
-      border-color: #84cc16;
-      color: #365314;
-      box-shadow: 0 5px 14px rgba(132, 204, 22, 0.2);
-    }
-
-    [data-theme="dark"] .admin-line {
-      background: linear-gradient(135deg, #1f3618 0%, #2a4720 100%);
-      border-color: #84cc16;
-      color: #d9f99d;
-    }
-
-    /* Popup 2: Final Contact Channel Confirmation Box */
-    .admin-confirm-box {
-      background: linear-gradient(135deg, #fff0f6 0%, #f3e8ff 50%, #ecfdf5 100%);
-      border: 2px solid var(--pink-border);
-      border-radius: 24px;
-      padding: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    [data-theme="dark"] .admin-confirm-box {
-      background: linear-gradient(135deg, #381f31 0%, #2b1a3d 50%, #17382f 100%);
-    }
-
-    .admin-confirm-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--mint-soft);
-      color: var(--mint-dark);
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .admin-confirm-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--pink-dark);
-    }
-
-    .admin-confirm-detail {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-main);
-      background: var(--surface);
-      border: 1.5px dashed var(--pink-main);
-      padding: 8px 14px;
-      border-radius: 16px;
-      width: 100%;
-    }
-
-    /* Chibi Cat Loader Inside Intermediate Loading Overlay */
-    .chibi-loader-avatar {
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffe4ee, #e9d5ff);
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 6px 16px rgba(255, 122, 162, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: mascotBounce 0.75s ease-in-out infinite alternate;
-    }
-
-    .chibi-loader-avatar svg {
-      width: 54px;
-      height: 54px;
     }
 
     /* Floating Bottom-Right Cart Button */
@@ -2009,11 +1811,6 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
-      transition: transform 0.14s ease;
-    }
-
-    .whatsapp-btn:active {
-      transform: scale(0.97);
     }
 
     .empty-cart {
@@ -2029,8 +1826,6 @@
       position: fixed;
       inset: 0;
       background: rgba(74, 53, 64, 0.62);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
       z-index: 80;
       display: none;
       align-items: center;
@@ -2048,7 +1843,7 @@
       border-radius: 28px;
       padding: 24px 28px;
       text-align: center;
-      max-width: 315px;
+      max-width: 310px;
       width: 100%;
       box-shadow: var(--shadow);
       animation: popIn 0.2s ease;
@@ -2069,7 +1864,7 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Progress Bar (~1.4s - 1.45s) */
+    /* Redirect Progress Bar */
     .wa-redirect-bar {
       width: 100%;
       height: 8px;
@@ -2248,7 +2043,7 @@
 </head>
 <body>
 
-  <!-- Fast Entry Splash Loading Screen (~1.6s) -->
+  <!-- Fast Entry Splash Loading Screen (~1.4s) -->
   <div class="entry-loader" id="entryLoader" aria-hidden="true">
     <div class="entry-loader-box">
       <div class="entry-ring-wrap">
@@ -2290,52 +2085,48 @@
 
   <!-- Full-Screen Looping Background Video + Crisp Anime / Pixel Sky Layer -->
   <div class="bg-video-wrap" aria-hidden="true">
-    <video id="promoVideo" autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="meitulogo.jpg">
+    <video id="promoVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="meitulogo.jpg">
       <source src="skyvideo.mp4" type="video/mp4">
     </video>
     <div class="bg-anime-pixel-layer"></div>
     <div class="bg-video-overlay"></div>
   </div>
 
-  <!-- BACKMOST LAYER (z-index: 0): Page-Wide Cartoon Line-Art & Chibi Cats -->
+  <!-- Backmost Chibi Cat & Paw Line-Art Theme Layer (z-index: 0, never blocks text) -->
   <div class="backmost-theme-cats-layer" aria-hidden="true">
-    <!-- Line-Art Cat 1 (Top Left) -->
-    <svg class="bg-lineart-cat cat-pos-1" viewBox="0 0 140 130" xmlns="http://www.w3.org/2000/svg">
-      <path d="M35 58 L26 24 Q25 18 32 21 L54 36 Q70 32 86 36 L108 21 Q115 18 114 24 L105 58 C118 68 122 88 112 102 C102 115 86 118 70 118 C54 118 38 115 28 102 C18 88 22 68 35 58 Z" fill="#ffffff" fill-opacity="0.7" stroke="#ff7aa2" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M48 72 Q53 66 58 72" fill="none" stroke="#ff7aa2" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M82 72 Q87 66 92 72" fill="none" stroke="#ff7aa2" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M62 84 Q66 89 70 84 Q74 89 78 84" fill="none" stroke="#ff7aa2" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="42" cy="82" rx="7" ry="4" fill="#ff9ec2" opacity="0.6"/>
-      <ellipse cx="98" cy="82" rx="7" ry="4" fill="#ff9ec2" opacity="0.6"/>
-      <path d="M14 74 L26 76 M14 84 L26 83 M114 76 L126 74 M114 83 L126 84" stroke="#ff7aa2" stroke-width="2.6" stroke-linecap="round"/>
-    </svg>
-
-    <!-- Line-Art Cat 2 (Top Right with Paw & Star) -->
-    <svg class="bg-lineart-cat cat-pos-2" viewBox="0 0 140 130" xmlns="http://www.w3.org/2000/svg">
-      <path d="M38 56 L30 22 Q29 16 36 20 L56 34 Q70 30 84 34 L104 20 Q111 16 110 22 L102 56 C115 66 118 86 108 100 C98 114 84 116 70 116 C56 116 42 114 32 100 C22 86 25 66 38 56 Z" fill="#ffffff" fill-opacity="0.7" stroke="#c084fc" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="54" cy="71" r="4.2" fill="#c084fc"/>
-      <circle cx="86" cy="71" r="4.2" fill="#c084fc"/>
-      <path d="M62 82 Q66 87 70 82 Q74 87 78 82" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
-      <path d="M104 34 L118 28 L113 42 Z" fill="#f0abfc"/>
-      <circle cx="22" cy="36" r="3" fill="#ff7aa2"/>
-      <circle cx="122" cy="96" r="3.5" fill="#34d399"/>
-    </svg>
-
-    <!-- Line-Art Cat 3 (Bottom Left Paw & Chibi Face) -->
-    <svg class="bg-lineart-cat cat-pos-3" viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="65" cy="70" r="34" fill="#ffffff" fill-opacity="0.65" stroke="#34d399" stroke-width="3.4"/>
-      <path d="M38 50 L32 24 L52 38 M92 50 L98 24 L78 38" fill="#ffffff" fill-opacity="0.65" stroke="#34d399" stroke-width="3.4" stroke-linejoin="round"/>
-      <path d="M51 67 Q55 62 59 67 M71 67 Q75 62 79 67" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
-      <path d="M59 78 Q62 82 65 78 Q68 82 71 78" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
-    </svg>
-
-    <!-- Line-Art Cat 4 (Bottom Right Paw Print Cluster) -->
-    <svg class="bg-lineart-cat cat-pos-4" viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="65" cy="78" rx="22" ry="17" fill="#ffffff" fill-opacity="0.7" stroke="#ff7aa2" stroke-width="3.4"/>
-      <circle cx="42" cy="54" r="8" fill="#ffffff" fill-opacity="0.7" stroke="#ff7aa2" stroke-width="3.2"/>
-      <circle cx="57" cy="43" r="8.5" fill="#ffffff" fill-opacity="0.7" stroke="#ff7aa2" stroke-width="3.2"/>
-      <circle cx="75" cy="43" r="8.5" fill="#ffffff" fill-opacity="0.7" stroke="#ff7aa2" stroke-width="3.2"/>
-      <circle cx="89" cy="55" r="8" fill="#ffffff" fill-opacity="0.7" stroke="#ff7aa2" stroke-width="3.2"/>
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left Chibi Cat Line Art -->
+      <g transform="translate(55, 110) rotate(-10)" fill="none" stroke="#ff85ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 44 L16 14 L42 28 Q60 22 78 28 L104 14 L98 44 Q112 58 108 78 C102 100 18 100 12 78 C8 58 22 44 22 44 Z"/>
+        <circle cx="44" cy="58" r="3.5" fill="#ff85ad"/>
+        <circle cx="76" cy="58" r="3.5" fill="#ff85ad"/>
+        <path d="M53 67 Q60 73 67 67"/>
+        <path d="M6 62 L20 64 M6 70 L20 69 M114 62 L100 64 M114 70 L100 69"/>
+      </g>
+      <!-- Top-Right Paw Prints & Sparkles -->
+      <g transform="translate(1280, 140) rotate(14)" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round">
+        <ellipse cx="40" cy="48" rx="14" ry="11"/>
+        <circle cx="24" cy="31" r="5"/>
+        <circle cx="35" cy="24" r="5"/>
+        <circle cx="48" cy="24" r="5"/>
+        <circle cx="58" cy="32" r="5"/>
+        <path d="M85 15 L88 24 L97 27 L88 30 L85 39 L82 30 L73 27 L82 24 Z"/>
+      </g>
+      <!-- Bottom-Left Sleeping Chibi Cat Line Art -->
+      <g transform="translate(65, 690) rotate(6)" fill="none" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 42 L20 16 L44 28 Q60 23 76 28 L100 16 L94 42 Q108 55 104 72 C98 92 22 92 16 72 C12 55 26 42 26 42 Z"/>
+        <path d="M38 56 Q45 61 52 56"/>
+        <path d="M68 56 Q75 61 82 56"/>
+        <path d="M55 66 Q60 70 65 66"/>
+        <text x="108" y="34" font-size="14" fill="#c084fc" stroke="none">zZ</text>
+      </g>
+      <!-- Bottom-Right Chibi Cat Line Art -->
+      <g transform="translate(1260, 680) rotate(-8)" fill="none" stroke="#ff85ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 44 L18 15 L44 28 Q60 22 76 28 L102 15 L96 44 Q110 58 106 76 C100 96 20 96 14 76 C10 58 24 44 24 44 Z"/>
+        <path d="M39 56 Q44 50 49 56"/>
+        <path d="M71 56 Q76 50 81 56"/>
+        <path d="M54 65 Q60 71 66 65"/>
+      </g>
     </svg>
   </div>
 
@@ -2402,66 +2193,47 @@
   </header>
 
   <main>
-    <!-- Full-Width Parallel Neon Welcome Sign with Backmost Chibi & Line-Art Cat Layer -->
+    <!-- Full-Width Parallel Neon Welcome Sign -->
     <section class="hero-card">
       <div class="hero-inner-layer">
-        <!-- LAYER 0 (Backmost): Cute Chibi & Line-Art Cat Illustrations -->
+        <!-- Backmost Chibi Cat Line-Art Layer Inside Welcome Frame -->
         <div class="welcome-chibi-bg-layer" aria-hidden="true">
-          <!-- Top-Left Peeking Chibi Cat -->
-          <svg class="welcome-cat-art welcome-cat-tl" viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">
-            <path d="M26 68 L18 28 Q17 20 25 24 L45 39 Q60 35 75 39 L95 24 Q103 20 102 28 L94 68 C105 78 106 94 94 102 L26 102 C14 94 15 78 26 68 Z" fill="#fff0f6" stroke="#ff7aa2" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M27 52 L23 32 L39 43 Z" fill="#ffc2d6"/>
-            <path d="M93 52 L97 32 L81 43 Z" fill="#ffc2d6"/>
-            <ellipse cx="45" cy="64" rx="4.2" ry="5.4" fill="#4a3540"/>
-            <ellipse cx="75" cy="64" rx="4.2" ry="5.4" fill="#4a3540"/>
-            <circle cx="43.5" cy="62" r="1.7" fill="#ffffff"/>
-            <circle cx="73.5" cy="62" r="1.7" fill="#ffffff"/>
-            <ellipse cx="35" cy="73" rx="6.5" ry="3.4" fill="#ff9ec2" opacity="0.85"/>
-            <ellipse cx="85" cy="73" rx="6.5" ry="3.4" fill="#ff9ec2" opacity="0.85"/>
-            <path d="M53 75 Q56.5 79 60 75 Q63.5 79 67 75" fill="none" stroke="#4a3540" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M8 66 L19 68 M8 75 L19 74 M101 68 L112 66 M101 74 L112 75" stroke="#ff7aa2" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-
-          <!-- Top-Right Peeking Chibi Cat with Pastel Bow -->
-          <svg class="welcome-cat-art welcome-cat-tr" viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">
-            <path d="M26 68 L18 28 Q17 20 25 24 L45 39 Q60 35 75 39 L95 24 Q103 20 102 28 L94 68 C105 78 106 94 94 102 L26 102 C14 94 15 78 26 68 Z" fill="#f5f3ff" stroke="#c084fc" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M27 52 L23 32 L39 43 Z" fill="#e9d5ff"/>
-            <path d="M93 52 L97 32 L81 43 Z" fill="#e9d5ff"/>
-            <path d="M41 64 Q45 58 49 64" fill="none" stroke="#4a3540" stroke-width="3" stroke-linecap="round"/>
-            <path d="M71 64 Q75 58 79 64" fill="none" stroke="#4a3540" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="35" cy="73" rx="6.5" ry="3.4" fill="#f472b6" opacity="0.75"/>
-            <ellipse cx="85" cy="73" rx="6.5" ry="3.4" fill="#f472b6" opacity="0.75"/>
-            <path d="M53 75 Q56.5 79 60 75 Q63.5 79 67 75" fill="none" stroke="#4a3540" stroke-width="2.6" stroke-linecap="round"/>
-            <g transform="translate(88 30) rotate(18)">
-              <path d="M0 0 L-12 -7 Q-16 0 -12 7 Z" fill="#ff7aa2"/>
-              <path d="M0 0 L12 -7 Q16 0 12 7 Z" fill="#ff7aa2"/>
-              <circle cx="0" cy="0" r="4" fill="#ffe4ee" stroke="#ff7aa2" stroke-width="1.8"/>
+          <svg viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Peeking Chibi Cat Line-Art -->
+            <g transform="translate(18, 28) rotate(-8)" fill="none" stroke="#ff6b9d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 44 L18 14 L44 28 Q60 22 76 28 L102 14 L96 44 Q110 58 106 78 C100 98 20 98 14 78 C10 58 24 44 24 44 Z"/>
+              <circle cx="44" cy="58" r="3.4" fill="#ff6b9d"/>
+              <circle cx="76" cy="58" r="3.4" fill="#ff6b9d"/>
+              <path d="M53 67 Q60 73 67 67"/>
+              <path d="M6 62 L20 64 M6 70 L20 69 M114 62 L100 64 M114 70 L100 69"/>
             </g>
-          </svg>
-
-          <!-- Bottom-Left Line-Art Cat & Paw -->
-          <svg class="welcome-cat-art welcome-cat-bl" viewBox="0 0 110 95" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="38" cy="64" rx="18" ry="14" fill="none" stroke="#ff7aa2" stroke-width="2.8"/>
-            <circle cx="20" cy="46" r="6.5" fill="none" stroke="#ff7aa2" stroke-width="2.6"/>
-            <circle cx="32" cy="37" r="7" fill="none" stroke="#ff7aa2" stroke-width="2.6"/>
-            <circle cx="46" cy="37" r="7" fill="none" stroke="#ff7aa2" stroke-width="2.6"/>
-            <circle cx="57" cy="46" r="6.5" fill="none" stroke="#ff7aa2" stroke-width="2.6"/>
-            <path d="M78 24 L81 31 L88 34 L81 37 L78 44 L75 37 L68 34 L75 31 Z" fill="#34d399" opacity="0.75"/>
-          </svg>
-
-          <!-- Bottom-Right Line-Art Cat & Sparkles -->
-          <svg class="welcome-cat-art welcome-cat-br" viewBox="0 0 110 95" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="72" cy="64" rx="18" ry="14" fill="none" stroke="#34d399" stroke-width="2.8"/>
-            <circle cx="53" cy="46" r="6.5" fill="none" stroke="#34d399" stroke-width="2.6"/>
-            <circle cx="64" cy="37" r="7" fill="none" stroke="#34d399" stroke-width="2.6"/>
-            <circle cx="78" cy="37" r="7" fill="none" stroke="#34d399" stroke-width="2.6"/>
-            <circle cx="90" cy="46" r="6.5" fill="none" stroke="#34d399" stroke-width="2.6"/>
-            <path d="M30 24 L33 31 L40 34 L33 37 L30 44 L27 37 L20 34 L27 31 Z" fill="#ff7aa2" opacity="0.75"/>
+            <!-- Right Peeking Chibi Cat Line-Art -->
+            <g transform="translate(762, 24) rotate(8)" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 44 L18 14 L44 28 Q60 22 76 28 L102 14 L96 44 Q110 58 106 78 C100 98 20 98 14 78 C10 58 24 44 24 44 Z"/>
+              <path d="M39 56 Q44 50 49 56"/>
+              <path d="M71 56 Q76 50 81 56"/>
+              <path d="M53 67 Q60 73 67 67"/>
+              <path d="M6 62 L20 64 M114 62 L100 64"/>
+            </g>
+            <!-- Bottom-Left & Bottom-Right Cute Cat Paws -->
+            <g transform="translate(75, 175) rotate(12)" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round">
+              <ellipse cx="30" cy="36" rx="11" ry="8.5"/>
+              <circle cx="17" cy="23" r="3.8"/>
+              <circle cx="26" cy="18" r="3.8"/>
+              <circle cx="36" cy="18" r="3.8"/>
+              <circle cx="44" cy="24" r="3.8"/>
+            </g>
+            <g transform="translate(770, 172) rotate(-12)" fill="none" stroke="#ff85ad" stroke-width="2.2" stroke-linecap="round">
+              <ellipse cx="30" cy="36" rx="11" ry="8.5"/>
+              <circle cx="17" cy="23" r="3.8"/>
+              <circle cx="26" cy="18" r="3.8"/>
+              <circle cx="36" cy="18" r="3.8"/>
+              <circle cx="44" cy="24" r="3.8"/>
+            </g>
           </svg>
         </div>
 
-        <!-- LAYER 2 (Foreground Content): Protected & Crystal-Clear Text -->
-        <div class="welcome-frosted-shield">
+        <div class="hero-content-layer">
           <div class="hero-top">
             <h2>ຍິນດີຕ້ອນຮັບສູ່ Pmellow.apps 🌸✨</h2>
             <span class="status-pill" id="storeStatusPill">🟢 ເປີດໃຫ້ບໍລິການ</span>
@@ -2469,7 +2241,7 @@
 
           <div class="store-hours-box">
             <span class="store-hours-label">⏰ ເວລາເປີດ-ປິດຮ້ານທຸກມື້ ✨</span>
-            <span class="store-hours-time">08:00 ຕອນເຊົ້າ – 23:00 ກາງຄືນ 🎀</span>
+            <span class="store-hours-time">08:00 ຕອນເຊົ້າ – 00:00 ກາງຄືນ 🎀</span>
           </div>
 
           <p class="hero-note">
@@ -2506,16 +2278,16 @@
     <span class="floating-red-badge" id="floatingCartCount">0</span>
   </button>
 
-  <!-- POPUP 1: Contact Admin Channel Selection Modal -->
+  <!-- Contact Admin Selection Modal -->
   <div class="overlay-center" id="adminModal" onclick="handleAdminBackdropClick(event)">
     <div class="admin-card">
       <div class="admin-card-head">
-        <h3>💬 ເລືອກຊ່ອງທາງຕິດຕໍ່ແອັດມິນ</h3>
+        <h3>💬 ຕິດຕໍ່ແອັດມິນ Pmellow.apps</h3>
         <button type="button" class="close-btn" onclick="toggleAdminModal(false)">✕</button>
       </div>
       <p class="admin-sub">ເລືອກຊ່ອງທາງແຊັດທີ່ສະດວກໄດ້ເລີຍ ແອັດມິນພ້ອມຕອບໄວທຸກຊ່ອງທາງ 🎀🐱</p>
 
-      <button type="button" class="admin-choice-btn admin-fb" onclick="selectAdminChannel('facebook')">
+      <button type="button" class="admin-choice-btn admin-fb" onclick="contactViaFacebook()">
         <div class="admin-choice-left">
           <div class="admin-choice-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877f2">
@@ -2530,7 +2302,7 @@
         <span>➔</span>
       </button>
 
-      <button type="button" class="admin-choice-btn admin-wa" onclick="selectAdminChannel('whatsapp')">
+      <button type="button" class="admin-choice-btn admin-wa" onclick="contactViaWhatsApp()">
         <div class="admin-choice-left">
           <div class="admin-choice-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="#25d366">
@@ -2544,67 +2316,18 @@
         </div>
         <span>➔</span>
       </button>
-
-      <button type="button" class="admin-choice-btn admin-line" onclick="selectAdminChannel('line')">
-        <div class="admin-choice-left">
-          <div class="admin-choice-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#06c755">
-              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-            </svg>
-          </div>
-          <div class="admin-choice-info">
-            <strong>ແຊັດ Line ຮ້ານ</strong>
-            <span>ສອບຖາມ &amp; ສົ່ງສະລິບທາງ Line</span>
-          </div>
-        </div>
-        <span>➔</span>
-      </button>
     </div>
   </div>
 
-  <!-- INTERMEDIATE LOADING OVERLAY: Between Popup 1 & Popup 2 (~1.4s) -->
+  <!-- Smooth Loading Animation When Connecting to Admin Channel -->
   <div class="overlay-center" id="adminLoadingOverlay">
     <div class="loading-card">
-      <div class="chibi-loader-avatar" aria-hidden="true">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <path d="M22 58 L15 24 Q14 17 21 21 L38 33 Q50 30 62 33 L79 21 Q86 17 85 24 L78 58 C88 67 88 83 75 90 L25 90 C12 83 12 67 22 58 Z" fill="#ffffff" stroke="#ff7aa2" stroke-width="3.2" stroke-linejoin="round"/>
-          <ellipse cx="38" cy="55" rx="3.8" ry="4.8" fill="#4a3540"/>
-          <ellipse cx="62" cy="55" rx="3.8" ry="4.8" fill="#4a3540"/>
-          <circle cx="36.5" cy="53" r="1.5" fill="#ffffff"/>
-          <circle cx="60.5" cy="53" r="1.5" fill="#ffffff"/>
-          <ellipse cx="30" cy="63" rx="5.5" ry="3" fill="#ff9ec2"/>
-          <ellipse cx="70" cy="63" rx="5.5" ry="3" fill="#ff9ec2"/>
-          <path d="M44 65 Q47 69 50 65 Q53 69 56 65" fill="none" stroke="#4a3540" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="spinner" style="width: 36px; height: 36px; border-width: 4px; margin-bottom: 10px;"></div>
-      <h4 style="color: var(--pink-dark); margin-bottom: 4px; font-size: 1.04rem;">ກຳລັງກຽມຊ່ອງທາງຕິດຕໍ່ແອັດມິນ... ✨</h4>
-      <p id="adminLoadingSub" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱</p>
+      <div class="spinner"></div>
+      <h4 id="adminLoadingTitle" style="color: var(--pink-dark); margin-bottom: 4px; font-size: 1.05rem;">ກຳລັງເຊື່ອມຕໍ່ຫາແອັດມິນ... 💬</h4>
+      <p id="adminLoadingSub" style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">ກຳລັງເປີດຫ້ອງແຊັດໃຫ້ເຈົ້າ 🎀🐱</p>
       <div class="wa-redirect-bar" id="adminRedirectBar">
         <div class="wa-redirect-bar-fill"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- POPUP 2: Final Admin Contact Confirmation & Direct Redirect Popup -->
-  <div class="overlay-center" id="adminConfirmModal" onclick="handleAdminConfirmBackdropClick(event)">
-    <div class="admin-card">
-      <div class="admin-card-head">
-        <h3>🎀 ພ້ອມເຊື່ອມຕໍ່ແຊັດແລ້ວ!</h3>
-        <button type="button" class="close-btn" onclick="closeAdminConfirmModal()">✕</button>
-      </div>
-
-      <div class="admin-confirm-box">
-        <span class="admin-confirm-badge" id="adminConfirmBadge">🟢 ພ້ອມໃຫ້ບໍລິການ</span>
-        <div class="admin-confirm-title" id="adminConfirmTitle">ແຊັດ WhatsApp ຮ້ານ</div>
-        <p class="admin-sub" id="adminConfirmDesc">ກົດປຸ່ມດ້ານລຸ່ມເພື່ອເປີດຫ້ອງແຊັດກັບແອັດມິນໂດຍກົງໄດ້ເລີຍ</p>
-        <div class="admin-confirm-detail" id="adminConfirmDetail">Pmellow.apps 🎀🐱</div>
-      </div>
-
-      <button type="button" class="whatsapp-btn" id="adminOpenChatBtn" onclick="executeAdminChatRedirect()">
-        💬 ເປີດແຊັດເລີຍ
-      </button>
-      <button type="button" class="bill-cancel" onclick="backToAdminSelection()">← ປ່ຽນຊ່ອງທາງຕິດຕໍ່</button>
     </div>
   </div>
 
@@ -2646,7 +2369,7 @@
     </div>
   </div>
 
-  <!-- Loading Animation Before Redirecting to WhatsApp (~1.45s) -->
+  <!-- Loading Animation Before Redirecting to WhatsApp (~1.4s) -->
   <div class="overlay-center" id="whatsappLoadingOverlay">
     <div class="loading-card">
       <div class="spinner"></div>
@@ -2717,16 +2440,15 @@
     }
 
     // ==========================================
-    // 1. ตั้งค่าข้อมูลร้านค้า & เวลาเปิด-ปิดร้านจริง (08:00 - 23:00)
+    // 1. ตั้งค่าข้อมูลร้านค้า & เวลาเปิด-ปิดร้านจริง (08:00 - 00:00 กลางคืน)
     // ==========================================
     const CONFIG = {
       shopName: "Pmellow.apps 🎀🐱",
       whatsappNumber: "8562056581224",
       facebookUrl: "https://www.facebook.com/profile.php?id=61594432780029",
-      lineUrl: "https://line.me/ti/p/~pmellow.apps",
       currency: "ກີບ",
       openHour: 8,   // 08:00 ຕອນເຊົ້າ
-      closeHour: 23  // 23:00 ກາງຄືນ
+      closeHour: 24  // 00:00 ກາງຄືນ (24:00 ຕາມທາມໂຊນທ້ອງຖິ່ນ)
     };
 
     function updateStoreOpenStatus() {
@@ -2963,41 +2685,6 @@
     let toastTimer = null;
     let toastSparkleTimer = null;
     let pendingBill = null;
-    let selectedAdminChannelKey = null;
-    let adminLoadTimer = null;
-
-    const ADMIN_CHANNELS = {
-      facebook: {
-        badge: "💙 Facebook Messenger",
-        title: "ແຊັດ Facebook ສ່ວນຕົວ",
-        desc: "ພ້ອມເປີດໜ້າ Facebook ຂອງແອັດມິນ Pmellow.apps ແລ້ວ",
-        detail: "Facebook: Pmellow.apps Official 🎀",
-        btnLabel: "💙 ເປີດແຊັດ Facebook ເລີຍ",
-        openAction: () => {
-          window.open(CONFIG.facebookUrl, "_blank", "noopener,noreferrer");
-        }
-      },
-      whatsapp: {
-        badge: "💚 WhatsApp Direct",
-        title: "ແຊັດ WhatsApp ຮ້ານ",
-        desc: "ພ້ອມສົ່ງຂໍ້ຄວາມທັກທາຍເຂົ້າ WhatsApp ຂອງຮ້ານແລ້ວ",
-        detail: `WhatsApp: +${CONFIG.whatsappNumber} 🐱`,
-        btnLabel: "💬 ເປີດແຊັດ WhatsApp ເລີຍ",
-        openAction: () => {
-          openWhatsApp(`ສະບາຍດີ ${CONFIG.shopName} 🌸 ຕ້ອງການສອບຖາມແອັດມິນ`);
-        }
-      },
-      line: {
-        badge: "💚 Line Official Chat",
-        title: "ແຊັດ Line ຮ້ານ",
-        desc: "ພ້ອມເຊື່ອມຕໍ່ຫ້ອງແຊັດ Line ຂອງແອັດມິນແລ້ວ",
-        detail: "Line ID: @pmellow.apps 🌸",
-        btnLabel: "💚 ເປີດແຊັດ Line ເລີຍ",
-        openAction: () => {
-          window.open(CONFIG.lineUrl, "_blank", "noopener,noreferrer");
-        }
-      }
-    };
 
     function formatPrice(num) {
       return Number(num).toLocaleString("en-US") + " " + CONFIG.currency;
@@ -3086,10 +2773,6 @@
       }, 2700);
     }
 
-    // ==========================================
-    // Multi-Step Contact Admin Flow:
-    // Popup 1 (Channel Select) -> Intermediate Chibi Cat Loader (~1.4s) -> Popup 2 (Confirm & Redirect)
-    // ==========================================
     function toggleAdminModal(open) {
       const modal = document.getElementById("adminModal");
       if (!modal) return;
@@ -3102,79 +2785,45 @@
       }
     }
 
-    function selectAdminChannel(channelKey) {
-      const channel = ADMIN_CHANNELS[channelKey];
-      if (!channel) return;
-      selectedAdminChannelKey = channelKey;
-
-      // 1. Close Popup 1 smoothly
+    function runAdminChannelTransition(titleText, subText, callback) {
       toggleAdminModal(false);
+      const overlay = document.getElementById("adminLoadingOverlay");
+      const titleEl = document.getElementById("adminLoadingTitle");
+      const subEl = document.getElementById("adminLoadingSub");
+      const barEl = document.getElementById("adminRedirectBar");
 
-      // 2. Show Intermediate Loading Animation Overlay (~1.4s)
-      const adminLoader = document.getElementById("adminLoadingOverlay");
-      const adminSub = document.getElementById("adminLoadingSub");
-      const adminBar = document.getElementById("adminRedirectBar");
+      if (titleEl) titleEl.textContent = titleText;
+      if (subEl) subEl.textContent = subText;
+      if (barEl) barEl.innerHTML = '<div class="wa-redirect-bar-fill"></div>';
+      if (overlay) overlay.classList.add("open");
 
-      if (adminSub) {
-        adminSub.textContent = `ກຳລັງເຊື່ອມຕໍ່ໄປທີ່ ${channel.title}... 🎀🐱`;
-      }
-      if (adminBar) {
-        adminBar.innerHTML = '<div class="wa-redirect-bar-fill"></div>';
-      }
-      if (adminLoader) {
-        adminLoader.classList.add("open");
-      }
+      setTimeout(() => {
+        if (overlay) overlay.classList.remove("open");
+        if (typeof callback === "function") callback();
+      }, 1350);
+    }
 
-      if (adminLoadTimer) clearTimeout(adminLoadTimer);
-      adminLoadTimer = setTimeout(() => {
-        if (adminLoader) {
-          adminLoader.classList.remove("open");
+    function contactViaFacebook() {
+      runAdminChannelTransition(
+        "ກຳລັງເຊື່ອມຕໍ່ໄປ Facebook... 💙",
+        "ກຳລັງເປີດແຊັດສ່ວນຕົວແອັດມິນ 🎀🐱",
+        () => {
+          const win = window.open(CONFIG.facebookUrl, "_blank", "noopener,noreferrer");
+          if (!win || win.closed || typeof win.closed === "undefined") {
+            window.location.href = CONFIG.facebookUrl;
+          }
         }
+      );
+    }
 
-        // 3. Populate & Open Popup 2 (Final Contact Confirmation Popup)
-        const badgeEl = document.getElementById("adminConfirmBadge");
-        const titleEl = document.getElementById("adminConfirmTitle");
-        const descEl = document.getElementById("adminConfirmDesc");
-        const detailEl = document.getElementById("adminConfirmDetail");
-        const btnEl = document.getElementById("adminOpenChatBtn");
-
-        if (badgeEl) badgeEl.textContent = channel.badge;
-        if (titleEl) titleEl.textContent = channel.title;
-        if (descEl) descEl.textContent = channel.desc;
-        if (detailEl) detailEl.textContent = channel.detail;
-        if (btnEl) btnEl.textContent = channel.btnLabel;
-
-        const confirmModal = document.getElementById("adminConfirmModal");
-        if (confirmModal) {
-          confirmModal.classList.add("open");
+    function contactViaWhatsApp() {
+      runAdminChannelTransition(
+        "ກຳລັງເຊື່ອມຕໍ່ໄປ WhatsApp... 💬",
+        "ກຳລັງເປີດຫ້ອງແຊັດແອັດມິນຮ້ານ 🎀🐱",
+        () => {
+          openWhatsApp(`ສະບາຍດີ ${CONFIG.shopName} 🌸 ຕ້ອງການສອບຖາມແອັດມິນ`);
         }
-      }, 1400);
-    }
-
-    function closeAdminConfirmModal() {
-      const confirmModal = document.getElementById("adminConfirmModal");
-      if (confirmModal) {
-        confirmModal.classList.remove("open");
-      }
-    }
-
-    function handleAdminConfirmBackdropClick(e) {
-      if (e.target.id === "adminConfirmModal") {
-        closeAdminConfirmModal();
-      }
-    }
-
-    function backToAdminSelection() {
-      closeAdminConfirmModal();
-      toggleAdminModal(true);
-    }
-
-    function executeAdminChatRedirect() {
-      const channel = ADMIN_CHANNELS[selectedAdminChannelKey];
-      closeAdminConfirmModal();
-      if (channel && typeof channel.openAction === "function") {
-        channel.openAction();
-      }
+      );
     }
 
     function triggerGentleCardNudge(card) {
@@ -3478,7 +3127,7 @@
       updateCartUI();
       closeBill();
 
-      // Show 1.45s loading animation before entering WhatsApp chat
+      // Show 1.4s loading animation before entering WhatsApp chat
       const waOverlay = document.getElementById("whatsappLoadingOverlay");
       const waBar = document.getElementById("waRedirectBar");
       if (waBar) {
@@ -3494,16 +3143,19 @@
         }
         showToast("✅ ຢືນຢັນສັ່ງຊື້ສຳເລັດແລ້ວ!");
         openWhatsApp(messageParts.join("\n"));
-      }, 1450);
+      }, 1400);
     }
 
     // ==========================================
-    // 5. ระบบเล่นวิดีโอพื้นหลัง + เพลย์ลิสต์เพลงอัตโนมัติ
+    // 5. ระบบเล่นวิดีโอพื้นหลัง (-3% ช้าลง & สมูท) + เพลย์ลิสต์เพลง 65%
     // ==========================================
     const PLAYLIST = [
       "NintendoChristmasmusic.mp3",
       "feelingfestivemusic.mp3"
     ];
+
+    const BG_VIDEO_RATE = 0.97; // ช้าลง 3% ให้สมูทและนุ่มนวล
+    const MUSIC_VOLUME = 0.65;  // ความดังเพลง 65% (จากเดิม 100%)
 
     const videoEl = document.getElementById("promoVideo");
     const bgMusic = document.getElementById("bgMusic");
@@ -3511,12 +3163,41 @@
     let currentTrack = 0;
     let musicStarted = false;
 
+    function applySmoothVideoRate() {
+      if (!videoEl) return;
+      try {
+        videoEl.defaultPlaybackRate = BG_VIDEO_RATE;
+        videoEl.playbackRate = BG_VIDEO_RATE;
+      } catch (e) {}
+    }
+
+    if (videoEl) {
+      applySmoothVideoRate();
+      ["loadedmetadata", "canplay", "play", "playing"].forEach(evt => {
+        videoEl.addEventListener(evt, applySmoothVideoRate);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          applySmoothVideoRate();
+          if (videoEl.paused) {
+            videoEl.play().catch(() => {});
+          }
+        }
+      });
+    }
+
     if (bgMusic) {
+      bgMusic.volume = MUSIC_VOLUME;
       bgMusic.src = PLAYLIST[currentTrack];
+
+      bgMusic.addEventListener("play", () => {
+        bgMusic.volume = MUSIC_VOLUME;
+      });
 
       bgMusic.addEventListener("ended", () => {
         currentTrack = (currentTrack + 1) % PLAYLIST.length;
         bgMusic.src = PLAYLIST[currentTrack];
+        bgMusic.volume = MUSIC_VOLUME;
         bgMusic.play().then(updateMusicBtn).catch(() => {});
       });
 
@@ -3524,6 +3205,7 @@
         if (PLAYLIST.length > 1) {
           currentTrack = (currentTrack + 1) % PLAYLIST.length;
           bgMusic.src = PLAYLIST[currentTrack];
+          bgMusic.volume = MUSIC_VOLUME;
           if (musicStarted) {
             bgMusic.play().then(updateMusicBtn).catch(() => {});
           }
@@ -3541,12 +3223,16 @@
     }
 
     function startAudioOnFirstClick() {
-      if (videoEl && videoEl.paused) {
-        videoEl.play().catch(() => {});
+      if (videoEl) {
+        applySmoothVideoRate();
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+        }
       }
 
       if (musicStarted || !bgMusic) return;
 
+      bgMusic.volume = MUSIC_VOLUME;
       bgMusic.play().then(() => {
         musicStarted = true;
         updateMusicBtn();
@@ -3566,6 +3252,7 @@
 
       if (!bgMusic) return;
       if (bgMusic.paused) {
+        bgMusic.volume = MUSIC_VOLUME;
         bgMusic.play().then(updateMusicBtn).catch(() => {});
       } else {
         bgMusic.pause();
@@ -3757,11 +3444,14 @@
     }, { passive: true });
 
     // ==========================================
-    // 7. เริ่มทำงานทั้งหมดเมื่อเปิดหน้าเว็บ (~1.6s Entry Loader)
+    // 7. เริ่มทำงานทั้งหมดเมื่อเปิดหน้าเว็บ (~1.4s Entry Loader)
     // ==========================================
     (function bootstrapApp() {
       const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
       syncThemeUI(currentTheme);
+
+      applySmoothVideoRate();
+      if (bgMusic) bgMusic.volume = MUSIC_VOLUME;
 
       updateStoreOpenStatus();
       setInterval(updateStoreOpenStatus, 15000);
