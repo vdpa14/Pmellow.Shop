@@ -524,7 +524,20 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       line-height: 1.45;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ee 100%);
+      border: 1.5px dashed var(--pink-main);
+      color: var(--pink-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      line-height: 1.4;
     }
 
     /* Package Pills */
@@ -1237,10 +1250,11 @@
         id: "meitu",
         name: "Meitu VIP (ເໝີຍຕູ່)",
         badge: "ຂາຍດີ 🔥",
+        promo: "🔥 ໂປຣສະເພາະມື້ນີ້ເທົ່ານັ້ນ! 5 ມື້ ຮັບ 5 ແຖມ 5 (1 ແຖມ 1) 🔥",
         description: "ແຕ່ງໜ້າ ປັບຫຸ່ນ ລົບຄົນພື້ນຫຼັງ AI ຄົບທຸກຟັງຊັນ VIP",
         packages: [
           { label: "1 ມື້", price: 15000 },
-          { label: "5 ມື້", price: 19000 },
+          { label: "5 ແຖມ 5 ມື້ (1 ແຖມ 1) 🔥", price: 19000 },
           { label: "7 ມື້", price: 25000 },
           { label: "30 ມື້", price: 65000 }
         ]
@@ -1344,6 +1358,7 @@
         const activeIdx = selectedPkg[product.id] || 0;
         const currentPkg = product.packages[activeIdx];
         const logoSvg = APP_LOGOS[product.id] || "🎀";
+        const promoHtml = product.promo ? `<div class="promo-tag">${product.promo}</div>` : "";
 
         const pillsHtml = product.packages.map((pkg, idx) => `
           <button
@@ -1366,6 +1381,7 @@
               </div>
               <h4 class="product-title">${product.name}</h4>
               <p class="product-desc">${product.description}</p>
+              ${promoHtml}
               <div class="pkg-list">${pillsHtml}</div>
             </div>
 
@@ -1495,7 +1511,7 @@
     }
 
     function openWhatsApp(text) {
-      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
@@ -1546,6 +1562,8 @@
           html += `<div style="font-size:0.8rem; background:var(--pink-bg); padding:8px 10px; border-radius:10px;">📝 ໝາຍເຫດ: ${pendingBill.note}</div>`;
         }
 
+        html += `<div style="font-size:0.82rem; text-align:center; color:var(--pink-dark); font-weight:600; padding-top:4px;">ຂອບໃຈທີ່ອຸດໜູນຮ້ານເຮົາເດີ້ 🙏😊❤️✨</div>`;
+
         document.getElementById("billItems").innerHTML = html;
         document.getElementById("billOverlay").classList.add("open");
       }, 1200);
@@ -1575,8 +1593,10 @@
       ];
 
       if (bill.note) {
-        messageParts.push(`ໝາຍເຫດ: ${bill.note}`);
+        messageParts.push(`📝 ໝາຍເຫດ: ${bill.note}`);
       }
+
+      messageParts.push(`ຂອບໃຈທີ່ອຸດໜູນຮ້ານເຮົາເດີ້ 🙏😊❤️✨`);
 
       // ລົບສິນຄ້າໃນກະຕ່າທັງໝົດອອກ ແລະ ຣີເຊັດກັບມາເປັນໜ້າປົກກະຕິ
       cart = [];
