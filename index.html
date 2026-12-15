@@ -6,7 +6,7 @@
   <title>Pmellow.shop 🎀🐱 | ແອັບແຕ່ງຮູບ VIP</title>
 
   <!-- Pastel Pink Mobile Home Screen & Browser Theme -->
-  <meta name="theme-color" content="#ff9ec2" />
+  <meta name="theme-color" id="themeColorMeta" content="#ff9ec2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pmellow.shop" />
@@ -14,6 +14,17 @@
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="webManifest" rel="manifest" href="" />
   <script>
+    (function initInitialTheme() {
+      try {
+        const savedTheme = localStorage.getItem("pmellow_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = savedTheme || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        const meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#241620" : "#ff9ec2");
+      } catch (e) {}
+    })();
+
     (function setupPastelPinkAppIcon() {
       const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
         <defs>
@@ -103,7 +114,24 @@
       --text-main: #4a3540;
       --text-muted: #705563;
       --white: #ffffff;
+      --surface: #ffffff;
       --shadow: 0 8px 24px rgba(255, 122, 162, 0.16);
+    }
+
+    /* Pastel Two-Tone Dark Mode Variables */
+    [data-theme="dark"] {
+      --pink-bg: #1e131b;
+      --pink-soft: #362130;
+      --pink-border: #633b54;
+      --pink-main: #ff85ad;
+      --pink-dark: #ffa6c9;
+      --mint-soft: #183a31;
+      --mint-main: #34d399;
+      --mint-dark: #6ee7b7;
+      --text-main: #fff0f6;
+      --text-muted: #dfb9cc;
+      --surface: #281924;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 133, 173, 0.14);
     }
 
     * {
@@ -117,6 +145,7 @@
       width: 100%;
       min-height: 100%;
       background-color: var(--pink-bg);
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body {
@@ -141,6 +170,11 @@
       overflow: hidden;
       pointer-events: none;
       background: linear-gradient(180deg, #ffeaf1 0%, var(--pink-bg) 45%, #f3fdf9 100%);
+      transition: background 0.3s ease;
+    }
+
+    [data-theme="dark"] .bg-video-wrap {
+      background: linear-gradient(180deg, #281723 0%, #1e131b 50%, #132621 100%);
     }
 
     .bg-video-wrap video {
@@ -163,6 +197,16 @@
         rgba(255, 234, 241, 0.42) 0%,
         rgba(255, 245, 248, 0.52) 50%,
         rgba(243, 253, 249, 0.52) 100%
+      );
+      transition: background 0.3s ease;
+    }
+
+    [data-theme="dark"] .bg-video-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(30, 18, 27, 0.68) 0%,
+        rgba(25, 15, 23, 0.74) 50%,
+        rgba(18, 32, 28, 0.74) 100%
       );
     }
 
@@ -233,6 +277,11 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 2px solid var(--pink-border);
       padding: 12px 16px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(34, 21, 31, 0.88);
     }
 
     .nav-wrap {
@@ -241,19 +290,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-avatar {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 2.5px solid var(--pink-main);
       background: var(--pink-soft);
@@ -272,31 +321,90 @@
       display: block;
     }
 
+    .brand-title {
+      min-width: 0;
+    }
+
     .brand-title h1 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--pink-dark);
       line-height: 1.2;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       text-shadow: 0 1px 0 #ffffff, 0 2px 6px rgba(255, 122, 162, 0.25);
     }
 
+    [data-theme="dark"] .brand-title h1 {
+      text-shadow: 0 2px 10px rgba(255, 133, 173, 0.45);
+    }
+
     .brand-title span {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--mint-dark);
       background: var(--mint-soft);
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
       display: inline-block;
       margin-top: 2px;
+      white-space: nowrap;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    /* Two-Tone Pastel Light/Dark Switch Button */
+    .theme-switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ffe4ee 0%, #d1fae5 100%);
+      color: #4a3540;
+      border: 1.5px solid #ff8fb1;
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(255, 122, 162, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    [data-theme="dark"] .theme-switch-btn {
+      background: linear-gradient(135deg, #3b2234 0%, #1b3d34 100%);
+      color: #ffd6e7;
+      border-color: #ff85ad;
+      box-shadow: 0 3px 12px rgba(255, 133, 173, 0.28);
+    }
+
+    .theme-switch-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(232, 90, 132, 0.28);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+
+    [data-theme="dark"] .theme-knob {
+      background: #231520;
+      box-shadow: 0 0 8px rgba(255, 166, 201, 0.5);
     }
 
     .music-btn {
@@ -304,12 +412,13 @@
       color: var(--mint-dark);
       border: 1.5px solid var(--mint-main);
       border-radius: 999px;
-      padding: 8px 12px;
+      padding: 7px 10px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, background 0.3s ease;
+      white-space: nowrap;
     }
 
     .music-btn:active {
@@ -322,16 +431,17 @@
       color: var(--white);
       border: none;
       border-radius: 999px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 4px 12px rgba(255, 122, 162, 0.35);
       transition: transform 0.15s ease;
+      white-space: nowrap;
     }
 
     .cart-trigger:active {
@@ -341,15 +451,46 @@
     .cart-badge {
       background: var(--mint-main);
       color: #064e3b;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      min-width: 22px;
-      height: 22px;
+      min-width: 21px;
+      height: 21px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 6px;
+      padding: 0 5px;
+    }
+
+    @media (max-width: 440px) {
+      header {
+        padding: 10px 10px;
+      }
+      .brand-avatar {
+        width: 38px;
+        height: 38px;
+      }
+      .brand-title h1 {
+        font-size: 0.98rem;
+      }
+      .brand-title span {
+        font-size: 0.7rem;
+        padding: 1px 7px;
+      }
+      .theme-label-text {
+        display: none;
+      }
+      .theme-switch-btn {
+        padding: 4px;
+      }
+      .music-btn {
+        padding: 6px 9px;
+        font-size: 0.76rem;
+      }
+      .cart-trigger {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
     }
 
     /* Main Container */
@@ -380,6 +521,17 @@
         0 14px 28px rgba(255, 122, 162, 0.22),
         inset 0 0 14px rgba(255, 255, 255, 0.95);
       animation: neonSignGlow 3.4s ease-in-out infinite alternate;
+      transition: background 0.3s ease;
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(
+        135deg,
+        rgba(64, 34, 54, 0.95) 0%,
+        rgba(42, 24, 37, 0.95) 50%,
+        rgba(24, 56, 47, 0.95) 100%
+      );
+      border-color: #ff85ad;
     }
 
     @keyframes neonSignGlow {
@@ -389,7 +541,7 @@
           0 6px 0 rgba(255, 143, 177, 0.42),
           0 0 14px rgba(255, 122, 162, 0.42),
           0 12px 26px rgba(255, 122, 162, 0.2),
-          inset 0 0 12px rgba(255, 255, 255, 0.9);
+          inset 0 0 12px rgba(255, 255, 255, 0.35);
       }
       100% {
         border-color: #ff6b9d;
@@ -397,7 +549,7 @@
           0 6px 0 rgba(232, 90, 132, 0.45),
           0 0 22px rgba(255, 122, 162, 0.65),
           0 14px 30px rgba(52, 211, 153, 0.28),
-          inset 0 0 16px rgba(255, 255, 255, 1);
+          inset 0 0 16px rgba(255, 255, 255, 0.45);
       }
     }
 
@@ -414,6 +566,19 @@
         0 5px 16px rgba(232, 90, 132, 0.12),
         inset 0 2px 0 rgba(255, 255, 255, 1),
         inset 0 0 16px rgba(255, 228, 238, 0.6);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .hero-inner-layer {
+      background: linear-gradient(
+        180deg,
+        rgba(44, 27, 40, 0.97) 0%,
+        rgba(33, 20, 30, 0.96) 100%
+      );
+      border-color: rgba(255, 143, 177, 0.45);
+      box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 182, 206, 0.22);
     }
 
     .hero-top {
@@ -437,6 +602,13 @@
         0 6px 14px rgba(232, 90, 132, 0.28);
     }
 
+    [data-theme="dark"] .hero-top h2 {
+      color: #ffa6c9;
+      text-shadow:
+        0 2px 0 #261420,
+        0 0 14px rgba(255, 133, 173, 0.55);
+    }
+
     .status-pill {
       font-size: 0.85rem;
       background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
@@ -446,6 +618,13 @@
       border-radius: 999px;
       font-weight: 800;
       box-shadow: 0 3px 0 rgba(52, 211, 153, 0.35), 0 0 12px rgba(52, 211, 153, 0.3);
+    }
+
+    [data-theme="dark"] .status-pill {
+      background: linear-gradient(135deg, #163a30 0%, #1e4e41 100%);
+      color: #6ee7b7;
+      border-color: #34d399;
+      box-shadow: 0 3px 0 rgba(16, 185, 129, 0.25), 0 0 12px rgba(52, 211, 153, 0.28);
     }
 
     /* Store Opening & Closing Hours Dimensional Banner */
@@ -462,6 +641,16 @@
         0 4px 0 rgba(255, 122, 162, 0.35),
         0 8px 18px rgba(255, 122, 162, 0.18),
         inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .store-hours-box {
+      background: linear-gradient(135deg, #3a2132 0%, #2e1a28 50%, #193830 100%);
+      border-color: #ff85ad;
+      box-shadow:
+        0 4px 0 rgba(255, 133, 173, 0.25),
+        0 8px 20px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 182, 206, 0.22);
     }
 
     .store-hours-box::after {
@@ -472,6 +661,10 @@
       transform: translateX(-120%);
       animation: hoursShimmer 4.2s ease-in-out infinite;
       pointer-events: none;
+    }
+
+    [data-theme="dark"] .store-hours-box::after {
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 182, 206, 0.22) 50%, rgba(255, 255, 255, 0) 70%);
     }
 
     @keyframes hoursShimmer {
@@ -488,6 +681,11 @@
       text-shadow: 0 1px 0 #ffffff;
     }
 
+    [data-theme="dark"] .store-hours-label {
+      color: #6ee7b7;
+      text-shadow: none;
+    }
+
     .store-hours-time {
       display: inline-block;
       font-size: 1.28rem;
@@ -501,12 +699,23 @@
         0 6px 14px rgba(232, 90, 132, 0.3);
     }
 
+    [data-theme="dark"] .store-hours-time {
+      color: #ffb8d4;
+      text-shadow:
+        0 2px 0 #261420,
+        0 0 14px rgba(255, 133, 173, 0.5);
+    }
+
     .hero-note {
       font-size: 0.98rem;
       font-weight: 700;
-      color: #4a3540;
+      color: var(--text-main);
       line-height: 1.68;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="dark"] .hero-note {
+      text-shadow: none;
     }
 
     /* Section Title */
@@ -522,6 +731,11 @@
       border-radius: 18px;
       border: 2px solid var(--pink-border);
       box-shadow: 0 4px 12px rgba(255, 122, 162, 0.12);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .section-head {
+      background: rgba(40, 25, 36, 0.9);
     }
 
     .section-head h3 {
@@ -529,6 +743,10 @@
       font-weight: 800;
       color: var(--pink-dark);
       text-shadow: 0 1px 0 #ffffff;
+    }
+
+    [data-theme="dark"] .section-head h3 {
+      text-shadow: none;
     }
 
     /* Product Grid */
@@ -549,7 +767,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .product-card {
+      background: rgba(40, 25, 36, 0.93);
     }
 
     .product-card:hover {
@@ -585,6 +807,10 @@
       box-shadow: 0 5px 14px rgba(255, 122, 162, 0.28);
       border: 2px solid #ffffff;
       position: relative;
+    }
+
+    [data-theme="dark"] .app-icon {
+      border-color: rgba(255, 166, 201, 0.55);
     }
 
     .app-icon::after {
@@ -670,12 +896,21 @@
       text-shadow: 0 1px 0 #ffffff, 0 2px 6px rgba(255, 122, 162, 0.2);
     }
 
+    [data-theme="dark"] .product-title {
+      color: #ffa6c9;
+      text-shadow: 0 2px 10px rgba(255, 133, 173, 0.35);
+    }
+
     .product-desc {
       font-size: 0.93rem;
       font-weight: 600;
       color: #5a404e;
       line-height: 1.58;
       margin-bottom: 12px;
+    }
+
+    [data-theme="dark"] .product-desc {
+      color: #e4c3d3;
     }
 
     .promo-tag {
@@ -689,6 +924,11 @@
       border-radius: 12px;
       margin-bottom: 12px;
       line-height: 1.45;
+    }
+
+    [data-theme="dark"] .promo-tag {
+      background: linear-gradient(135deg, #3c2234 0%, #4a283f 100%);
+      color: #ffb8d4;
     }
 
     /* Package Pills */
@@ -717,6 +957,10 @@
       border-color: var(--mint-main);
       color: #065f46;
       font-weight: 800;
+    }
+
+    [data-theme="dark"] .pkg-btn.active {
+      color: #6ee7b7;
     }
 
     .price-row {
@@ -837,7 +1081,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(74, 53, 64, 0.45);
+      background: rgba(74, 53, 64, 0.55);
       z-index: 60;
       display: none;
       align-items: flex-end;
@@ -849,7 +1093,7 @@
     }
 
     .cart-sheet {
-      background: var(--white);
+      background: var(--surface);
       width: 100%;
       max-width: 560px;
       max-height: 85vh;
@@ -936,7 +1180,7 @@
       height: 28px;
       border-radius: 8px;
       border: 1.5px solid var(--pink-border);
-      background: var(--white);
+      background: var(--surface);
       color: var(--pink-dark);
       font-weight: 700;
       cursor: pointer;
@@ -947,6 +1191,8 @@
       padding: 11px 13px;
       border-radius: 14px;
       border: 1.5px solid var(--pink-border);
+      background: var(--surface);
+      color: var(--text-main);
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
@@ -1003,7 +1249,7 @@
     .overlay-center {
       position: fixed;
       inset: 0;
-      background: rgba(74, 53, 64, 0.55);
+      background: rgba(74, 53, 64, 0.62);
       z-index: 80;
       display: none;
       align-items: center;
@@ -1016,7 +1262,7 @@
     }
 
     .loading-card {
-      background: var(--white);
+      background: var(--surface);
       border: 2.5px solid var(--pink-border);
       border-radius: 24px;
       padding: 24px 28px;
@@ -1042,7 +1288,7 @@
     }
 
     .bill-card {
-      background: var(--white);
+      background: var(--surface);
       width: 100%;
       max-width: 420px;
       max-height: 88vh;
@@ -1102,6 +1348,10 @@
       gap: 8px;
     }
 
+    [data-theme="dark"] .bill-foot {
+      background: #22151e;
+    }
+
     .bill-cancel {
       background: transparent;
       border: none;
@@ -1119,7 +1369,7 @@
       bottom: 92px;
       left: 50%;
       transform: translateX(-50%) translateY(150%);
-      background: var(--text-main);
+      background: #4a3540;
       color: var(--white);
       border: 2px solid var(--mint-main);
       padding: 10px 18px;
@@ -1127,10 +1377,15 @@
       font-size: 0.9rem;
       font-weight: 700;
       z-index: 90;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       transition: transform 0.25s ease;
       white-space: nowrap;
       pointer-events: none;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #362130;
+      color: #fff0f6;
     }
 
     .toast.show {
@@ -1168,6 +1423,10 @@
       </div>
 
       <div class="nav-actions">
+        <button class="theme-switch-btn" id="themeSwitchBtn" onclick="toggleThemeMode(event)" aria-label="ປ່ຽນໂໝດສີພາສເທລ">
+          <span class="theme-knob" id="themeKnob">☀️</span>
+          <span class="theme-label-text" id="themeLabelText">ແຈ້ງ</span>
+        </button>
         <button class="music-btn" id="musicBtn" onclick="toggleMusic(event)">🔇 ເພງ</button>
         <button class="cart-trigger" onclick="toggleCart(true)">
           🛒 ກະຕ່າ <span class="cart-badge" id="cartCount">0</span>
@@ -1281,6 +1540,53 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // ==========================================
+    // 0. ระบบสลับโหมด Two-Tone (Pastel Light / Pastel Dark)
+    // ==========================================
+    function syncThemeUI(theme) {
+      const knob = document.getElementById("themeKnob");
+      const label = document.getElementById("themeLabelText");
+      const meta = document.getElementById("themeColorMeta");
+      if (knob) knob.textContent = theme === "dark" ? "🌙" : "☀️";
+      if (label) label.textContent = theme === "dark" ? "ມືດ" : "ແຈ້ງ";
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#241620" : "#ff9ec2");
+    }
+
+    function applyThemeMode(theme, persist = false) {
+      document.documentElement.setAttribute("data-theme", theme);
+      syncThemeUI(theme);
+      if (persist) {
+        try {
+          localStorage.setItem("pmellow_theme", theme);
+        } catch (e) {}
+      }
+    }
+
+    function toggleThemeMode(event) {
+      if (event) event.stopPropagation();
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      applyThemeMode(next, true);
+      showToast(next === "dark" ? "🌙 ປ່ຽນເປັນໂໝດມືດພາສເທລແລ້ວ ✨" : "☀️ ປ່ຽນເປັນໂໝດແຈ້ງພາສເທລແລ້ວ 🌸");
+    }
+
+    // Listen to mobile/tablet OS theme change if user hasn't manually overridden it
+    if (window.matchMedia) {
+      const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+      const handleSystemThemeChange = (e) => {
+        try {
+          if (!localStorage.getItem("pmellow_theme")) {
+            applyThemeMode(e.matches ? "dark" : "light", false);
+          }
+        } catch (err) {}
+      };
+      if (darkMedia.addEventListener) {
+        darkMedia.addEventListener("change", handleSystemThemeChange);
+      } else if (darkMedia.addListener) {
+        darkMedia.addListener(handleSystemThemeChange);
+      }
+    }
+
     // ==========================================
     // 1. ตั้งค่าข้อมูลร้านค้า
     // ==========================================
@@ -1952,12 +2258,13 @@
     document.addEventListener("pointerdown", (e) => {
       if (typeof e.clientX !== "number" || typeof e.clientY !== "number") return;
       const isActionBtn = Boolean(
-        e.target.closest(".btn-add, .btn-buy, .pkg-btn, .whatsapp-btn, .floating-cart-btn, .cart-trigger")
+        e.target.closest(".btn-add, .btn-buy, .pkg-btn, .whatsapp-btn, .floating-cart-btn, .cart-trigger, .theme-switch-btn")
       );
       spawnClickSparkles(e.clientX, e.clientY, isActionBtn);
     }, { passive: true });
 
     // Initialize
+    syncThemeUI(document.documentElement.getAttribute("data-theme") || "light");
     initAmbientStardust();
     renderProducts();
     updateCartUI();
