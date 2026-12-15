@@ -14,11 +14,35 @@
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="webManifest" rel="manifest" href="" />
   <script>
+    function computeSmartPastelTheme() {
+      try {
+        const manualTheme = localStorage.getItem("pmellow_theme_manual");
+        if (manualTheme === "dark" || manualTheme === "light") {
+          return manualTheme;
+        }
+      } catch (e) {}
+
+      // 1. ຖ້າເຄື່ອງລູກຄ້າຕັ້ງຄ່າ Dark Mode ຢູ່ແລ້ວ -> ລັອກຕີມ Dark Mode ທັນທີ
+      const systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (systemPrefersDark) {
+        return "dark";
+      }
+
+      // 2. ຖ້າເຄື່ອງລູກຄ້າໃຊ້ Light Mode -> ສະຫຼັບຕາມເວລາທ້ອງຖິ່ນ (18:30 - 06:59 ມືດ, 07:00 - 18:29 ແຈ້ງ)
+      const now = new Date();
+      const totalMinutes = now.getHours() * 60 + now.getMinutes();
+      const nightStartMinutes = 18 * 60 + 30; // 18:30 (6 ໂມງ 30 ຕອນແລງ)
+      const morningStartMinutes = 7 * 60;      // 07:00 (7 ໂມງເຊົ້າ)
+
+      if (totalMinutes >= nightStartMinutes || totalMinutes < morningStartMinutes) {
+        return "dark";
+      }
+      return "light";
+    }
+
     (function initInitialTheme() {
       try {
-        const savedTheme = localStorage.getItem("pmellow_theme");
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const theme = savedTheme || (prefersDark ? "dark" : "light");
+        const theme = computeSmartPastelTheme();
         document.documentElement.setAttribute("data-theme", theme);
         const meta = document.getElementById("themeColorMeta");
         if (meta) meta.setAttribute("content", theme === "dark" ? "#241620" : "#ff9ec2");
@@ -2411,6 +2435,8 @@
   <script>
     // ==========================================
     // 0. ระบบสลับโหมด Two-Tone (Pastel Light / Pastel Dark)
+    //    - เครื่องที่ใช้ Dark Mode -> ล็อก Dark Mode ทันที
+    //    - เครื่องที่ใช้ Light Mode -> สลับอัตโนมัติตามเวลาท้องถิ่น (18:30 - 06:59 มืด / 07:00 - 18:29 แจ้ง)
     // ==========================================
     function syncThemeUI(theme) {
       const knob = document.getElementById("themeKnob");
@@ -2421,13 +2447,38 @@
       if (meta) meta.setAttribute("content", theme === "dark" ? "#241620" : "#ff9ec2");
     }
 
-    function applyThemeMode(theme, persist = false) {
+    function applyThemeMode(theme, isManual = false) {
       document.documentElement.setAttribute("data-theme", theme);
       syncThemeUI(theme);
-      if (persist) {
+      if (isManual) {
         try {
-          localStorage.setItem("pmellow_theme", theme);
+          localStorage.setItem("pmellow_theme_manual", theme);
         } catch (e) {}
+      }
+    }
+
+    function syncAutoTimeTheme() {
+      const targetTheme = computeSmartPastelTheme();
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      if (currentTheme !== targetTheme) {
+        applyThemeMode(targetTheme, false);
+      } else {
+        syncThemeUI(targetTheme);
+      }
+    }
+
+    if (window.matchMedia) {
+      const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      const handleDeviceThemeChange = () => {
+        try {
+          localStorage.removeItem("pmellow_theme_manual");
+        } catch (e) {}
+        syncAutoTimeTheme();
+      };
+      if (typeof darkMediaQuery.addEventListener === "function") {
+        darkMediaQuery.addEventListener("change", handleDeviceThemeChange);
+      } else if (typeof darkMediaQuery.addListener === "function") {
+        darkMediaQuery.addListener(handleDeviceThemeChange);
       }
     }
 
@@ -3447,8 +3498,8 @@
     // 7. เริ่มทำงานทั้งหมดเมื่อเปิดหน้าเว็บ (~1.4s Entry Loader)
     // ==========================================
     (function bootstrapApp() {
-      const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-      syncThemeUI(currentTheme);
+      syncAutoTimeTheme();
+      setInterval(syncAutoTimeTheme, 15000);
 
       applySmoothVideoRate();
       if (bgMusic) bgMusic.volume = MUSIC_VOLUME;
