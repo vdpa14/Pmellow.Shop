@@ -1683,11 +1683,25 @@
       color: #ffb8d4;
     }
 
+    /* Package Days Section */
+    .pkg-section-block {
+      margin-bottom: 10px;
+    }
+
+    .pkg-section-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .pkg-list {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 14px;
     }
 
     .pkg-btn {
@@ -1734,6 +1748,88 @@
       box-shadow:
         0 4px 12px rgba(52, 211, 153, 0.25),
         0 0 0 2.5px rgba(52, 211, 153, 0.2);
+    }
+
+    /* [ສ່ວນທີ່ 11] ປຸ່ມເລືອກລະບົບປະຕິບັດການພິເສດໃນແຕ່ລະສິນຄ້າ (ແຍກຫົວຂໍ້ຊັດເຈນ) */
+    .card-os-block {
+      margin-bottom: 13px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: rgba(255, 240, 246, 0.72);
+      border: 1.5px dashed rgba(255, 122, 162, 0.55);
+      transition: background var(--mode-speed) ease, border-color var(--mode-speed) ease;
+    }
+
+    [data-theme="dark"] .card-os-block {
+      background: rgba(54, 33, 48, 0.65);
+      border-color: rgba(255, 133, 173, 0.42);
+    }
+
+    .card-os-heading {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-os-status-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+    }
+
+    .card-os-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .card-os-btn {
+      border: 2px solid rgba(255, 194, 214, 0.95);
+      background: linear-gradient(180deg, #ffffff 0%, #fff6fa 100%);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(255, 122, 162, 0.12);
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    [data-theme="dark"] .card-os-btn {
+      background: linear-gradient(180deg, #382131 0%, #2a1825 100%);
+      border-color: rgba(255, 133, 173, 0.45);
+    }
+
+    .card-os-btn:active {
+      transform: scale(0.95);
+    }
+
+    .card-os-btn.active {
+      background: linear-gradient(135deg, #ffe4ee 0%, #d1fae5 100%);
+      border-color: var(--mint-main);
+      color: #065f46;
+      transform: scale(1.02);
+      box-shadow: 0 3px 10px rgba(52, 211, 153, 0.25);
+    }
+
+    [data-theme="dark"] .card-os-btn.active {
+      background: linear-gradient(135deg, #4b253f 0%, #163a30 100%);
+      color: #6ee7b7;
+      box-shadow: 0 3px 10px rgba(52, 211, 153, 0.25);
     }
 
     .price-row {
@@ -2275,7 +2371,7 @@
       will-change: transform, opacity;
     }
 
-    /* Cart Drawer Modal + OS Selector (iOS & Android) */
+    /* Cart Drawer Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2340,7 +2436,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 36vh;
+      max-height: 40vh;
       padding-right: 2px;
     }
 
@@ -2382,74 +2478,6 @@
       color: var(--pink-dark);
       font-weight: 700;
       cursor: pointer;
-    }
-
-    /* OS Selector Box (iOS & Android) inside Cart & Order Confirmation */
-    .os-selector-box {
-      background: linear-gradient(135deg, rgba(255, 240, 246, 0.92) 0%, rgba(236, 253, 245, 0.92) 100%);
-      border: 1.5px solid var(--pink-border);
-      border-radius: 18px;
-      padding: 9px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    [data-theme="dark"] .os-selector-box {
-      background: linear-gradient(135deg, rgba(54, 33, 48, 0.92) 0%, rgba(24, 58, 49, 0.92) 100%);
-      border-color: rgba(255, 133, 173, 0.45);
-    }
-
-    .os-selector-label {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .os-selector-label span.os-chosen-tag {
-      font-size: 0.76rem;
-      color: var(--mint-dark);
-      background: var(--mint-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .os-btn-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .os-choice-btn {
-      border: 2px solid var(--pink-border);
-      background: var(--surface);
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.14s ease;
-    }
-
-    .os-choice-btn.active {
-      background: linear-gradient(135deg, #ffe4ee 0%, #d1fae5 100%);
-      border-color: var(--mint-main);
-      color: #065f46;
-      box-shadow: 0 3px 10px rgba(52, 211, 153, 0.25);
-    }
-
-    [data-theme="dark"] .os-choice-btn.active {
-      background: linear-gradient(135deg, #47253c 0%, #163a30 100%);
-      color: #6ee7b7;
     }
 
     .note-input {
@@ -3162,7 +3190,7 @@
     </div>
   </div>
 
-  <!-- Cart Drawer Modal + OS Selector (iOS & Android) -->
+  <!-- Cart Drawer Modal (OS Selector Removed From Here) -->
   <div class="modal-backdrop" id="cartModal" onclick="handleBackdropClick(event)">
     <div class="cart-sheet">
       <div class="sheet-head">
@@ -3171,22 +3199,6 @@
       </div>
 
       <div class="cart-items" id="cartItems"></div>
-
-      <!-- [ສ່ວນທີ່ 10] ປຸ່ມເລືອກລະບົບປະຕິບັດການ iOS & Android -->
-      <div class="os-selector-box" id="osSelectorBox">
-        <div class="os-selector-label">
-          <span>📱 ເລືອກລະບົບປະຕິບັດການ:</span>
-          <span class="os-chosen-tag" id="selectedOsBadge">ຍັງບໍ່ໄດ້ເລືອກ</span>
-        </div>
-        <div class="os-btn-group">
-          <button type="button" class="os-choice-btn" id="osBtnIos" onclick="selectOperatingSystem('iOS')">
-            <span>🍎 iOS</span>
-          </button>
-          <button type="button" class="os-choice-btn" id="osBtnAndroid" onclick="selectOperatingSystem('Android')">
-            <span>🤖 Android</span>
-          </button>
-        </div>
-      </div>
 
       <input
         type="text"
@@ -3559,16 +3571,20 @@
     ];
 
     // ==========================================
-    // 4. ระบบทำงานหลักของเว็บไซต์ + OS Selector (iOS & Android)
+    // 4. [ສ່ວນທີ່ 11] ระบบทำงานหลักของเว็บไซต์ + OS Selector ຢູ່ໃນແຕ່ລະສິນຄ້າ
     // ==========================================
     const selectedPkg = {};
-    PRODUCTS.forEach(p => { selectedPkg[p.id] = 0; });
-
-    let selectedOS = "";
+    const selectedOsByProduct = {};
+    let lastSelectedOS = "";
     try {
       const savedOs = localStorage.getItem("pmellow_selected_os");
-      if (savedOs === "iOS" || savedOs === "Android") selectedOS = savedOs;
+      if (savedOs === "iOS" || savedOs === "Android") lastSelectedOS = savedOs;
     } catch (e) {}
+
+    PRODUCTS.forEach(p => {
+      selectedPkg[p.id] = 0;
+      selectedOsByProduct[p.id] = lastSelectedOS || "";
+    });
 
     let cart = [];
     try {
@@ -3587,25 +3603,30 @@
     let isFirstOrderBusy = false;
     let isQuickBuyBusy = false;
 
-    function selectOperatingSystem(osName) {
-      selectedOS = osName;
+    function selectCardOS(productId, osName) {
+      selectedOsByProduct[productId] = osName;
+      lastSelectedOS = osName;
       try {
         localStorage.setItem("pmellow_selected_os", osName);
       } catch (e) {}
-      syncOsSelectorUI();
+
+      const card = document.getElementById(`card-${productId}`);
+      if (card) {
+        const iosBtn = card.querySelector('[data-os-btn="iOS"]');
+        const androidBtn = card.querySelector('[data-os-btn="Android"]');
+        const statusTag = card.querySelector(".card-os-status-tag");
+
+        if (iosBtn) iosBtn.classList.toggle("active", osName === "iOS");
+        if (androidBtn) androidBtn.classList.toggle("active", osName === "Android");
+        if (statusTag) statusTag.textContent = `✅ ${osName}`;
+        triggerGentleCardNudge(card);
+      }
+
       showToast(osName === "iOS" ? "🍎 ເລືອກລະບົບ iOS ແລ້ວ ✨" : "🤖 ເລືອກລະບົບ Android ແລ້ວ ✨");
     }
 
-    function syncOsSelectorUI() {
-      const iosBtn = document.getElementById("osBtnIos");
-      const androidBtn = document.getElementById("osBtnAndroid");
-      const badge = document.getElementById("selectedOsBadge");
-
-      if (iosBtn) iosBtn.classList.toggle("active", selectedOS === "iOS");
-      if (androidBtn) androidBtn.classList.toggle("active", selectedOS === "Android");
-      if (badge) {
-        badge.textContent = selectedOS ? `✅ ${selectedOS}` : "ຍັງບໍ່ໄດ້ເລືອກ";
-      }
+    function getProductOS(productId) {
+      return selectedOsByProduct[productId] || lastSelectedOS || "";
     }
 
     function formatPrice(num) {
@@ -3767,6 +3788,7 @@
       grid.innerHTML = PRODUCTS.map((product) => {
         const activeIdx = selectedPkg[product.id] || 0;
         const currentPkg = product.packages[activeIdx];
+        const activeOs = selectedOsByProduct[product.id] || "";
         const logoSvg = APP_LOGOS[product.id] || "🎀";
         const promoHtml = product.promo ? `<div class="promo-tag">${product.promo}</div>` : "";
 
@@ -3794,7 +3816,34 @@
               <h4 class="product-title"><span>${product.name}</span>${TITLE_CAT_LINE}</h4>
               <p class="product-desc">${product.description}</p>
               ${promoHtml}
-              <div class="pkg-list">${pillsHtml}</div>
+
+              <!-- ຫົວຂໍ້ທີ 1: ເລືອກຈຳນວນມື້ຂອງແພັກເກັດ -->
+              <div class="pkg-section-block">
+                <div class="pkg-section-heading">⏳ ເລືອກຈຳນວນມື້:</div>
+                <div class="pkg-list">${pillsHtml}</div>
+              </div>
+
+              <!-- ຫົວຂໍ້ທີ 2 (ແຍກຊັດເຈນ): ເລືອກລະບົບປະຕິບັດການ (iOS ຫຼື Android) -->
+              <div class="card-os-block">
+                <div class="card-os-heading">
+                  <span>📱 ເລືອກລະບົບປະຕິບັດການ:</span>
+                  <span class="card-os-status-tag">${activeOs ? `✅ ${activeOs}` : "ເລືອກ 1 ຢ່າງ"}</span>
+                </div>
+                <div class="card-os-group">
+                  <button
+                    type="button"
+                    class="card-os-btn ${activeOs === "iOS" ? "active" : ""}"
+                    data-os-btn="iOS"
+                    onclick="selectCardOS('${product.id}', 'iOS')"
+                  >🍎 iOS</button>
+                  <button
+                    type="button"
+                    class="card-os-btn ${activeOs === "Android" ? "active" : ""}"
+                    data-os-btn="Android"
+                    onclick="selectCardOS('${product.id}', 'Android')"
+                  >🤖 Android</button>
+                </div>
+              </div>
             </div>
 
             <div class="card-body-bottom">
@@ -3885,7 +3934,8 @@
       const overlay = document.getElementById("firstOrderOverlay");
       const shortItemEl = document.getElementById("firstOrderShortItem");
       if (shortItemEl) {
-        shortItemEl.textContent = `${payload.shortName} (${payload.label})`;
+        const osSuffix = payload.os ? ` • ${payload.os}` : "";
+        shortItemEl.textContent = `${payload.shortName} (${payload.label}${osSuffix})`;
       }
       if (overlay) overlay.classList.add("open");
 
@@ -4015,7 +4065,8 @@
     }
 
     function commitItemToCartWithFlight(payload, fromConfirmPopup = false, afterArrived = null) {
-      const key = `${payload.productId}_${payload.label}`;
+      const osLabel = payload.os || "ບໍ່ໄດ້ລະບຸ";
+      const key = `${payload.productId}_${payload.label}_${osLabel}`;
       const existing = cart.find(item => item.key === key);
       if (existing) {
         existing.qty += 1;
@@ -4024,6 +4075,7 @@
           key,
           name: payload.name,
           label: payload.label,
+          os: osLabel,
           price: payload.price,
           qty: 1
         });
@@ -4039,7 +4091,8 @@
       launchCartFlightToBottomRight(originEl, () => {
         updateCartUI(true);
         triggerTopCartBurst();
-        showToast(`✨ ເພີ່ມ ${payload.shortName} (${payload.label}) ໃສ່ກະຕ່າແລ້ວ! 💜`);
+        const osText = payload.os ? ` • ${payload.os}` : "";
+        showToast(`✨ ເພີ່ມ ${payload.shortName} (${payload.label}${osText}) ໃສ່ກະຕ່າແລ້ວ! 💜`);
         if (typeof afterArrived === "function") afterArrived();
       });
     }
@@ -4051,12 +4104,14 @@
       const pkg = product.packages[selectedPkg[productId] || 0];
       const card = document.getElementById(`card-${productId}`);
       const shortName = product.name.replace(/\s*\([^)]*\)/g, "").trim();
+      const chosenOs = getProductOS(productId);
 
       const payload = {
         productId: product.id,
         name: product.name,
         shortName: shortName,
         label: pkg.label,
+        os: chosenOs,
         price: pkg.price,
         card: card,
         sourceEl: btnEl || card
@@ -4117,6 +4172,7 @@
       const pkg = product.packages[selectedPkg[productId] || 0];
       const card = document.getElementById(`card-${productId}`);
       const shortName = product.name.replace(/\s*\([^)]*\)/g, "").trim();
+      const chosenOs = getProductOS(productId);
 
       isQuickBuyBusy = true;
 
@@ -4126,6 +4182,7 @@
           name: product.name,
           shortName: shortName,
           label: pkg.label,
+          os: chosenOs,
           price: pkg.price,
           card: card,
           sourceEl: btnEl || card
@@ -4169,7 +4226,6 @@
       }
 
       if (totalEl) totalEl.textContent = formatPrice(totalPrice);
-      syncOsSelectorUI();
       if (!itemsEl) return;
 
       if (cart.length === 0) {
@@ -4177,19 +4233,22 @@
         return;
       }
 
-      itemsEl.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <div class="item-info">
-            <strong>${item.name} (${item.label})</strong>
-            <span>${formatPrice(item.price * item.qty)}</span>
+      itemsEl.innerHTML = cart.map((item, idx) => {
+        const osBadge = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` • ${item.os}` : "";
+        return `
+          <div class="cart-item">
+            <div class="item-info">
+              <strong>${item.name} (${item.label}${osBadge})</strong>
+              <span>${formatPrice(item.price * item.qty)}</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">−</button>
+              <strong>${item.qty}</strong>
+              <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+            </div>
           </div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">−</button>
-            <strong>${item.qty}</strong>
-            <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function toggleCart(open) {
@@ -4222,12 +4281,9 @@
         showToast("ກະລຸນາເລືອກສິນຄ້າກ່ອນເດີ້ 🎀");
         return;
       }
-      if (!selectedOS) {
-        showToast("📱 ກະລຸນາເລືອກລະບົບປະຕິບັດການ (iOS ຫຼື Android) ກ່ອນເດີ້!");
-        return;
-      }
       const note = document.getElementById("orderNote").value.trim();
-      startBillFlow(cart, note, selectedOS);
+      const firstValidOs = cart.map(i => i.os).find(o => o && o !== "ບໍ່ໄດ້ລະບຸ") || lastSelectedOS || "ບໍ່ໄດ້ລະບຸ";
+      startBillFlow(cart, note, firstValidOs);
     }
 
     function startBillFlow(items, note, osType) {
@@ -4239,7 +4295,7 @@
       pendingBill = {
         code: code,
         time: timeStr,
-        os: osType || selectedOS || "ບໍ່ໄດ້ລະບຸ",
+        os: osType || lastSelectedOS || "ບໍ່ໄດ້ລະບຸ",
         items: items.map(i => ({ ...i })),
         note: note || "",
         totalPrice: totalPrice
@@ -4261,17 +4317,20 @@
         document.getElementById("billTime").textContent = pendingBill.time;
         document.getElementById("billTotal").textContent = formatPrice(pendingBill.totalPrice);
 
-        let html = `<div style="font-size:0.88rem; background:var(--mint-soft); color:var(--mint-dark); padding:7px 12px; border-radius:12px; font-weight:800;">📱 ລະບົບປະຕິບັດການ: ${pendingBill.os}</div>`;
+        let html = "";
 
-        html += pendingBill.items.map(item => `
-          <div class="bill-row">
-            <div>
-              <strong>${item.name} (${item.label})</strong>
-              <div style="font-size:0.8rem; color:var(--text-muted);">ຈຳນວນ: ${item.qty}</div>
+        html += pendingBill.items.map(item => {
+          const itemOs = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` (${item.os})` : "";
+          return `
+            <div class="bill-row">
+              <div>
+                <strong>${item.name} (${item.label})${itemOs}</strong>
+                <div style="font-size:0.8rem; color:var(--text-muted);">ຈຳນວນ: ${item.qty}</div>
+              </div>
+              <strong style="color:var(--pink-dark);">${formatPrice(item.price * item.qty)}</strong>
             </div>
-            <strong style="color:var(--pink-dark);">${formatPrice(item.price * item.qty)}</strong>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
         if (pendingBill.note) {
           html += `<div style="font-size:0.85rem; background:var(--pink-bg); padding:8px 10px; border-radius:10px;">📝 ໝາຍເຫດ: ${pendingBill.note}</div>`;
@@ -4293,14 +4352,14 @@
       const bill = pendingBill;
       pendingBill = null;
 
-      const lines = bill.items.map(
-        item => `• ${item.name} (${item.label}) x ${item.qty} = ${formatPrice(item.price * item.qty)}`
-      );
+      const lines = bill.items.map(item => {
+        const osPart = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` [${item.os}]` : "";
+        return `• ${item.name} (${item.label})${osPart} x ${item.qty} = ${formatPrice(item.price * item.qty)}`;
+      });
 
       const messageParts = [
         `ສະບາຍດີ ${CONFIG.shopName} 🌸`,
         `🧾 ໃບບິນສັ່ງຊື້: #${bill.code}`,
-        `📱 ລະບົບ: ${bill.os}`,
         `🕒 ເວລາ: ${bill.time}`,
         `-------------------`,
         ...lines,
@@ -4539,7 +4598,7 @@
       if (track) {
         const halfWidth = track.scrollWidth / 2;
         if (halfWidth > 0) {
-          const speedPxPerSec = 58; // ຄວາມໄວໄຫຼລື່ນພໍດີ
+          const speedPxPerSec = 58;
           ledScrollOffset += speedPxPerSec * dtSec;
           if (ledScrollOffset >= halfWidth) {
             ledScrollOffset -= halfWidth;
@@ -4572,49 +4631,36 @@
           </linearGradient>
         </defs>
 
-        <!-- Sparkle Starburst Accents -->
         <path d="M22 18 L25 26 L33 29 L25 32 L22 40 L19 32 L11 29 L19 26 Z" fill="#fde047"/>
         <path d="M156 14 L158.5 21 L165.5 23.5 L158.5 26 L156 33 L153.5 26 L146.5 23.5 L153.5 21 Z" fill="#6ee7b7"/>
         <circle cx="90" cy="14" r="3.5" fill="#ff85ad"/>
 
-        <!-- Cute Pastel Cat on Left -->
         <g transform="translate(24, 30)">
-          <!-- Swishing Tail -->
           <path d="M12 52 C-4 50 -6 30 6 24" fill="none" stroke="#ff7aa2" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Cat Ears -->
           <path d="M18 24 L14 6 L30 16 Z" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
           <path d="M48 24 L52 6 L36 16 Z" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
           <path d="M19 20 L17 11 L26 16 Z" fill="#ffb8d2"/>
           <path d="M47 20 L49 11 L40 16 Z" fill="#ffb8d2"/>
-          <!-- Cat Head & Body -->
           <ellipse cx="33" cy="36" rx="22" ry="18" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4"/>
           <ellipse cx="33" cy="56" rx="16" ry="13" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4"/>
-          <!-- Happy Eyes & Rosy Cheeks -->
           <path d="M23 34 Q26.5 30 30 34" fill="none" stroke="#4a3540" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M36 34 Q39.5 30 43 34" fill="none" stroke="#4a3540" stroke-width="2.4" stroke-linecap="round"/>
           <ellipse cx="20" cy="39" rx="4.2" ry="2.2" fill="#ff85ad" opacity="0.75"/>
           <ellipse cx="46" cy="39" rx="4.2" ry="2.2" fill="#ff85ad" opacity="0.75"/>
           <path d="M30 39 Q33 42.5 36 39" fill="none" stroke="#4a3540" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Cute Paw -->
           <circle cx="24" cy="63" r="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
           <circle cx="42" cy="63" r="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
         </g>
 
-        <!-- Pastel Fairy Companion on Right -->
         <g transform="translate(96, 22)">
-          <!-- Fluttering Wings -->
           <ellipse cx="14" cy="34" rx="13" ry="8" transform="rotate(-24 14 34)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.8"/>
           <ellipse cx="46" cy="34" rx="13" ry="8" transform="rotate(24 46 34)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.8"/>
-          <!-- Fairy Halo -->
           <ellipse cx="30" cy="9" rx="11" ry="3.2" fill="none" stroke="#fde047" stroke-width="2.2"/>
-          <!-- Hair & Head -->
           <circle cx="30" cy="24" r="12" fill="#fff0f6" stroke="#c084fc" stroke-width="2.2"/>
           <circle cx="26" cy="24" r="1.9" fill="#4a3540"/>
           <circle cx="34" cy="24" r="1.9" fill="#4a3540"/>
           <path d="M27.5 28 Q30 30.5 32.5 28" fill="none" stroke="#ff6b9d" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Pastel Dress -->
           <path d="M22 36 L38 36 L44 56 L16 56 Z" fill="url(#fairyDressGrad)" stroke="#c084fc" stroke-width="2"/>
-          <!-- Magic Star Wand -->
           <line x1="42" y1="42" x2="54" y2="24" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M55 15 L57.5 20.5 L63 21.5 L59 25.5 L60 31 L55 28.2 L50 31 L51 25.5 L47 21.5 L52.5 20.5 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.3" stroke-linejoin="round"/>
         </g>
@@ -4669,222 +4715,209 @@
       }
     }
 
-    function triggerCatAndFairyFloatBurst() {
+    function playPeriodicCatFairyCycle() {
       const layer = document.getElementById("periodicCatFairyLayer");
       if (!layer) return;
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const actorWidth = 138;
-      const actorHeight = 92;
+      const actorW = 138;
+      const actorH = 92;
 
-      const minX = 14;
-      const maxX = Math.max(minX + 20, vw - actorWidth - 14);
-      const startX = minX + Math.random() * (maxX - minX);
-      const startY = Math.min(vh - 30, vh * 0.74 + Math.random() * 28);
-      const endY = Math.max(82, vh * 0.24 + Math.random() * 45);
-      const driftX = (Math.random() - 0.5) * 34;
+      const fromLeft = Math.random() < 0.5;
+      const startX = fromLeft ? -actorW - 12 : vw + 12;
+      const endX = fromLeft ? vw + 12 : -actorW - 12;
+      const baseY = Math.max(96, Math.min(vh - 180, vh * (0.28 + Math.random() * 0.36)));
+      const dirSign = fromLeft ? 1 : -1;
 
       const actor = document.createElement("div");
       actor.className = "cat-fairy-actor";
       actor.innerHTML = CAT_FAIRY_SVG;
       layer.appendChild(actor);
 
-      spawnFireworkBurstAt(startX + actorWidth * 0.5, startY + actorHeight * 0.45);
-
-      const totalDuration = 1650;
+      const duration = 2300;
       const startTime = performance.now();
-      let midBurstFired = false;
+      let burstDone = false;
 
-      function frame(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(1, elapsed / totalDuration);
+      function animateActor(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const x = startX + (endX - startX) * t;
+        const y = baseY - Math.sin(Math.PI * t) * 34 + Math.sin(t * Math.PI * 6) * 8;
+        const tilt = Math.sin(t * Math.PI * 5) * 6 * dirSign;
+        const scaleX = dirSign;
 
-        const smoothUp = 1 - Math.pow(1 - t, 2.2);
-        const curY = startY + (endY - startY) * smoothUp;
-        const curX = Math.max(
-          minX,
-          Math.min(maxX, startX + driftX * Math.sin(t * Math.PI) + Math.sin(t * Math.PI * 3) * 7)
-        );
-        const tiltDeg = Math.sin(t * Math.PI * 2.5) * 6;
-        const bobScale = 0.92 + Math.sin(t * Math.PI) * 0.12;
+        if (!burstDone && t >= 0.48) {
+          burstDone = true;
+          spawnFireworkBurstAt(x + actorW * 0.5, y + actorH * 0.45);
+        }
 
         let opacity = 1;
-        if (t < 0.16) {
-          opacity = t / 0.16;
-        } else if (t > 0.72) {
-          opacity = Math.max(0, (1 - t) / 0.28);
-        }
+        if (t < 0.12) opacity = t / 0.12;
+        else if (t > 0.85) opacity = Math.max(0, (1 - t) / 0.15);
 
-        actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(1)}deg) scale(${bobScale.toFixed(3)})`;
+        actor.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scaleX(${scaleX}) rotate(${tilt.toFixed(1)}deg)`;
         actor.style.opacity = opacity.toFixed(2);
 
-        if (!midBurstFired && t >= 0.45) {
-          midBurstFired = true;
-          spawnFireworkBurstAt(curX + actorWidth * 0.5, curY + actorHeight * 0.42);
-        }
-
         if (t < 1) {
-          requestAnimationFrame(frame);
+          requestAnimationFrame(animateActor);
         } else {
           actor.remove();
         }
       }
 
-      requestAnimationFrame(frame);
+      requestAnimationFrame(animateActor);
     }
 
     // ==========================================
-    // 8. Ambient Soft Bokeh Dots + Click & Drag Sparkle Effects
+    // 8. Soft Pastel Bokeh + Click & Drag Sparkles
     // ==========================================
     function initAmbientStardust() {
       const container = document.getElementById("ambientStardust");
       if (!container) return;
 
-      const dotColors = ["#ff9ec2", "#ffd6e7", "#6ee7b7", "#d8b4fe", "#fde68a", "#ffffff"];
-      const totalDots = 24;
+      const isMobile = window.innerWidth <= 600;
+      const dotCount = isMobile ? 16 : 24;
+      const dotColors = ["#ff9ec2", "#6ee7b7", "#d8b4fe", "#fde68a", "#a5f3fc"];
+      const fragment = document.createDocumentFragment();
 
-      for (let i = 0; i < totalDots; i++) {
+      for (let i = 0; i < dotCount; i++) {
         const dot = document.createElement("span");
         dot.className = "ambient-dot";
-        const size = 4 + (i % 4) * 2;
+        const size = 4 + Math.floor(Math.random() * 5);
         dot.style.width = size + "px";
         dot.style.height = size + "px";
         dot.style.background = dotColors[i % dotColors.length];
-        dot.style.boxShadow = `0 0 ${size + 3}px ${dotColors[i % dotColors.length]}`;
-        dot.style.left = (4 + ((i * 37) % 92)) + "%";
-        dot.style.top = (8 + ((i * 53) % 84)) + "%";
-        dot.style.setProperty("--dur", (3.6 + (i % 4) * 0.9) + "s");
-        dot.style.setProperty("--delay", ((i % 6) * 0.45) + "s");
-        container.appendChild(dot);
+        dot.style.boxShadow = `0 0 ${size * 2}px ${dotColors[i % dotColors.length]}`;
+        dot.style.left = (4 + Math.random() * 92) + "%";
+        dot.style.top = (6 + Math.random() * 88) + "%";
+        dot.style.setProperty("--dur", (3.6 + Math.random() * 2.8).toFixed(1) + "s");
+        dot.style.setProperty("--delay", (Math.random() * 3).toFixed(1) + "s");
+        fragment.appendChild(dot);
       }
+
+      container.innerHTML = "";
+      container.appendChild(fragment);
     }
 
-    function spawnTouchBurst(x, y, isDrag = false) {
-      const icons = ["✨", "✦", "♡", "🌸", "💜", "·"];
-      const colors = ["#ff7aa2", "#34d399", "#c084fc", "#fde047", "#ff9ec2", "#ffffff"];
-
-      if (!isDrag) {
-        const ring = document.createElement("div");
-        ring.className = "click-ring";
-        ring.style.left = x + "px";
-        ring.style.top = y + "px";
-        document.body.appendChild(ring);
-
-        ring.animate([
-          { transform: "translate(-50%, -50%) scale(0.3)", opacity: 0.95 },
-          { transform: "translate(-50%, -50%) scale(2.2)", opacity: 0 }
-        ], {
-          duration: 380,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "forwards"
-        }).onfinish = () => ring.remove();
-      }
-
-      const count = isDrag ? 4 : 8;
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement("span");
-        spark.className = "click-sparkle";
-        spark.textContent = icons[(i + Math.floor(Math.random() * icons.length)) % icons.length];
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        spark.style.color = color;
-        spark.style.fontSize = (isDrag ? 12 : 14 + Math.floor(Math.random() * 5)) + "px";
-        spark.style.left = x + "px";
-        spark.style.top = y + "px";
-        document.body.appendChild(spark);
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5 - 0.25);
-        const dist = isDrag ? (16 + Math.random() * 18) : (26 + Math.random() * 34);
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - (isDrag ? 8 : 14);
-        const rot = (Math.random() - 0.5) * 140;
-
-        spark.animate([
-          { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 1 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15) rotate(${rot}deg)`, opacity: 0 }
-        ], {
-          duration: isDrag ? 420 : 540,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "forwards"
-        }).onfinish = () => spark.remove();
-      }
-    }
-
+    const SPARKLE_GLYPHS = ["✦", "✧", "⋆", "♡", "❀", "·"];
+    const SPARKLE_COLORS = ["#ff6b9d", "#ffd166", "#34d399", "#c084fc", "#ffffff", "#fda4af"];
     let lastTrailTime = 0;
-    function spawnGlowTrailDot(x, y) {
+
+    function spawnClickSparkles(x, y) {
+      const ring = document.createElement("div");
+      ring.className = "click-ring";
+      ring.style.transform = `translate3d(${x - 9}px, ${y - 9}px, 0) scale(0.3)`;
+      document.body.appendChild(ring);
+
+      ring.animate([
+        { transform: `translate3d(${x - 9}px, ${y - 9}px, 0) scale(0.3)`, opacity: 0.9 },
+        { transform: `translate3d(${x - 9}px, ${y - 9}px, 0) scale(2.2)`, opacity: 0 }
+      ], {
+        duration: 420,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "forwards"
+      }).onfinish = () => ring.remove();
+
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "click-sparkle";
+        el.textContent = SPARKLE_GLYPHS[i % SPARKLE_GLYPHS.length];
+        const color = SPARKLE_COLORS[i % SPARKLE_COLORS.length];
+        el.style.color = color;
+        el.style.fontSize = (13 + (i % 4) * 3) + "px";
+        el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(0.4)`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.3 - 0.15);
+        const dist = 34 + Math.random() * 44;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 14;
+        const spin = (Math.random() - 0.5) * 180;
+        const duration = 520 + Math.random() * 180;
+
+        el.animate([
+          { transform: `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(0.4) rotate(0deg)`, opacity: 1 },
+          { transform: `translate3d(${x + dx}px, ${y + dy}px, 0) translate(-50%, -50%) scale(1.15) rotate(${spin}deg)`, opacity: 0 }
+        ], {
+          duration: duration,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "forwards"
+        }).onfinish = () => el.remove();
+      }
+    }
+
+    function spawnDragTrail(x, y) {
       const now = performance.now();
       if (now - lastTrailTime < 28) return;
       lastTrailTime = now;
 
-      const trailColors = ["#ff85ad", "#6ee7b7", "#d8b4fe", "#fde047", "#ffffff"];
       const dot = document.createElement("span");
       dot.className = "trail-dot";
-      const color = trailColors[Math.floor(Math.random() * trailColors.length)];
-      dot.style.color = color;
+      const color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
       dot.style.background = color;
-      dot.style.left = x + "px";
-      dot.style.top = y + "px";
+      dot.style.color = color;
+      dot.style.transform = `translate3d(${x - 3.5}px, ${y - 3.5}px, 0) scale(1)`;
       document.body.appendChild(dot);
 
+      const driftX = (Math.random() - 0.5) * 16;
+      const driftY = -10 - Math.random() * 14;
+
       dot.animate([
-        { transform: "translate(-50%, -50%) scale(1)", opacity: 0.9 },
-        { transform: "translate(-50%, -62%) scale(0.15)", opacity: 0 }
+        { transform: `translate3d(${x - 3.5}px, ${y - 3.5}px, 0) scale(1.15)`, opacity: 0.95 },
+        { transform: `translate3d(${x + driftX - 3.5}px, ${y + driftY - 3.5}px, 0) scale(0.15)`, opacity: 0 }
       ], {
-        duration: 380,
+        duration: 420,
         easing: "ease-out",
         fill: "forwards"
       }).onfinish = () => dot.remove();
     }
 
     document.addEventListener("pointerdown", (e) => {
-      spawnTouchBurst(e.clientX, e.clientY, false);
-      spawnGlowTrailDot(e.clientX, e.clientY);
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      spawnClickSparkles(e.clientX, e.clientY);
     }, { passive: true });
 
-    let isPointerDragging = false;
     document.addEventListener("pointermove", (e) => {
-      spawnGlowTrailDot(e.clientX, e.clientY);
-      if (isPointerDragging) {
-        spawnTouchBurst(e.clientX, e.clientY, true);
+      if (e.pointerType === "mouse") {
+        if ((e.buttons & 1) === 1) {
+          spawnDragTrail(e.clientX, e.clientY);
+        }
+      } else {
+        spawnDragTrail(e.clientX, e.clientY);
       }
     }, { passive: true });
 
-    window.addEventListener("pointerup", () => { isPointerDragging = false; }, { passive: true });
-    window.addEventListener("pointercancel", () => { isPointerDragging = false; }, { passive: true });
-    document.addEventListener("pointerdown", () => { isPointerDragging = true; }, { passive: true });
-
     // ==========================================
-    // 9. เริ่มต้นระบบทั้งหมดทันทีเมื่อเปิดหน้าเว็บ
+    // 9. เริ่มต้นระบบทั้งหมดทันที
     // ==========================================
-    function dismissEntryLoader() {
-      const loader = document.getElementById("entryLoader");
-      if (loader && !loader.classList.contains("hide")) {
-        loader.classList.add("hide");
-      }
-    }
-
     syncAutoTimeTheme();
     updateStoreOpenStatus();
-    setInterval(() => {
-      syncAutoTimeTheme();
-      updateStoreOpenStatus();
-    }, 30000);
+    setInterval(syncAutoTimeTheme, 30000);
+    setInterval(updateStoreOpenStatus, 30000);
 
     initConcertLedBulbs();
     requestAnimationFrame(tickConcertLedSmooth);
+
     initAmbientStardust();
     renderProductsOnce();
     updateCartUI();
 
-    setTimeout(dismissEntryLoader, 1080);
-    window.addEventListener("load", () => {
-      setTimeout(dismissEntryLoader, 650);
-    });
-
     setTimeout(() => {
-      triggerCatAndFairyFloatBurst();
-      setInterval(triggerCatAndFairyFloatBurst, 10000);
-    }, 1400);
+      playPeriodicCatFairyCycle();
+      setInterval(playPeriodicCatFairyCycle, 10000);
+    }, 1600);
+
+    (function hideEntryLoaderFast() {
+      const loader = document.getElementById("entryLoader");
+      if (!loader) return;
+      setTimeout(() => {
+        loader.classList.add("hide");
+        setTimeout(() => {
+          if (loader && loader.parentNode) loader.remove();
+        }, 200);
+      }, 1050);
+    })();
   </script>
 </body>
 </html>
