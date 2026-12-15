@@ -453,6 +453,58 @@
       }
     }
 
+    /* ==========================================
+       [ສ່ວນທີ່ 8] Non-Interactive Cat + Fairy Burst Animation Every 10s
+       ========================================== */
+    .periodic-cat-fairy-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 55;
+      pointer-events: none !important;
+      user-select: none !important;
+      touch-action: none !important;
+      overflow: hidden;
+    }
+
+    .cat-fairy-actor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 138px;
+      height: 92px;
+      pointer-events: none !important;
+      user-select: none !important;
+      will-change: transform, opacity, filter;
+      filter:
+        drop-shadow(0 0 12px rgba(255, 133, 173, 0.85))
+        drop-shadow(0 0 24px rgba(192, 132, 252, 0.65))
+        drop-shadow(0 0 32px rgba(110, 231, 183, 0.55));
+    }
+
+    .cat-fairy-actor svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .cat-fairy-firework-spark {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none !important;
+      user-select: none !important;
+      z-index: 56;
+      line-height: 1;
+      text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.98),
+        0 0 16px currentColor;
+      will-change: transform, opacity;
+    }
+
     /* Click & Drag Sparkle Particles */
     .click-sparkle {
       position: fixed;
@@ -659,7 +711,6 @@
       transition: opacity var(--mode-speed) ease, filter var(--mode-speed) ease, transform var(--mode-speed) ease;
     }
 
-    /* Light Mode Active: Left Sun bright & glowing, Right Moon dimmed & faded */
     .theme-lr-slot.sun-slot {
       opacity: 1;
       filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.9)) brightness(1.05);
@@ -672,7 +723,6 @@
       transform: scale(0.88);
     }
 
-    /* Dark Mode Active: Right Moon bright & glowing, Left Sun dimmed & faded */
     [data-theme="dark"] .theme-lr-slot.sun-slot {
       opacity: 0.32;
       filter: grayscale(0.55) brightness(0.75);
@@ -960,7 +1010,7 @@
       );
       border: 2px solid rgba(255, 143, 177, 0.85);
       border-radius: 24px;
-      padding: 20px 18px;
+      padding: 20px 18px 18px;
       text-align: center;
       box-shadow:
         0 5px 16px rgba(232, 90, 132, 0.14),
@@ -1181,11 +1231,175 @@
       background: rgba(255, 255, 255, 0.62);
       border-radius: 18px;
       padding: 8px 12px;
+      margin-bottom: 12px;
     }
 
     [data-theme="dark"] .hero-note {
       text-shadow: none;
       background: rgba(34, 21, 31, 0.62);
+    }
+
+    /* ==========================================
+       [ສ່ວນທີ່ 7] Concert LED Scrolling Sign Inside Welcome Frame
+       ========================================== */
+    .concert-led-sign {
+      position: relative;
+      width: 100%;
+      margin-top: 4px;
+      border-radius: 18px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #2b1329 0%, #3b1438 50%, #162a2c 100%);
+      border: 2px solid #ff85ad;
+      box-shadow:
+        0 0 12px rgba(255, 122, 162, 0.55),
+        0 0 22px rgba(192, 132, 252, 0.32),
+        inset 0 0 12px rgba(255, 133, 173, 0.25);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [data-theme="dark"] .concert-led-sign {
+      background: linear-gradient(90deg, #1b0c1a 0%, #2b0f2a 50%, #0f2022 100%);
+      border-color: #ff9ec2;
+      box-shadow:
+        0 0 14px rgba(255, 133, 173, 0.62),
+        0 0 24px rgba(52, 211, 153, 0.3),
+        inset 0 0 14px rgba(255, 133, 173, 0.28);
+    }
+
+    /* Decorative Concert LED Bulbs Along Top & Bottom Edges */
+    .led-bulb-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 5px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .led-bulb-strip.top-strip {
+      top: 1.5px;
+    }
+
+    .led-bulb-strip.bottom-strip {
+      bottom: 1.5px;
+    }
+
+    .led-bulb {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 6px #fde047, 0 0 10px #ff7aa2;
+      animation: ledBulbChase 1.1s infinite alternate ease-in-out;
+    }
+
+    .led-bulb:nth-child(2n) {
+      background: #6ee7b7;
+      box-shadow: 0 0 6px #6ee7b7, 0 0 10px #34d399;
+      animation-delay: 0.28s;
+    }
+
+    .led-bulb:nth-child(3n) {
+      background: #ff85ad;
+      box-shadow: 0 0 6px #ff85ad, 0 0 10px #f472b6;
+      animation-delay: 0.55s;
+    }
+
+    @keyframes ledBulbChase {
+      0% { opacity: 0.35; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1.22); }
+    }
+
+    .concert-led-tag {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #064e3b;
+      background: linear-gradient(135deg, #fde047 0%, #6ee7b7 100%);
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(110, 231, 183, 0.55);
+      white-space: nowrap;
+    }
+
+    .concert-led-viewport {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    /* Smooth Right-to-Left Marquee Track */
+    .concert-led-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: concertMarqueeScroll 20s linear infinite;
+    }
+
+    .concert-led-sign:hover .concert-led-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes concertMarqueeScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .concert-led-item {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff5fa;
+      letter-spacing: 0.3px;
+      padding-right: 36px;
+      text-shadow:
+        0 0 6px rgba(255, 133, 173, 0.95),
+        0 0 14px rgba(244, 114, 182, 0.75),
+        0 0 22px rgba(110, 231, 183, 0.45);
+    }
+
+    .concert-led-item .led-highlight-pink {
+      color: #ff9ec2;
+      text-shadow: 0 0 8px rgba(255, 107, 157, 1), 0 0 16px rgba(255, 133, 173, 0.8);
+    }
+
+    .concert-led-item .led-highlight-mint {
+      color: #6ee7b7;
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.95), 0 0 16px rgba(110, 231, 183, 0.75);
+    }
+
+    @media (max-width: 480px) {
+      .concert-led-sign {
+        padding: 7px 9px;
+        gap: 6px;
+      }
+      .concert-led-tag {
+        font-size: 0.66rem;
+        padding: 2px 7px;
+      }
+      .concert-led-item {
+        font-size: 0.8rem;
+        padding-right: 28px;
+      }
     }
 
     /* Section Title with Line-Art Cat Accent */
@@ -1315,7 +1529,6 @@
       }
     }
 
-    /* Smooth gentle pop when selecting a package (no line jitter or page refresh) */
     .product-card.nudge-gentle {
       animation: gentleCardPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -1326,7 +1539,6 @@
       100% { transform: scale(1); }
     }
 
-    /* Cute Swirled Pastel Mint Cloud Mascot on Bottom-Right Corner of Cloud Frame */
     .card-cloud-mascot {
       position: absolute;
       bottom: -22px;
@@ -1339,7 +1551,6 @@
       filter: drop-shadow(0 3px 6px rgba(74, 53, 64, 0.16));
     }
 
-    /* Clinging Line-Art Cat on Top-Left of Product Card Frame */
     .card-top-cat-line {
       position: absolute;
       top: -21px;
@@ -1380,7 +1591,6 @@
       margin-bottom: 10px;
     }
 
-    /* Clean App Logo Wrapper */
     .app-icon-wrap {
       position: relative;
       width: 54px;
@@ -1483,7 +1693,6 @@
       color: #ffb8d4;
     }
 
-    /* Package Pills */
     .pkg-list {
       display: flex;
       flex-wrap: wrap;
@@ -1537,7 +1746,6 @@
         0 0 0 2.5px rgba(52, 211, 153, 0.2);
     }
 
-    /* Distinct Layered Price Box at the Bottom of Each Product Card */
     .price-row {
       display: flex;
       align-items: center;
@@ -1618,7 +1826,6 @@
       transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    /* Pastel Purple "+ ໃສ່ກະຕ່າ" Button (Bright & High-Contrast in Both Modes) */
     .btn-add {
       background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);
       color: #3b0764;
@@ -1907,9 +2114,7 @@
       transform: scale(1.3);
     }
 
-    /* ==========================================
-       First-Order Confirmation Popup (1.3s 1-100% Loader + Theme & Cat Styled)
-       ========================================== */
+    /* First-Order Confirmation Popup */
     .first-order-card {
       position: relative;
       background: linear-gradient(180deg, var(--surface) 0%, var(--pink-bg) 100%);
@@ -2060,7 +2265,6 @@
       line-height: 1.45;
     }
 
-    /* Flying Cart Animation Element (120fps Smooth) */
     .flying-cart-bubble {
       position: fixed;
       left: 0;
@@ -2214,7 +2418,6 @@
       gap: 10px;
     }
 
-    /* High-Contrast Layered Total Price Box in Cart & Bill */
     .total-row {
       display: flex;
       justify-content: space-between;
@@ -2315,7 +2518,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Redirect Progress Bar */
     .wa-redirect-bar {
       width: 100%;
       height: 8px;
@@ -2416,7 +2618,6 @@
       cursor: pointer;
     }
 
-    /* Luminous Pastel-Neon Toast Notification + Floating Sparkles */
     .toast {
       position: fixed;
       bottom: 102px;
@@ -2591,6 +2792,9 @@
   <!-- Soft Pastel Bokeh Dots Layer Behind Cards -->
   <div class="ambient-stardust" id="ambientStardust" aria-hidden="true"></div>
 
+  <!-- [ສ່ວນທີ່ 8] Pure Non-Interactive Ambient Layer for Cat + Fairy Every 10s -->
+  <div class="periodic-cat-fairy-layer" id="periodicCatFairyLayer" aria-hidden="true"></div>
+
   <!-- Background Music Playlist -->
   <audio id="bgMusic" preload="none"></audio>
 
@@ -2749,6 +2953,23 @@
           <p class="hero-note">
             💖 ບໍລິການແອັບແຕ່ງຮູບ-ວິດີໂອ VIP ລາຄາໜ້າຮັກ ໃຊ້ງານງ່າຍ ປອດໄພ ມີປະກັນຕະຫຼອດອາຍຸການໃຊ້ງານ ເລືອກແພັກເກັດແລ້ວກົດສັ່ງຜ່ານ WhatsApp ໄດ້ເລີຍ!
           </p>
+
+          <!-- [ສ່ວນທີ່ 7] Concert LED Scrolling Marquee Sign Inside Welcome Frame -->
+          <div class="concert-led-sign" aria-label="ປ້າຍໄຟ LED ຕ້ອນຮັບຮ້ານ">
+            <div class="led-bulb-strip top-strip" id="ledTopBulbs"></div>
+            <span class="concert-led-tag">🎤 LIVE LED</span>
+            <div class="concert-led-viewport">
+              <div class="concert-led-track" id="concertLedTrack">
+                <span class="concert-led-item">
+                  ✨ ຍິນດີຕ້ອນຮັບສູ່ <span class="led-highlight-pink">Pmellow.apps</span> 🎀🐱 ແອັບ VIP ຄຸນນະພາບ ພ້ອມສົ່ງໄວ • 📞 ເບີໂທຕິດຕໍ່ແອັດມິນ: <span class="led-highlight-mint">20 5658 1224</span> • 📘 ເພສ Facebook: <span class="led-highlight-pink">Pmellow.apps</span> 🌸
+                </span>
+                <span class="concert-led-item">
+                  ✨ ຍິນດີຕ້ອນຮັບສູ່ <span class="led-highlight-pink">Pmellow.apps</span> 🎀🐱 ແອັບ VIP ຄຸນນະພາບ ພ້ອມສົ່ງໄວ • 📞 ເບີໂທຕິດຕໍ່ແອັດມິນ: <span class="led-highlight-mint">20 5658 1224</span> • 📘 ເພສ Facebook: <span class="led-highlight-pink">Pmellow.apps</span> 🌸
+                </span>
+              </div>
+            </div>
+            <div class="led-bulb-strip bottom-strip" id="ledBottomBulbs"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -2790,7 +3011,7 @@
     <span class="floating-red-badge" id="floatingCartCount">0</span>
   </button>
 
-  <!-- First-Order Confirmation Popup (1.3s 1-100% Loader Every Open/Close) -->
+  <!-- First-Order Confirmation Popup -->
   <div class="overlay-center" id="firstOrderOverlay">
     <div class="first-order-card" role="dialog" aria-modal="true" aria-labelledby="firstOrderQuestion">
       <div class="first-order-top-cat" aria-hidden="true">
@@ -2912,7 +3133,7 @@
     </div>
   </div>
 
-  <!-- Loading Animation (Generating Bill / Quick-Buy 1-70-100% 1.1s Loader) -->
+  <!-- Loading Animation -->
   <div class="overlay-center" id="loadingOverlay">
     <div class="loading-card" id="loadingCardBox">
       <div class="spinner"></div>
@@ -2969,8 +3190,6 @@
   <script>
     // ==========================================
     // 0. ระบบสลับโหมด Two-Tone (Pastel Light / Pastel Dark)
-    //    - เครื่องที่ใช้ Dark Mode -> ล็อก Dark Mode ทันที
-    //    - เครื่องที่ใช้ Light Mode -> สลับอัตโนมัติตามเวลาท้องถิ่น (18:30 - 06:59 มืด / 07:00 - 18:29 แจ้ง)
     // ==========================================
     function syncThemeUI(theme) {
       const meta = document.getElementById("themeColorMeta");
@@ -3157,7 +3376,6 @@
         </svg>`
     };
 
-    // Cute Pastel Swirled Cloud Mascot for Bottom-Right Corner of Cloud Frame
     const CARD_CLOUD_MASCOT = `
       <svg viewBox="0 0 68 56" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -3176,7 +3394,6 @@
       </svg>
     `;
 
-    // Clinging Line-Art Cat on Top-Left of Product Card Frame
     const CARD_TOP_CAT_LINE = `
       <svg viewBox="0 0 56 38" fill="none" stroke="#ff6b9d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
         <path d="M10 18 L8 6 L19 12 Q28 10 37 12 L48 6 L46 18 Q51 23 49 31 C46 37 10 37 7 31 C5 23 10 18 10 18 Z" fill="#fff5f8"/>
@@ -3186,7 +3403,6 @@
       </svg>
     `;
 
-    // Small Line-Art Cat Next to Product Title
     const TITLE_CAT_LINE = `
       <svg width="24" height="18" viewBox="0 0 40 30" fill="none" stroke="#ff6b9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
         <path d="M6 13 L4 4 L13 9 Q20 7 27 9 L36 4 L34 13 Q38 17 36 23 C33 28 7 28 4 23 C2 17 6 13 6 13 Z" fill="#fff5f8"/>
@@ -3197,18 +3413,17 @@
     `;
 
     // ==========================================
-    // 3. รายการสินค้าและแพ็กเกจทั้งหมด
+    // 3. [ສ່ວນທີ່ 9] รายการสินค้า Meitu S VIP ກັບເປັນ 5 ມື້ຄືເກົ່າ
     // ==========================================
     const PRODUCTS = [
       {
         id: "meitu",
         name: "Meitu S VIP (ເໝີຍຕູ່ S VIP)",
         badge: "ຂາຍດີ 🔥",
-        promo: "🔥 ໂປຣສະເພາະມື້ນີ້ເທົ່ານັ້ນ! 5 ມື້ ຮັບ 5 ແຖມ 5 (1 ແຖມ 1) 🔥",
         description: "ແຕ່ງໜ້າ ປັບຫຸ່ນ ລົບຄົນພື້ນຫຼັງ AI ຄົບທຸກຟັງຊັນ S VIP",
         packages: [
           { label: "1 ມື້", price: 15000 },
-          { label: "5 ແຖມ 5 ມື້ (1 ແຖມ 1) 🔥", price: 19000 },
+          { label: "5 ມື້", price: 19000 },
           { label: "7 ມື້", price: 25000 },
           { label: "30 ມື້", price: 65000 }
         ]
@@ -3270,7 +3485,7 @@
     ];
 
     // ==========================================
-    // 4. ระบบทำงานหลักของเว็บไซต์ (ไม่รีเฟรชหน้าสินค้าเลย)
+    // 4. ระบบทำงานหลักของเว็บไซต์
     // ==========================================
     const selectedPkg = {};
     PRODUCTS.forEach(p => { selectedPkg[p.id] = 0; });
@@ -3443,7 +3658,6 @@
       }, 450);
     }
 
-    // Build product cards ONCE and NEVER overwrite grid.innerHTML again
     function renderProductsOnce() {
       const grid = document.getElementById("productGrid");
       if (!grid || grid.dataset.initialized === "1") return;
@@ -3497,7 +3711,6 @@
       }).join("");
     }
 
-    // Real-time smooth package & price update without page refresh or line jitter
     function selectPackage(productId, pkgIndex) {
       selectedPkg[productId] = pkgIndex;
       const product = PRODUCTS.find(p => p.id === productId);
@@ -3529,7 +3742,6 @@
       triggerGentleCardNudge(card);
     }
 
-    // 1.3s (1300ms) 1% -> 100% progress animation for opening or closing the first-order popup
     function runPopup1300msLoader(labelText, onComplete) {
       if (firstOrderAnimRaf) cancelAnimationFrame(firstOrderAnimRaf);
       const loadingStage = document.getElementById("firstOrderLoadingStage");
@@ -3613,7 +3825,6 @@
       });
     }
 
-    // 120fps smooth cart flight from origin button/card to bottom-right cart + ~2x bouncy catch
     function launchCartFlightToBottomRight(sourceEl, onArrived) {
       const destBtn = document.getElementById("floatingCartBtn");
       if (!destBtn) {
@@ -3646,7 +3857,6 @@
 
       function animateFlight(now) {
         const rawT = Math.min(1, (now - flightStart) / flightDuration);
-        // Smooth ease-in-out curve at high frame rate (up to 120fps)
         const ease = rawT < 0.5
           ? 4 * rawT * rawT * rawT
           : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
@@ -3664,7 +3874,6 @@
         } else {
           bubble.remove();
 
-          // Bottom-right cart jumps to receive order and stretches/bounces to ~2x size then returns to normal
           destBtn.classList.remove("catch-bounce-2x");
           void destBtn.offsetWidth;
           destBtn.classList.add("catch-bounce-2x");
@@ -3679,7 +3888,6 @@
       requestAnimationFrame(animateFlight);
     }
 
-    // Top-right cart brief colored glow burst + number bounce
     function triggerTopCartBurst() {
       const topCartBtn = document.getElementById("topCartBtn");
       const badgeEl = document.getElementById("cartCount");
@@ -3761,7 +3969,6 @@
       }
     }
 
-    // 1.1s (1100ms) 1% -> 70% -> 100% animation for "ສັ່ງເລີຍ"
     function runQuickBuy1100msLoader(onComplete) {
       if (quickBuyAnimRaf) cancelAnimationFrame(quickBuyAnimRaf);
       const overlay = document.getElementById("loadingOverlay");
@@ -3786,10 +3993,8 @@
         const t = Math.min(1, elapsed / duration);
         let pct;
         if (t <= 0.65) {
-          // 1% -> 70% in first 65% of 1.1s
           pct = Math.round(1 + (t / 0.65) * 69);
         } else {
-          // 70% -> 100% in remaining 35% of 1.1s
           pct = Math.round(70 + ((t - 0.65) / 0.35) * 30);
         }
         pct = Math.max(1, Math.min(100, pct));
@@ -4011,7 +4216,6 @@
       updateCartUI();
       closeBill();
 
-      // Show 1.4s loading animation before entering WhatsApp chat
       const waOverlay = document.getElementById("whatsappLoadingOverlay");
       const waBar = document.getElementById("waRedirectBar");
       if (waBar) {
@@ -4038,8 +4242,8 @@
       "feelingfestivemusic.mp3"
     ];
 
-    const BG_VIDEO_RATE = 0.97; // ช้าลง 3% ให้สมูทและนุ่มนวล
-    const MUSIC_VOLUME = 0.65;  // ความดังเพลง 65% (จากเดิม 100%)
+    const BG_VIDEO_RATE = 0.97;
+    const MUSIC_VOLUME = 0.65;
 
     const videoEl = document.getElementById("promoVideo");
     const bgMusic = document.getElementById("bgMusic");
@@ -4145,7 +4349,212 @@
     }
 
     // ==========================================
-    // 6. เอฟเฟกต์จุดโบเก้พาสเทลพื้นหลัง + ประกายฟุ้งลากตามนิ้ว/เมาส์
+    // 6. [ສ່ວນທີ່ 7] Concert LED Bulb Strip Generator
+    // ==========================================
+    function initConcertLedBulbs() {
+      const topStrip = document.getElementById("ledTopBulbs");
+      const bottomStrip = document.getElementById("ledBottomBulbs");
+      const count = 18;
+      if (topStrip) {
+        topStrip.innerHTML = Array.from({ length: count }, () => '<span class="led-bulb"></span>').join("");
+      }
+      if (bottomStrip) {
+        bottomStrip.innerHTML = Array.from({ length: count }, () => '<span class="led-bulb"></span>').join("");
+      }
+    }
+
+    // ==========================================
+    // 7. [ສ່ວນທີ່ 8] Non-Interactive Cat + Fairy Burst Every 10s
+    // ==========================================
+    const CAT_FAIRY_SVG = `
+      <svg viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fairyWingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+            <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.82"/>
+            <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.85"/>
+          </linearGradient>
+          <linearGradient id="fairyDressGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9ec2"/>
+            <stop offset="100%" stop-color="#e9d5ff"/>
+          </linearGradient>
+          <linearGradient id="catBodyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#ffe4ee"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sparkle Starburst Accents -->
+        <path d="M22 18 L25 26 L33 29 L25 32 L22 40 L19 32 L11 29 L19 26 Z" fill="#fde047"/>
+        <path d="M156 14 L158.5 21 L165.5 23.5 L158.5 26 L156 33 L153.5 26 L146.5 23.5 L153.5 21 Z" fill="#6ee7b7"/>
+        <circle cx="90" cy="14" r="3.5" fill="#ff85ad"/>
+
+        <!-- Cute Pastel Cat on Left -->
+        <g transform="translate(24, 30)">
+          <!-- Swishing Tail -->
+          <path d="M12 52 C-4 50 -6 30 6 24" fill="none" stroke="#ff7aa2" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Cat Ears -->
+          <path d="M18 24 L14 6 L30 16 Z" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M48 24 L52 6 L36 16 Z" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M19 20 L17 11 L26 16 Z" fill="#ffb8d2"/>
+          <path d="M47 20 L49 11 L40 16 Z" fill="#ffb8d2"/>
+          <!-- Cat Head & Body -->
+          <ellipse cx="33" cy="36" rx="22" ry="18" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4"/>
+          <ellipse cx="33" cy="56" rx="16" ry="13" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4"/>
+          <!-- Happy Eyes & Rosy Cheeks -->
+          <path d="M23 34 Q26.5 30 30 34" fill="none" stroke="#4a3540" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M36 34 Q39.5 30 43 34" fill="none" stroke="#4a3540" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="20" cy="39" rx="4.2" ry="2.2" fill="#ff85ad" opacity="0.75"/>
+          <ellipse cx="46" cy="39" rx="4.2" ry="2.2" fill="#ff85ad" opacity="0.75"/>
+          <path d="M30 39 Q33 42.5 36 39" fill="none" stroke="#4a3540" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Cute Paw -->
+          <circle cx="24" cy="63" r="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
+          <circle cx="42" cy="63" r="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
+        </g>
+
+        <!-- Pastel Fairy Companion on Right -->
+        <g transform="translate(96, 22)">
+          <!-- Fluttering Wings -->
+          <ellipse cx="14" cy="34" rx="13" ry="8" transform="rotate(-24 14 34)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.8"/>
+          <ellipse cx="46" cy="34" rx="13" ry="8" transform="rotate(24 46 34)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.8"/>
+          <!-- Fairy Halo -->
+          <ellipse cx="30" cy="9" rx="11" ry="3.2" fill="none" stroke="#fde047" stroke-width="2.2"/>
+          <!-- Hair & Head -->
+          <circle cx="30" cy="24" r="12" fill="#fff0f6" stroke="#c084fc" stroke-width="2.2"/>
+          <circle cx="26" cy="24" r="1.9" fill="#4a3540"/>
+          <circle cx="34" cy="24" r="1.9" fill="#4a3540"/>
+          <path d="M27.5 28 Q30 30.5 32.5 28" fill="none" stroke="#ff6b9d" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Pastel Dress -->
+          <path d="M22 36 L38 36 L44 56 L16 56 Z" fill="url(#fairyDressGrad)" stroke="#c084fc" stroke-width="2"/>
+          <!-- Magic Star Wand -->
+          <line x1="42" y1="42" x2="54" y2="24" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M55 15 L57.5 20.5 L63 21.5 L59 25.5 L60 31 L55 28.2 L50 31 L51 25.5 L47 21.5 L52.5 20.5 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.3" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    `;
+
+    function spawnFireworkBurstAt(centerX, centerY) {
+      const layer = document.getElementById("periodicCatFairyLayer");
+      if (!layer) return;
+
+      const glyphs = ["✦", "✧", "❀", "♡", "·", "✿"];
+      const palette = ["#ff7aa2", "#fde047", "#6ee7b7", "#d8b4fe", "#ffffff", "#fda4af"];
+      const total = 18;
+
+      for (let i = 0; i < total; i++) {
+        const p = document.createElement("span");
+        p.className = "cat-fairy-firework-spark";
+        p.textContent = glyphs[i % glyphs.length];
+        const color = palette[i % palette.length];
+        p.style.color = color;
+        p.style.fontSize = (11 + (i % 4) * 3) + "px";
+        p.style.transform = `translate3d(${centerX}px, ${centerY}px, 0) scale(0.35)`;
+        layer.appendChild(p);
+
+        const angle = (Math.PI * 2 * i) / total + (Math.random() * 0.25 - 0.125);
+        const speedDist = 36 + Math.random() * 46;
+        const dx = Math.cos(angle) * speedDist;
+        const dy = Math.sin(angle) * speedDist - 12;
+        const spin = (Math.random() - 0.5) * 160;
+        const dur = 520 + Math.random() * 200;
+        const start = performance.now();
+
+        function animateSpark(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const easeOut = 1 - Math.pow(1 - t, 3);
+          const curX = centerX + dx * easeOut;
+          const curY = centerY + dy * easeOut + 14 * t * t;
+          const sc = t < 0.25 ? 0.35 + (t / 0.25) * 0.85 : 1.2 * (1 - (t - 0.25) / 0.75);
+          const op = t < 0.7 ? 1 : Math.max(0, 1 - (t - 0.7) / 0.3);
+
+          p.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${Math.max(0.05, sc).toFixed(2)}) rotate(${(spin * easeOut).toFixed(0)}deg)`;
+          p.style.opacity = op.toFixed(2);
+
+          if (t < 1) {
+            requestAnimationFrame(animateSpark);
+          } else {
+            p.remove();
+          }
+        }
+
+        requestAnimationFrame(animateSpark);
+      }
+    }
+
+    function triggerCatAndFairyFloatBurst() {
+      const layer = document.getElementById("periodicCatFairyLayer");
+      if (!layer) return;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const actorWidth = 138;
+      const actorHeight = 92;
+
+      const minX = 14;
+      const maxX = Math.max(minX + 20, vw - actorWidth - 14);
+      const startX = minX + Math.random() * (maxX - minX);
+      const startY = Math.min(vh - 30, vh * 0.74 + Math.random() * 28);
+      const endY = Math.max(82, vh * 0.24 + Math.random() * 45);
+      const driftX = (Math.random() - 0.5) * 34;
+
+      const actor = document.createElement("div");
+      actor.className = "cat-fairy-actor";
+      actor.innerHTML = CAT_FAIRY_SVG;
+      layer.appendChild(actor);
+
+      // Firework pop right as the cat + fairy appear
+      spawnFireworkBurstAt(startX + actorWidth * 0.5, startY + actorHeight * 0.45);
+
+      const totalDuration = 1650; // Fast & crisp glide then fade out
+      const startTime = performance.now();
+      let midBurstFired = false;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / totalDuration);
+
+        // Smooth upward float with gentle wave
+        const smoothUp = 1 - Math.pow(1 - t, 2.2);
+        const curX = Math.max(10, Math.min(vw - actorWidth - 10, startX + driftX * smoothUp + Math.sin(t * Math.PI * 2.5) * 10));
+        const curY = startY + (endY - startY) * smoothUp;
+
+        if (!midBurstFired && t >= 0.42) {
+          midBurstFired = true;
+          spawnFireworkBurstAt(curX + actorWidth * 0.52, curY + actorHeight * 0.42);
+        }
+
+        // Pop in quickly (0 -> 0.16), hold gently, then fade out cleanly (0.52 -> 1.0)
+        let scale = 1;
+        let opacity = 1;
+        if (t < 0.16) {
+          const inT = t / 0.16;
+          scale = 0.55 + 0.52 * (1 - Math.pow(1 - inT, 3));
+          opacity = inT;
+        } else if (t < 0.52) {
+          scale = 1.07 - 0.05 * ((t - 0.16) / 0.36);
+          opacity = 1;
+        } else {
+          const outT = (t - 0.52) / 0.48;
+          scale = 1.02 - 0.22 * outT;
+          opacity = Math.max(0, 1 - Math.pow(outT, 1.4));
+        }
+
+        actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        actor.style.opacity = opacity.toFixed(3);
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          spawnFireworkBurstAt(curX + actorWidth * 0.5, curY + actorHeight * 0.45);
+          actor.remove();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    // ==========================================
+    // 8. เอฟเฟกต์จุดโบเก้พาสเทลพื้นหลัง + ประกายฟุ้งลากตามนิ้ว/เมาส์
     // ==========================================
     function initAmbientStardust() {
       const container = document.getElementById("ambientStardust");
@@ -4229,7 +4638,6 @@
       }
     }
 
-    // Fairy-dust sparkle trail following cursor / finger drag
     let lastTrailTime = 0;
     let lastTrailX = -999;
     let lastTrailY = -999;
@@ -4275,21 +4683,21 @@
         const dot = document.createElement("span");
         dot.className = "trail-dot";
         const dotColor = trailColors[Math.floor(Math.random() * trailColors.length)];
-        dot.style.left = (x + (Math.random() - 0.5) * 14) + "px";
-        dot.style.top = (y + (Math.random() - 0.5) * 14) + "px";
+        dot.style.left = (x + (Math.random() - 0.5) * 8) + "px";
+        dot.style.top = (y + (Math.random() - 0.5) * 8) + "px";
         dot.style.backgroundColor = dotColor;
         dot.style.color = dotColor;
         document.body.appendChild(dot);
         activeTrailCount++;
 
-        const dotDriftX = (Math.random() - 0.5) * 20;
-        const dotDriftY = -6 - Math.random() * 16;
+        const dDriftX = (Math.random() - 0.5) * 18;
+        const dDriftY = 6 + Math.random() * 14;
 
         dot.animate([
           { transform: "translate(-50%, -50%) scale(1)", opacity: 0.9 },
-          { transform: `translate(calc(-50% + ${dotDriftX}px), calc(-50% + ${dotDriftY}px)) scale(0.1)`, opacity: 0 }
+          { transform: `translate(calc(-50% + ${dDriftX}px), calc(-50% + ${dDriftY}px)) scale(0.1)`, opacity: 0 }
         ], {
-          duration: 420 + Math.random() * 140,
+          duration: 420 + Math.random() * 120,
           easing: "ease-out",
           fill: "forwards"
         }).onfinish = () => {
@@ -4299,16 +4707,27 @@
       }
     }
 
-    function handlePointerTrail(x, y) {
+    function handlePointerMoveTrail(x, y) {
       const now = performance.now();
       const dist = Math.hypot(x - lastTrailX, y - lastTrailY);
-      if (now - lastTrailTime < 26 && dist < 10) return;
-
-      lastTrailTime = now;
-      lastTrailX = x;
-      lastTrailY = y;
-      spawnTrailSparkle(x, y);
+      if (now - lastTrailTime > 38 && dist > 11) {
+        lastTrailTime = now;
+        lastTrailX = x;
+        lastTrailY = y;
+        spawnTrailSparkle(x, y);
+      }
     }
+
+    document.addEventListener("pointermove", (e) => {
+      handlePointerMoveTrail(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches.length > 0) {
+        const t = e.touches[0];
+        handlePointerMoveTrail(t.clientX, t.clientY);
+      }
+    }, { passive: true });
 
     document.addEventListener("pointerdown", (e) => {
       lastTrailX = e.clientX;
@@ -4316,42 +4735,44 @@
       spawnClickSparkles(e.clientX, e.clientY);
     }, { passive: true });
 
-    document.addEventListener("pointermove", (e) => {
-      handlePointerTrail(e.clientX, e.clientY);
-    }, { passive: true });
-
-    document.addEventListener("touchmove", (e) => {
-      if (e.touches && e.touches.length > 0) {
-        const touch = e.touches[0];
-        handlePointerTrail(touch.clientX, touch.clientY);
-      }
-    }, { passive: true });
-
     // ==========================================
-    // 7. เริ่มทำงานทั้งหมดเมื่อเปิดหน้าเว็บ (~1.4s Entry Loader)
+    // 9. เริ่มต้นใช้งาน (Fast Entry Splash Loader ~1.4s)
     // ==========================================
-    (function bootstrapApp() {
-      syncAutoTimeTheme();
-      setInterval(syncAutoTimeTheme, 15000);
-
-      applySmoothVideoRate();
-      if (bgMusic) bgMusic.volume = MUSIC_VOLUME;
-
-      updateStoreOpenStatus();
-      setInterval(updateStoreOpenStatus, 15000);
-
-      renderProductsOnce();
-      updateCartUI();
-      initAmbientStardust();
-
+    function hideFastEntryLoader() {
       const loader = document.getElementById("entryLoader");
-      if (loader) {
-        setTimeout(() => {
-          loader.classList.add("hide");
-          setTimeout(() => loader.remove(), 220);
-        }, 1400);
-      }
-    })();
+      if (!loader || loader.classList.contains("hide")) return;
+      loader.classList.add("hide");
+      setTimeout(() => {
+        if (loader && loader.parentNode) loader.remove();
+      }, 240);
+    }
+
+    syncAutoTimeTheme();
+    updateStoreOpenStatus();
+    initConcertLedBulbs();
+    renderProductsOnce();
+    updateCartUI();
+    initAmbientStardust();
+
+    // Trigger first cat + fairy burst shortly after entry, then every 10 seconds
+    setTimeout(() => {
+      triggerCatAndFairyFloatBurst();
+      setInterval(() => {
+        if (!document.hidden) {
+          triggerCatAndFairyFloatBurst();
+        }
+      }, 10000);
+    }, 1800);
+
+    setInterval(() => {
+      syncAutoTimeTheme();
+      updateStoreOpenStatus();
+    }, 30000);
+
+    setTimeout(hideFastEntryLoader, 1400);
+    window.addEventListener("load", () => {
+      setTimeout(hideFastEntryLoader, 900);
+    });
   </script>
 </body>
 </html>
