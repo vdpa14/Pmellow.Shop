@@ -159,6 +159,303 @@
       overflow-x: hidden;
     }
 
+    /* ==========================================
+       Entry Splash Loader & Staggered Reveal
+       ========================================== */
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    .entry-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 30% 25%, #ffe6f0 0%, #fff5f8 52%, #e6fcf5 100%);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+    }
+
+    [data-theme="dark"] .entry-loader {
+      background: radial-gradient(circle at 30% 25%, #341d2d 0%, #1e131b 55%, #142a24 100%);
+    }
+
+    .entry-loader.hide {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entry-loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2.5px solid var(--pink-border);
+      border-radius: 30px;
+      padding: 28px 32px;
+      max-width: 310px;
+      width: 100%;
+      box-shadow: 0 16px 36px rgba(255, 122, 162, 0.25);
+      animation: loaderFloatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    [data-theme="dark"] .entry-loader-box {
+      background: rgba(40, 25, 36, 0.9);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 133, 173, 0.2);
+    }
+
+    @keyframes loaderFloatIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .entry-ring-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .entry-ring-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid var(--pink-soft);
+      border-top-color: var(--pink-main);
+      border-right-color: var(--mint-main);
+      animation: spin 0.85s linear infinite;
+    }
+
+    .entry-mascot {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd6e7, #ff9ec2);
+      border: 2px solid #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.3);
+      animation: mascotBounce 1.1s ease-in-out infinite alternate;
+    }
+
+    .entry-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes mascotBounce {
+      from { transform: scale(0.95) translateY(1px); }
+      to { transform: scale(1.04) translateY(-2px); }
+    }
+
+    .entry-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 4px;
+    }
+
+    .entry-sub {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .entry-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      overflow: hidden;
+      border: 1px solid var(--pink-border);
+    }
+
+    .entry-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink-main), var(--mint-main));
+      animation: entryProgressFill 1.95s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes entryProgressFill {
+      0% { width: 0%; }
+      65% { width: 78%; }
+      100% { width: 100%; }
+    }
+
+    /* Initial hidden states before page reveal */
+    body.is-loading .bg-video-wrap video {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    body.is-loading header {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+
+    body.is-loading .hero-card {
+      opacity: 0;
+      transform: translateY(24px) scale(0.94);
+    }
+
+    body.is-loading .section-head {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+    }
+
+    body.is-loading .product-card {
+      opacity: 0;
+      transform: translateY(24px) scale(0.94);
+    }
+
+    body.is-loading .app-icon-wrap {
+      opacity: 0;
+      transform: scale(0.6) rotate(-10deg);
+    }
+
+    body.is-loading .floating-admin-btn,
+    body.is-loading .floating-cart-btn {
+      opacity: 0;
+      transform: translateY(20px) scale(0.85);
+    }
+
+    /* Smooth Staggered Animations after loader finishes */
+    body.is-ready .bg-video-wrap video {
+      animation: videoFadeReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+    }
+
+    body.is-ready header {
+      animation: headerDropReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+    }
+
+    body.is-ready .hero-card {
+      animation:
+        welcomePopBounce 0.68s cubic-bezier(0.34, 1.45, 0.64, 1) 0.16s both,
+        neonSignGlow 3.4s ease-in-out 0.85s infinite alternate;
+    }
+
+    body.is-ready .section-head {
+      animation: smoothPopUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+    }
+
+    body.is-ready .product-card {
+      animation: smoothPopUp 0.6s cubic-bezier(0.34, 1.38, 0.64, 1) var(--card-delay, 0.44s) both;
+    }
+
+    body.is-ready .app-icon-wrap {
+      animation: logoPopIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) var(--logo-delay, 0.54s) both;
+    }
+
+    body.is-ready .floating-admin-btn {
+      animation: floatBtnPop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) 0.68s both;
+    }
+
+    body.is-ready .floating-cart-btn {
+      animation: floatBtnPop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) 0.76s both;
+    }
+
+    @keyframes videoFadeReveal {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes headerDropReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes welcomePopBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.93);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.015);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes smoothPopUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.94);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.008);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes logoPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) rotate(-10deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.08) rotate(3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes floatBtnPop {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.85);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     /* Full-Screen Background Video (Mobile & Desktop) */
     .bg-video-wrap {
       position: fixed;
@@ -1557,7 +1854,24 @@
     }
   </style>
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- Entry Splash Loading Screen (~2 seconds) -->
+  <div class="entry-loader" id="entryLoader" aria-hidden="true">
+    <div class="entry-loader-box">
+      <div class="entry-ring-wrap">
+        <div class="entry-ring-spin"></div>
+        <div class="entry-mascot">
+          <img src="meitulogo.jpg" alt="Pmellow.shop" onerror="this.parentElement.innerHTML='🎀🐱'">
+        </div>
+      </div>
+      <div class="entry-title">Pmellow.shop 🎀🐱</div>
+      <div class="entry-sub">ກຳລັງເປີດຮ້ານແອັບ VIP ✨</div>
+      <div class="entry-bar">
+        <div class="entry-bar-fill"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Full-Screen Looping Background Video -->
   <div class="bg-video-wrap" aria-hidden="true">
@@ -1600,7 +1914,7 @@
   </header>
 
   <main>
-    <!-- Welcome Banner (Layered Pastel Neon 3D Curvy Sign + Store Hours) -->
+    <!-- Welcome Banner (Layered Pastel Neon 3D Curvy Showcase Sign + Store Hours) -->
     <section class="hero-card">
       <div class="hero-inner-layer">
         <div class="hero-top">
@@ -2062,11 +2376,13 @@
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      grid.innerHTML = PRODUCTS.map(product => {
+      grid.innerHTML = PRODUCTS.map((product, pIdx) => {
         const activeIdx = selectedPkg[product.id] || 0;
         const currentPkg = product.packages[activeIdx];
         const logoSvg = APP_LOGOS[product.id] || "🎀";
         const promoHtml = product.promo ? `<div class="promo-tag">${product.promo}</div>` : "";
+        const cardDelay = (0.42 + pIdx * 0.08).toFixed(2) + "s";
+        const logoDelay = (0.50 + pIdx * 0.08).toFixed(2) + "s";
 
         const pillsHtml = product.packages.map((pkg, idx) => `
           <button
@@ -2076,10 +2392,10 @@
         `).join("");
 
         return `
-          <article class="product-card" id="card-${product.id}">
+          <article class="product-card" id="card-${product.id}" style="--card-delay: ${cardDelay};">
             <div>
               <div class="card-header">
-                <div class="app-icon-wrap">
+                <div class="app-icon-wrap" style="--logo-delay: ${logoDelay};">
                   <div class="app-icon">${logoSvg}</div>
                   <span class="logo-star s1">✦</span>
                   <span class="logo-star s2">✨</span>
@@ -2504,11 +2820,28 @@
       spawnClickSparkles(e.clientX, e.clientY, isActionBtn);
     }, { passive: true });
 
-    // Initialize
+    // ==========================================
+    // 7. เริ่มต้นระบบ + Entry Loading ~2 วินาที
+    // ==========================================
+    function finishEntryLoading() {
+      const loader = document.getElementById("entryLoader");
+      if (loader) {
+        loader.classList.add("hide");
+        setTimeout(() => loader.remove(), 650);
+      }
+      document.body.classList.remove("is-loading");
+      document.body.classList.add("is-ready");
+      if (videoEl && videoEl.paused) {
+        videoEl.play().catch(() => {});
+      }
+    }
+
     syncThemeUI(document.documentElement.getAttribute("data-theme") || "light");
     initAmbientStardust();
     renderProducts();
     updateCartUI();
+
+    setTimeout(finishEntryLoading, 2000);
   </script>
 </body>
 </html>
