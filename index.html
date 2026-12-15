@@ -664,6 +664,9 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 
 <script>
 const $=id=>document.getElementById(id);
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function openExternalLink(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),100)}
+
 function syncThemeUI(t){const m=$("themeColorMeta");if(m)m.setAttribute("content",t==="dark"?"#241620":"#ff9ec2")}
 function applyThemeMode(t,manual=false){document.documentElement.setAttribute("data-theme",t);syncThemeUI(t);if(manual)try{localStorage.setItem("pmellow_theme_manual",t)}catch(e){}}
 function syncAutoTimeTheme(){const t=computeSmartPastelTheme();if(document.documentElement.getAttribute("data-theme")!==t)applyThemeMode(t,false);else syncThemeUI(t)}
@@ -770,7 +773,7 @@ function runAdminChannelTransition(title,sub,cb){
   setTimeout(()=>{if(ov)ov.classList.remove("open");cb&&cb()},460);
 }
 
-function contactViaFacebook(){runAdminChannelTransition("ກຳລັງເຊື່ອມຕໍ່ໄປ Facebook... 💙","ກຳລັງເປີດແຊັດສ່ວນຕົວແອັດມິນ 🎀🐱",()=>{const w=window.open(CONFIG.facebookUrl,"_blank","noopener,noreferrer");if(!w||w.closed||typeof w.closed==="undefined")window.location.href=CONFIG.facebookUrl})}
+function contactViaFacebook(){runAdminChannelTransition("ກຳລັງເຊື່ອມຕໍ່ໄປ Facebook... 💙","ກຳລັງເປີດແຊັດສ່ວນຕົວແອັດມິນ 🎀🐱",()=>openExternalLink(CONFIG.facebookUrl))}
 function contactViaWhatsApp(){runAdminChannelTransition("ກຳລັງເຊື່ອມຕໍ່ໄປ WhatsApp... 💬","ກຳລັງເປີດຫ້ອງແຊັດແອັດມິນຮ້ານ 🎀🐱",()=>openWhatsApp(`ສະບາຍດີ ${CONFIG.shopName} 🌸 ຕ້ອງການສອບຖາມແອັດມິນ`))}
 
 function triggerGentleCardNudge(c){if(!c)return;c.classList.remove("nudge-gentle");void c.offsetWidth;c.classList.add("nudge-gentle");clearTimeout(c._nt);c._nt=setTimeout(()=>c.classList.remove("nudge-gentle"),240)}
@@ -984,7 +987,7 @@ function checkoutWhatsApp(){
 function renderOrderBill(bill){
   $("billCode").textContent=`ລະຫັດ: ${bill.code}`;$("billTime").textContent=bill.time;$("billTotal").textContent=formatPrice(bill.total);
   let html=bill.items.map(i=>`<div class="bill-row"><div><strong>${i.name} (${i.label})</strong><div style="font-size:.8rem;color:var(--text-muted)">${i.os?`📱 ${i.os} • `:""}ຈຳນວນ: ${i.qty}</div></div><strong style="color:var(--mint-dark)">${formatPrice(i.price*i.qty)}</strong></div>`).join("");
-  if(bill.note)html+=`<div style="font-size:.85rem;background:var(--pink-bg);padding:8px 12px;border-radius:14px;margin-top:4px">📝 ໝາຍເຫດ: ${bill.note}</div>`;
+  if(bill.note)html+=`<div style="font-size:.85rem;background:var(--pink-bg);padding:8px 12px;border-radius:14px;margin-top:4px">📝 ໝາຍເຫດ: ${escapeHtml(bill.note)}</div>`;
   $("billItems").innerHTML=html;$("billOverlay").classList.add("open");
 }
 
@@ -1001,7 +1004,7 @@ function submitOrderFinal(){
   setTimeout(()=>{if(wl)wl.classList.remove("open");openWhatsApp(msg);cart=[];saveCart();updateCartUI(false);$("orderNote").value="";orderSessionMode="cart";isOrderSheetMinimized=false;syncCartSheetControls();pendingBill=null},460);
 }
 
-function openWhatsApp(text){const u=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,w=window.open(u,"_blank","noopener,noreferrer");if(!w||w.closed||typeof w.closed==="undefined")window.location.href=u}
+function openWhatsApp(text){openExternalLink(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`)}
 
 /* Unified Lightweight Pastel Snow & Stardust Waves (GPU Compositor Only) */
 function initAmbientSnowAndStardust(){
@@ -1035,6 +1038,7 @@ function initConcertLedMarquee(){
   let singleW=track.firstElementChild.offsetWidth||600,offset=0,last=performance.now();
   const updateW=()=>{if(track.firstElementChild)singleW=track.firstElementChild.offsetWidth||singleW};
   window.addEventListener("resize",updateW,{passive:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(updateW);
   function step(now){
     const dt=Math.min(.05,(now-last)/1000);last=now;
     if(singleW>0){offset-=52*dt;if(Math.abs(offset)>=singleW)offset+=singleW;track.style.transform=`translate3d(${offset}px,0,0)`}
