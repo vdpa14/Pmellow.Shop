@@ -26,6 +26,8 @@ function computeSmartPastelTheme(){try{const m=localStorage.getItem("pmellow_the
 html,body{width:100%;min-height:100%;background-color:var(--pink-bg);transition:background-color var(--mode-speed) ease,color var(--mode-speed) ease}
 body{font-family:'Noto Sans Lao Looped',sans-serif;background:0 0;color:var(--text-main);min-height:100dvh;padding-bottom:104px;position:relative;overflow-x:hidden}
 button,input,select,textarea{font-family:'Noto Sans Lao Looped',sans-serif}
+
+/* Background Video + Pastel Atmosphere */
 .bg-video-wrap{position:fixed;inset:0;width:100vw;height:100dvh;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#ffeaf1 0%,var(--pink-bg) 45%,#f3fdf9 100%);contain:strict}
 [data-theme=dark] .bg-video-wrap{background:linear-gradient(180deg,#281723 0%,#1e131b 50%,#132621 100%)}
 .bg-video-wrap video{position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate3d(-50%,-50%,0) scale(1.02);object-fit:cover;opacity:.92;will-change:transform}
@@ -36,19 +38,43 @@ button,input,select,textarea{font-family:'Noto Sans Lao Looped',sans-serif}
 .backmost-theme-cats-layer{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;user-select:none;overflow:hidden;opacity:.45;contain:strict}
 [data-theme=dark] .backmost-theme-cats-layer{opacity:.35}
 .backmost-theme-cats-layer svg{width:100%;height:100%;display:block}
-.ambient-stardust{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
-.ambient-dot{position:absolute;border-radius:50%;animation:ambientDotFloat var(--dur,4.2s) ease-in-out var(--delay,0s) infinite;will-change:transform,opacity}
-@keyframes ambientDotFloat{0%,100%{opacity:.25;transform:translate3d(0,0,0) scale(.85)}50%{opacity:.75;transform:translate3d(0,-8px,0) scale(1.15)}}
+
+/* Subtle Ambient Stardust + Periodic Falling Snowflakes (GPU Compositor Only) */
+.ambient-stardust{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+.ambient-dot{position:absolute;border-radius:50%;animation:ambientDotFloat var(--dur,4.6s) ease-in-out var(--delay,0s) infinite;will-change:transform,opacity}
+@keyframes ambientDotFloat{0%,100%{opacity:.18;transform:translate3d(0,0,0) scale(.8)}50%{opacity:.62;transform:translate3d(0,-7px,0) scale(1.1)}}
+
+.ambient-snow-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+.snow-flake{position:fixed;left:0;top:0;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;animation:periodicSnowWave var(--sdur,14s) linear var(--sdelay,0s) infinite}
+@keyframes periodicSnowWave{
+  0%{opacity:0;transform:translate3d(var(--sx,50vw),-16px,0) scale(.75)}
+  8%{opacity:var(--sop,.78)}
+  35%{transform:translate3d(calc(var(--sx,50vw) + var(--sway1,14px)),38vh,0) scale(1)}
+  62%{opacity:var(--sop,.78);transform:translate3d(calc(var(--sx,50vw) + var(--sway2,-12px)),76vh,0) scale(.92)}
+  74%{opacity:0;transform:translate3d(calc(var(--sx,50vw) + var(--sway3,8px)),103vh,0) scale(.7)}
+  100%{opacity:0;transform:translate3d(var(--sx,50vw),-16px,0) scale(.75)}
+}
+
+/* Cat + Fairy Flyby Layer (Zero Premature Center Flash, Delicate Small Sparkles) */
 .periodic-cat-fairy-layer{position:fixed;inset:0;width:100vw;height:100dvh;z-index:55;pointer-events:none!important;user-select:none!important;touch-action:none!important;overflow:hidden;contain:strict}
-.cat-fairy-actor{position:fixed;left:0;top:0;width:276px;height:184px;transform-origin:50% 50%;pointer-events:none!important;user-select:none!important;will-change:transform,opacity;backface-visibility:hidden}
+.cat-fairy-actor{position:fixed;left:0;top:0;width:248px;height:166px;transform-origin:50% 50%;transform:translate3d(-9999px,-9999px,0);visibility:hidden;opacity:0;pointer-events:none!important;user-select:none!important;will-change:transform,opacity;backface-visibility:hidden}
 .cat-fairy-actor svg{width:100%;height:100%;display:block;overflow:visible}
 .cat-fairy-eye-left,.cat-fairy-eye-right{transform-box:fill-box;transform-origin:center}
-.cat-fairy-actor.is-winking-close .cat-fairy-eye-left,.cat-fairy-actor.is-winking-close .cat-fairy-eye-right{animation:catCloseWinkCycle 1.25s ease-in-out}
-@keyframes catCloseWinkCycle{0%,100%{transform:scaleY(1)}18%,34%{transform:scaleY(.08)}52%{transform:scaleY(1)}68%,84%{transform:scaleY(.08)}}
-.cf-pool-spark{position:fixed;left:0;top:0;pointer-events:none!important;user-select:none!important;z-index:56;line-height:1;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
-.click-sparkle{position:fixed;left:0;top:0;pointer-events:none;user-select:none;z-index:9999;line-height:1;will-change:transform,opacity}
-.trail-dot{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;will-change:transform,opacity}
-.click-ring{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,122,162,.85);pointer-events:none;z-index:9998;will-change:transform,opacity}
+.cat-fairy-actor.is-winking-close .cat-fairy-eye-left,.cat-fairy-actor.is-winking-close .cat-fairy-eye-right{animation:catCloseWinkCycle 1.2s ease-in-out}
+@keyframes catCloseWinkCycle{0%,100%{transform:scaleY(1)}20%,35%{transform:scaleY(.08)}52%{transform:scaleY(1)}68%,83%{transform:scaleY(.08)}}
+
+/* Delicate Tiny Micro-Sparkles (4px-6.5px) */
+.cf-pool-spark{position:fixed;left:0;top:0;width:7px;height:7px;pointer-events:none!important;user-select:none!important;z-index:56;transform:translate3d(-9999px,-9999px,0);visibility:hidden;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
+.cf-pool-spark svg{width:100%;height:100%;display:block}
+.click-sparkle{position:fixed;left:0;top:0;width:7px;height:7px;pointer-events:none;user-select:none;z-index:9999;will-change:transform,opacity}
+.click-sparkle svg{width:100%;height:100%;display:block}
+.click-ring{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,122,162,.72);pointer-events:none;z-index:9998;will-change:transform,opacity}
+
+@media(prefers-reduced-motion:reduce){
+  .ambient-dot,.snow-flake{animation:none!important;opacity:.25!important}
+}
+
+/* Header */
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-bottom:2px solid var(--pink-border);padding:10px 14px;transition:background var(--mode-speed) ease,border-color var(--mode-speed) ease}
 [data-theme=dark] header{background:rgba(34,21,31,.95)}
 .nav-wrap{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -83,6 +109,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);border-
 .music-btn{background:var(--mint-soft);color:var(--mint-dark);border:1.5px solid var(--mint-main);border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .music-btn:active{transform:scale(.95)}
 @media(max-width:480px){header{padding:8px 10px}.nav-wrap,.brand{gap:6px}.brand-avatar{width:35px;height:35px}.brand-title h1{font-size:.9rem}.brand-cat-badge svg{width:20px;height:15px}.brand-title span.brand-sub-pill{font-size:.64rem;padding:1px 6px}.nav-actions{gap:5px}.theme-lr-switch{width:56px;height:28px;padding:2.5px}.theme-lr-thumb{top:2.5px;left:2.5px;width:21px;height:21px}[data-theme=dark] .theme-lr-thumb{transform:translate3d(29px,0,0)}.theme-lr-slot{font-size:.74rem}.music-btn{padding:5px 8px;font-size:.72rem}.cart-trigger{padding:6px 9px;font-size:.76rem;gap:4px}.cart-badge{min-width:18px;height:18px;font-size:.72rem;padding:0 4px}}
+
+/* Main & Hero */
 main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 .hero-card{position:relative;width:100%;background:linear-gradient(135deg,rgba(255,214,232,.97) 0%,rgba(255,255,255,.97) 50%,rgba(209,250,229,.97) 100%);border:3.5px solid #ff6b9d;border-radius:32px;padding:10px;margin-bottom:24px;box-shadow:0 0 18px rgba(255,107,157,.55),0 0 32px rgba(52,211,153,.28)}
 [data-theme=dark] .hero-card{background:linear-gradient(135deg,rgba(64,34,54,.97) 0%,rgba(42,24,37,.97) 50%,rgba(24,56,47,.97) 100%);border-color:#ff85ad}
@@ -110,6 +138,8 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 [data-theme=dark] .store-hours-time{color:#ffb8d4;text-shadow:0 2px 0 #261420}
 .hero-note{font-size:.96rem;font-weight:700;color:var(--text-main);line-height:1.72;background:rgba(255,255,255,.72);border-radius:18px;padding:9px 13px;margin-bottom:12px}
 [data-theme=dark] .hero-note{background:rgba(34,21,31,.72)}
+
+/* Concert LED Sign */
 .concert-led-sign{position:relative;width:100%;margin-top:6px;border-radius:20px;padding:9px 12px;background:linear-gradient(90deg,#2b1329 0%,#3b1438 50%,#162a2c 100%);border:2px solid rgba(255,133,173,.65);box-shadow:0 0 14px rgba(255,122,162,.45);overflow:hidden;display:flex;align-items:center;gap:8px;contain:layout style}
 [data-theme=dark] .concert-led-sign{background:linear-gradient(90deg,#1b0c1a 0%,#2b0f2a 50%,#0f2022 100%)}
 .led-bulb-strip{position:absolute;left:0;right:0;height:5px;display:flex;justify-content:space-around;align-items:center;padding:0 8px;pointer-events:none;z-index:3}
@@ -127,6 +157,8 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 .concert-led-item .led-highlight-pink{color:#ff9ec2}
 .concert-led-item .led-highlight-mint{color:#6ee7b7}
 @media(max-width:480px){.concert-led-sign{padding:7px 9px;gap:6px}.concert-led-tag{font-size:.68rem;padding:2px 7px}.concert-led-item{font-size:.8rem;padding-right:28px}}
+
+/* Section & Product Grid */
 .section-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px;background:rgba(255,255,255,.95);padding:10px 16px;border-radius:999px;border:2px solid rgba(255,194,214,.85);box-shadow:0 6px 18px rgba(255,122,162,.14)}
 [data-theme=dark] .section-head{background:rgba(40,25,36,.95);border-color:rgba(255,133,173,.42)}
 .section-head-title-wrap{display:inline-flex;align-items:center;gap:6px;min-width:0}
@@ -189,6 +221,8 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 .btn-buy{background:linear-gradient(180deg,#ff9ec2 0%,#ff7aa2 54%,#ec5b89 100%);color:#fff;border:2px solid #fff;box-shadow:0 4px 0 #be185d,0 8px 18px rgba(236,72,153,.34)}
 [data-theme=dark] .btn-buy{background:linear-gradient(180deg,#ff9ec2 0%,#ff7aa2 56%,#db4b7c 100%);box-shadow:0 4px 0 #9d174d,0 9px 20px rgba(0,0,0,.45)}
 .btn-buy:active{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 #be185d}
+
+/* Floating Buttons & Modals */
 .floating-admin-btn{position:fixed;bottom:22px;left:20px;z-index:45;height:54px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#6ee7b7 0%,#34d399 50%,#10b981 100%);border:3px solid #fff;color:#fff;font-size:.92rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 5px 0 #059669,0 12px 24px rgba(16,185,129,.42)}
 .floating-admin-btn:active{transform:translateY(2px) scale(.95)}
 .floating-admin-btn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
@@ -325,7 +359,7 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 </head>
 <body>
 
-<!-- Reusable SVG Sprite Sheet (Zero Duplicate DOM Overhead) -->
+<!-- Reusable SVG Sprite Sheet -->
 <svg style="display:none" aria-hidden="true">
   <defs>
     <symbol id="symBrandCat" viewBox="0 0 120 120">
@@ -351,13 +385,16 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
       <path d="M27 42Q29 45 31 42M40 42Q42 45 44 42M33.5 45.5Q35.5 47.8 37.5 45.5" fill="none" stroke="#4a3540" stroke-width="1.9" stroke-linecap="round"/>
       <ellipse cx="24" cy="45.5" rx="3.2" ry="1.8" fill="#ff8fab" opacity=".8"/><ellipse cx="47" cy="45.5" rx="3.2" ry="1.8" fill="#ff8fab" opacity=".8"/>
     </symbol>
+    <symbol id="symMiniStar" viewBox="0 0 16 16">
+      <path d="M8 0.5L9.8 6.2L15.5 8L9.8 9.8L8 15.5L6.2 9.8L0.5 8L6.2 6.2Z" fill="currentColor"/>
+    </symbol>
     <symbol id="symCatFairy" viewBox="0 0 180 120">
       <defs>
-        <radialGradient id="cfAura" cx="46%" cy="52%" r="48%"><stop offset="0%" stop-color="#ff85ad" stop-opacity=".42"/><stop offset="55%" stop-color="#c084fc" stop-opacity=".22"/><stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cfAura" cx="46%" cy="52%" r="46%"><stop offset="0%" stop-color="#ff85ad" stop-opacity=".28"/><stop offset="60%" stop-color="#c084fc" stop-opacity=".14"/><stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient>
         <linearGradient id="cfWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity=".96"/><stop offset="50%" stop-color="#f5d0fe" stop-opacity=".92"/><stop offset="100%" stop-color="#d1fae5" stop-opacity=".96"/></linearGradient>
         <linearGradient id="cfDress" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#c084fc"/></linearGradient>
       </defs>
-      <circle cx="84" cy="60" r="56" fill="url(#cfAura)"/>
+      <circle cx="84" cy="60" r="54" fill="url(#cfAura)"/>
       <path d="M58 58C34 32 18 46 36 66 20 74 30 92 54 78ZM84 58C108 32 124 46 106 66 122 74 112 92 88 78Z" fill="url(#cfWing)" stroke="#fff" stroke-width="2.2"/>
       <path d="M50 56L46 34 62 45Q71 42 80 45L96 34 92 56Q102 68 98 84C92 98 50 98 44 84 40 68 50 56 50 56Z" fill="#fff" stroke="#ff7aa2" stroke-width="2.6" stroke-linejoin="round"/>
       <path d="M53 50L51 39 60 45ZM89 50L91 39 82 45Z" fill="#ffb8d2"/>
@@ -398,6 +435,7 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 </div>
 
 <div class="ambient-stardust" id="ambientStardust" aria-hidden="true"></div>
+<div class="ambient-snow-layer" id="ambientSnowLayer" aria-hidden="true"></div>
 <div class="periodic-cat-fairy-layer" id="periodicCatFairyLayer" aria-hidden="true"></div>
 <audio id="bgMusic" preload="none"></audio>
 
@@ -975,14 +1013,52 @@ function submitOrderFinal(){
 
 function openWhatsApp(text){const u=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`,w=window.open(u,"_blank","noopener,noreferrer");if(!w||w.closed||typeof w.closed==="undefined")window.location.href=u}
 
-function initAmbientStardust(){
-  const c=$("ambientStardust");if(!c)return;
-  const cols=["rgba(255,133,173,.52)","rgba(110,231,183,.52)","rgba(255,214,102,.52)","rgba(196,181,253,.52)","rgba(255,255,255,.72)"],f=document.createDocumentFragment();
-  for(let i=0;i<10;i++){const d=document.createElement("span");d.className="ambient-dot";const sz=(4+(i%3)*2)+"px";d.style.width=sz;d.style.height=sz;d.style.background=cols[i%cols.length];d.style.left=((i*9.3+4)%94)+"%";d.style.top=((i*11.7+5)%92)+"%";d.style.setProperty("--dur",(3.8+(i%3)*.6)+"s");d.style.setProperty("--delay",((i%4)*.4)+"s");f.appendChild(d)}
-  c.appendChild(f);
+/* Subtle Ambient Stardust + Periodic Falling Snowflakes */
+function initAmbientStardustAndSnow(){
+  const c=$("ambientStardust");
+  if(c){
+    const cols=["rgba(255,133,173,.45)","rgba(110,231,183,.45)","rgba(255,214,102,.45)","rgba(196,181,253,.45)","rgba(255,255,255,.65)"],f=document.createDocumentFragment();
+    for(let i=0;i<8;i++){
+      const d=document.createElement("span");d.className="ambient-dot";
+      const sz=(3+(i%3))+"px";d.style.width=sz;d.style.height=sz;d.style.background=cols[i%cols.length];
+      d.style.left=((i*11.5+5)%92)+"%";d.style.top=((i*12.3+6)%90)+"%";
+      d.style.setProperty("--dur",(4.2+(i%3)*.7)+"s");d.style.setProperty("--delay",((i%4)*.5)+"s");
+      f.appendChild(d);
+    }
+    c.appendChild(f);
+  }
+  const snow=$("ambientSnowLayer");
+  if(snow){
+    const snowColors=["rgba(255,255,255,.92)","rgba(255,214,231,.82)","rgba(209,250,229,.78)","rgba(233,213,255,.78)"];
+    const sf=document.createDocumentFragment();
+    const COUNT=22;
+    for(let i=0;i<COUNT;i++){
+      const fl=document.createElement("span");fl.className="snow-flake";
+      const size=(3+(i%4)*0.9).toFixed(1)+"px";
+      const waveGroup=i%3; /* 3 rhythmic snowfall waves ("ตกมาเป็นเพลาๆ") */
+      const dur=(13.5+(i%5)*1.4).toFixed(1)+"s";
+      const delay=(waveGroup*3.8+(i%6)*0.65).toFixed(2)+"s";
+      const startX=((i*4.55+3)%96).toFixed(1)+"vw";
+      const s1=((i%2===0?1:-1)*(10+(i%4)*4))+"px";
+      const s2=((i%2===0?-1:1)*(8+(i%3)*4))+"px";
+      const s3=((i%2===0?1:-1)*(6+(i%3)*3))+"px";
+      fl.style.width=size;fl.style.height=size;
+      fl.style.background=snowColors[i%snowColors.length];
+      fl.style.boxShadow="0 0 4px rgba(255,255,255,.55)";
+      fl.style.setProperty("--sx",startX);
+      fl.style.setProperty("--sway1",s1);
+      fl.style.setProperty("--sway2",s2);
+      fl.style.setProperty("--sway3",s3);
+      fl.style.setProperty("--sdur",dur);
+      fl.style.setProperty("--sdelay",delay);
+      fl.style.setProperty("--sop",(0.58+(i%4)*0.08).toFixed(2));
+      sf.appendChild(fl);
+    }
+    snow.appendChild(sf);
+  }
 }
 
-/* Cached-Width LED Marquee (Zero Layout Reflow inside rAF for 120Hz+ smoothness) */
+/* Cached-Width LED Marquee */
 function initConcertLedMarquee(){
   const tb=$("ledTopBulbs"),bb=$("ledBottomBulbs");
   if(tb&&bb){let th="",bh="";for(let i=0;i<14;i++){th+=`<span class="led-bulb" style="animation-delay:${(i%4)*.25}s"></span>`;bh+=`<span class="led-bulb" style="animation-delay:${((i+2)%4)*.25}s"></span>`}tb.innerHTML=th;bb.innerHTML=bh}
@@ -998,17 +1074,25 @@ function initConcertLedMarquee(){
   requestAnimationFrame(step);
 }
 
-/* 90–120+ FPS GPU-Composited Cat + Fairy Flyby with Pre-Allocated Particle Pool */
+/* Fixed Cat + Fairy Flyby with Tiny Delicate Wand-Tip Stardust Trail (No Center Bug!) */
 function initPeriodicCatFairyEvery10s(){
   const layer=$("periodicCatFairyLayer");if(!layer)return;
-  const icons=["✨","💖","🌸","⭐","💎","✦","🎀","🦋"],colors=["#ff6b9d","#fde047","#34d399","#c084fc","#67e8f9","#fff"];
-  const POOL_SIZE=28,pool=[];
+  const colors=["#ff85ad","#fde047","#6ee7b7","#c4b5fd","#bae6fd","#ffffff"];
+  const POOL_SIZE=24,pool=[];
+
   for(let i=0;i<POOL_SIZE;i++){
-    const el=document.createElement("div");el.className="cf-pool-spark";el.textContent=icons[i%icons.length];el.style.color=colors[i%colors.length];el.style.fontSize=(13+(i%4)*2)+"px";
+    const el=document.createElement("div");
+    el.className="cf-pool-spark";
+    el.style.color=colors[i%colors.length];
+    const sz=(4+(i%3)*1.1).toFixed(1)+"px";
+    el.style.width=sz;
+    el.style.height=sz;
+    el.innerHTML='<svg><use href="#symMiniStar"/></svg>';
     layer.appendChild(el);
     pool.push({el,active:false,x:0,y:0,vx:0,vy:0,rot0:0,vrot:0,t:0,dur:0});
   }
-  let poolIdx=0,activeParticles=0,particleRafRunning=false,lastPTime=0;
+
+  let poolIdx=0,particleRafRunning=false,lastPTime=0;
 
   function stepParticles(now){
     const dt=Math.min(.05,(now-lastPTime)/1000);lastPTime=now;
@@ -1016,23 +1100,39 @@ function initPeriodicCatFairyEvery10s(){
     for(let i=0;i<POOL_SIZE;i++){
       const p=pool[i];if(!p.active)continue;
       p.t+=dt;
-      if(p.t>=p.dur){p.active=false;p.el.style.opacity="0";continue}
+      if(p.t>=p.dur){
+        p.active=false;
+        p.el.style.opacity="0";
+        p.el.style.visibility="hidden";
+        p.el.style.transform="translate3d(-9999px,-9999px,0)";
+        continue;
+      }
       alive++;
-      const k=p.t/p.dur,ease=1-Math.pow(1-k,3);
-      const px=p.x+p.vx*ease,py=p.y+p.vy*ease+14*k*k,sc=.35+.95*ease,rot=p.rot0+p.vrot*ease,op=1-Math.pow(k,1.4);
-      p.el.style.transform=`translate3d(${px}px,${py}px,0) scale(${sc}) rotate(${rot}deg)`;
+      const k=p.t/p.dur,ease=1-Math.pow(1-k,2.5);
+      const px=p.x+p.vx*ease,py=p.y+p.vy*ease+10*k*k,sc=.4+.75*ease,rot=p.rot0+p.vrot*ease,op=(1-Math.pow(k,1.5))*.88;
+      p.el.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${sc.toFixed(2)}) rotate(${rot.toFixed(1)}deg)`;
       p.el.style.opacity=op.toFixed(3);
     }
-    activeParticles=alive;
     if(alive>0)requestAnimationFrame(stepParticles);else particleRafRunning=false;
   }
 
-  function spawnPoolBurst(x,y,count){
+  function emitWandDust(wx,wy,count){
+    if(wx<-20||wx>window.innerWidth+20)return;
     for(let i=0;i<count;i++){
       const p=pool[poolIdx];poolIdx=(poolIdx+1)%POOL_SIZE;
-      const ang=(Math.PI*2*i)/count+(Math.random()-.5)*.4,dist=38+Math.random()*56;
-      p.active=true;p.x=x-8;p.y=y-8;p.vx=Math.cos(ang)*dist;p.vy=Math.sin(ang)*dist-8;p.rot0=0;p.vrot=(Math.random()-.5)*180;p.t=0;p.dur=.58+Math.random()*.18;
-      p.el.style.opacity="1";
+      const ang=Math.random()*Math.PI*2,dist=10+Math.random()*22;
+      p.active=true;
+      p.x=wx-3+(Math.random()-.5)*8;
+      p.y=wy-3+(Math.random()-.5)*8;
+      p.vx=Math.cos(ang)*dist;
+      p.vy=Math.sin(ang)*dist+4;
+      p.rot0=Math.random()*90;
+      p.vrot=(Math.random()-.5)*140;
+      p.t=0;
+      p.dur=.46+Math.random()*.18;
+      p.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) scale(.4)`;
+      p.el.style.visibility="visible";
+      p.el.style.opacity="0.88";
     }
     if(!particleRafRunning){particleRafRunning=true;lastPTime=performance.now();requestAnimationFrame(stepParticles)}
   }
@@ -1040,73 +1140,87 @@ function initPeriodicCatFairyEvery10s(){
   const actor=document.createElement("div");
   actor.className="cat-fairy-actor";
   actor.innerHTML='<svg><use href="#symCatFairy"/></svg>';
-  actor.style.opacity="0";
   layer.appendChild(actor);
 
-  let cycleCount=0;
+  let cycleCount=0,flightActive=false;
   function launchCatFairyFlight(){
-    if(document.hidden)return;
+    if(document.hidden||flightActive)return;
+    flightActive=true;
     cycleCount+=1;
     const isSpecial=(cycleCount%4===0);
     actor.classList.toggle("is-winking-close",isSpecial);
 
     const vw=window.innerWidth,vh=window.innerHeight,fromLeft=Math.random()>.45;
-    const startX=fromLeft?-150:vw+150,endX=fromLeft?vw+150:-150,baseY=vh*(.24+Math.random()*.28),cx=vw*.5,cy=vh*.38;
-    const dur=isSpecial?3200:2750,t0=performance.now(),flipX=fromLeft?1:-1;
-    let lastTrail=0,burstDone=false;
+    const startX=fromLeft?-155:vw+155,endX=fromLeft?vw+155:-155;
+    const baseY=vh*(.18+Math.random()*.16);
+    const dur=isSpecial?3200:2850,t0=performance.now(),flipX=fromLeft?1:-1;
+    let lastTrail=0,firstFrameShown=false;
 
     function animateFlight(now){
       const t=Math.min(1,(now-t0)/dur);
-      let x,y,sc,rot;
-      if(isSpecial){
-        if(t<.32){const p=t/.32,e=1-Math.pow(1-p,3);x=startX+(cx-startX)*e;y=baseY+(cy-baseY)*e-Math.sin(p*Math.PI)*32;sc=.45+.92*e;rot=Math.sin(p*Math.PI*2)*8}
-        else if(t<.72){const p=(t-.32)/.4;x=cx+Math.sin(p*Math.PI*2)*14;y=cy+Math.cos(p*Math.PI*2)*9;sc=1.37+Math.sin(p*Math.PI)*.12;rot=Math.sin(p*Math.PI*3)*6;if(!burstDone){burstDone=true;spawnPoolBurst(x,y-12,20)}}
-        else{const p=(t-.72)/.28,e=p*p;x=cx+(endX-cx)*e;y=cy-p*45;sc=1.37*(1-.65*e);rot=(fromLeft?14:-14)*e}
-      }else{
-        x=startX+(endX-startX)*t;
-        y=baseY-Math.sin(t*Math.PI)*58+Math.sin(t*Math.PI*3.5)*18;
-        const prox=Math.sin(t*Math.PI);
-        sc=.43+Math.pow(prox,1.35)*.8;
-        rot=Math.cos(t*Math.PI*3.5)*10;
-        if(!burstDone&&t>=.46){burstDone=true;spawnPoolBurst(x,y,15)}
-      }
-      const op=t<.1?t/.1:t>.88?(1-t)/.12:1;
-      actor.style.transform=`translate3d(${(x-138).toFixed(2)}px,${(y-92).toFixed(2)}px,0) scale(${(flipX*sc).toFixed(4)},${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-      actor.style.opacity=Math.max(0,Math.min(1,op)).toFixed(3);
+      /* Smooth continuous glide across screen with gentle breeze wave (never stops/blocks middle!) */
+      const easeFlight=isSpecial?(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2):t;
+      const x=startX+(endX-startX)*easeFlight;
+      const y=baseY-Math.sin(t*Math.PI)*34+Math.sin(t*Math.PI*3)*11;
+      const prox=Math.sin(t*Math.PI);
+      const sc=(isSpecial?.58:.52)+Math.pow(prox,1.25)*(isSpecial?.44:.34);
+      const rot=Math.cos(t*Math.PI*3)*7;
+      const op=t<.08?t/.08:t>.9?(1-t)/.1:1;
 
-      if(now-lastTrail>95&&t>.08&&t<.92){lastTrail=now;spawnPoolBurst(x+(fromLeft?-26:26),y+8,2)}
-      if(t<1)requestAnimationFrame(animateFlight);else actor.style.opacity="0";
+      actor.style.transform=`translate3d(${(x-124).toFixed(2)}px,${(y-83).toFixed(2)}px,0) scale(${(flipX*sc).toFixed(4)},${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+      actor.style.opacity=Math.max(0,Math.min(1,op)).toFixed(3);
+      if(!firstFrameShown){firstFrameShown=true;actor.style.visibility="visible"}
+
+      /* Emit tiny fairy-wand sparkles strictly at the fairy wand tip (offset from cat's face) */
+      if(now-lastTrail>75&&t>.1&&t<.9){
+        lastTrail=now;
+        const wandOffsetX=fromLeft?62*sc:-62*sc;
+        const wandOffsetY=-22*sc;
+        emitWandDust(x+wandOffsetX,y+wandOffsetY,isSpecial?2:1);
+      }
+
+      if(t<1)requestAnimationFrame(animateFlight);
+      else{
+        actor.style.opacity="0";
+        actor.style.visibility="hidden";
+        actor.style.transform="translate3d(-9999px,-9999px,0)";
+        flightActive=false;
+      }
     }
     requestAnimationFrame(animateFlight);
   }
-  setTimeout(launchCatFairyFlight,1200);
+  setTimeout(launchCatFairyFlight,1400);
   setInterval(launchCatFairyFlight,9500);
 }
 
+/* Delicate Small Micro-Sparkle Cursor (4px-7px, Zero Lag) */
 function initMagicSparkleCursor(){
-  const icons=["✨","💖","🌸","⭐","🦋","🎀","✦","♡"],colors=["#ff7aa2","#34d399","#ffd166","#c4b5fd","#ff9ec2","#67e8f9"];
+  const colors=["#ff85ad","#6ee7b7","#fde047","#c4b5fd","#bae6fd","#ffffff"];
   let lastTrail=0,lastTouch=0;
   function spawn(x,y,burst){
-    const el=document.createElement("span");el.className="click-sparkle";el.textContent=icons[Math.floor(Math.random()*icons.length)];
-    el.style.color=colors[Math.floor(Math.random()*colors.length)];el.style.fontSize=(burst?14+Math.floor(Math.random()*9):11+Math.floor(Math.random()*5))+"px";
+    const el=document.createElement("span");el.className="click-sparkle";
+    const sz=(burst?4.5+Math.random()*2.5:3.5+Math.random()*2).toFixed(1)+"px";
+    el.style.width=sz;el.style.height=sz;
+    el.style.color=colors[Math.floor(Math.random()*colors.length)];
+    el.innerHTML='<svg><use href="#symMiniStar"/></svg>';
     el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);
-    const a=Math.random()*Math.PI*2,d=burst?28+Math.random()*40:10+Math.random()*16,tx=Math.cos(a)*d,ty=Math.sin(a)*d-(burst?18:14);
-    el.animate([{transform:"translate3d(-50%,-50%,0) scale(.3)",opacity:1},{transform:`translate3d(calc(-50% + ${tx}px),calc(-50% + ${ty}px),0) scale(1.1)`,opacity:0}],{duration:burst?440:360,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}).onfinish=()=>el.remove();
+    const a=Math.random()*Math.PI*2,d=burst?18+Math.random()*26:8+Math.random()*12,tx=Math.cos(a)*d,ty=Math.sin(a)*d-(burst?12:9);
+    el.animate([{transform:"translate3d(-50%,-50%,0) scale(.35)",opacity:.95},{transform:`translate3d(calc(-50% + ${tx}px),calc(-50% + ${ty}px),0) scale(1.05)`,opacity:0}],{duration:burst?390:320,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}).onfinish=()=>el.remove();
   }
   function burstAt(x,y){
     const r=document.createElement("span");r.className="click-ring";r.style.left=x+"px";r.style.top=y+"px";document.body.appendChild(r);
-    r.animate([{transform:"translate3d(-50%,-50%,0) scale(.35)",opacity:.95},{transform:"translate3d(-50%,-50%,0) scale(2.3)",opacity:0}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}).onfinish=()=>r.remove();
-    for(let i=0;i<7;i++)spawn(x,y,true);
+    r.animate([{transform:"translate3d(-50%,-50%,0) scale(.35)",opacity:.85},{transform:"translate3d(-50%,-50%,0) scale(1.95)",opacity:0}],{duration:340,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"}).onfinish=()=>r.remove();
+    for(let i=0;i<5;i++)spawn(x,y,true);
   }
   document.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")lastTouch=Date.now();burstAt(e.clientX,e.clientY)},{passive:true});
   document.addEventListener("touchstart",e=>{if(Date.now()-lastTouch<120)return;e.touches&&e.touches[0]&&burstAt(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-  document.addEventListener("pointermove",e=>{const n=Date.now();if(n-lastTrail<70)return;lastTrail=n;if(Math.random()>.45)spawn(e.clientX,e.clientY,false)},{passive:true});
+  document.addEventListener("pointermove",e=>{const n=Date.now();if(n-lastTrail<85)return;lastTrail=n;if(Math.random()>.55)spawn(e.clientX,e.clientY,false)},{passive:true});
 }
 
 function initPromoVideo(){
   const v=$("promoVideo");if(!v)return;
-  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.defaultPlaybackRate=v.playbackRate=.59;
-  const spd=()=>{if(v.playbackRate!==.59)v.playbackRate=.59};
+  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.defaultPlaybackRate=v.playbackRate=.97;
+  const spd=()=>{if(v.playbackRate!==.97)v.playbackRate=.97};
   v.addEventListener("loadedmetadata",spd);v.addEventListener("playing",spd);v.addEventListener("ratechange",spd);
   const play=()=>{spd();const p=v.play();p&&p.catch&&p.catch(()=>{})};
   play();
@@ -1115,22 +1229,22 @@ function initPromoVideo(){
   document.addEventListener("touchstart",unlock,{passive:true});document.addEventListener("click",unlock,{passive:true});
 }
 
-const SONG_PLAYLIST=["NintendoChristmasmusic.mp3"];
+const SONG_PLAYLIST=["NintendoChristmasmusic.mp3","song2.mp3","song3.mp3"];
 let currentSongIndex=0,musicPlaying=false,userPausedMusic=false;
 const audio=$("bgMusic"),musicBtn=$("musicBtn");
-function updateMusicButtonUI(){if(musicBtn)musicBtn.textContent=musicPlaying?`🎵 ເພງ ${currentSongIndex}`:"🔇 ເພງ"}
+function updateMusicButtonUI(){if(musicBtn)musicBtn.textContent=musicPlaying?`🎵 ເພງ ${currentSongIndex+1}/3`:"🔇 ເພງ"}
 function playSongAtIndex(idx){
   if(!audio)return;currentSongIndex=((idx%SONG_PLAYLIST.length)+SONG_PLAYLIST.length)%SONG_PLAYLIST.length;
-  audio.src=SONG_PLAYLIST[currentSongIndex];audio.volume=.25;
+  audio.src=SONG_PLAYLIST[currentSongIndex];audio.volume=.35;
   const p=audio.play();p&&p.then&&p.then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>{musicPlaying=false;updateMusicButtonUI()});
 }
 if(audio){
-  audio.addEventListener("ended",()=>{if(!userPausedMusic)playSongAtIndex(currentSongIndex)});
-  audio.addEventListener("error",()=>{if(musicPlaying&&!userPausedMusic)setTimeout(()=>playSongAtIndex(currentSongIndex),300)});
+  audio.addEventListener("ended",()=>{if(!userPausedMusic)playSongAtIndex(currentSongIndex+1)});
+  audio.addEventListener("error",()=>{if(musicPlaying&&!userPausedMusic)setTimeout(()=>playSongAtIndex(currentSongIndex+1),300)});
 }
 function toggleMusic(e){
   if(e)e.stopPropagation();if(!audio)return;
-  if(!musicPlaying){userPausedMusic=false;if(!audio.src)playSongAtIndex(currentSongIndex);else{audio.volume=.25;audio.play().then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>showToast("ແຕະອີກຄັ້ງເພື່ອເປີດເພງ 🎶"))}}
+  if(!musicPlaying){userPausedMusic=false;if(!audio.src)playSongAtIndex(currentSongIndex);else{audio.volume=.35;audio.play().then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>showToast("ແຕະອີກຄັ້ງເພື່ອເປີດເພງ 🎶"))}}
   else{userPausedMusic=true;audio.pause();musicPlaying=false;updateMusicButtonUI()}
 }
 function initAutoStartPlaylist(){
@@ -1142,7 +1256,7 @@ function initAutoStartPlaylist(){
 syncAutoTimeTheme();
 updateStoreOpenStatus();
 setInterval(()=>{syncAutoTimeTheme();updateStoreOpenStatus()},30000);
-initAmbientStardust();
+initAmbientStardustAndSnow();
 initConcertLedMarquee();
 initPeriodicCatFairyEvery10s();
 renderProductsOnce();
