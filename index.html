@@ -1105,8 +1105,8 @@ function initMagicSparkleCursor(){
 
 function initPromoVideo(){
   const v=$("promoVideo");if(!v)return;
-  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.defaultPlaybackRate=v.playbackRate=.97;
-  const spd=()=>{if(v.playbackRate!==.97)v.playbackRate=.97};
+  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.defaultPlaybackRate=v.playbackRate=.59;
+  const spd=()=>{if(v.playbackRate!==.59)v.playbackRate=.59};
   v.addEventListener("loadedmetadata",spd);v.addEventListener("playing",spd);v.addEventListener("ratechange",spd);
   const play=()=>{spd();const p=v.play();p&&p.catch&&p.catch(()=>{})};
   play();
@@ -1125,7 +1125,7 @@ function playSongAtIndex(idx){
   const p=audio.play();p&&p.then&&p.then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>{musicPlaying=false;updateMusicButtonUI()});
 }
 if(audio){
-  audio.addEventListener("ended",()=>{if(!userPausedMusic)playSongAtIndex(currentSongIndex+1)});
+  audio.addEventListener("ended",()=>{if(!userPausedMusic)playSongAtIndex(currentSongIndex)});
   audio.addEventListener("error",()=>{if(musicPlaying&&!userPausedMusic)setTimeout(()=>playSongAtIndex(currentSongIndex),300)});
 }
 function toggleMusic(e){
