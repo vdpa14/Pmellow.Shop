@@ -356,4 +356,19 @@
     })();
   </script>
 </body>
-</html>
+</html><audio id="musicPlayer"</audio>
+<script>
+  const playlist = [
+    "feelingfestivemusic.mp3",
+    "NintendoChristmasmusic.mp3" //
+  ];
+  let currentTrack = 0;
+
+  const player = document.getElementById('musicPlayer');
+
+  player.src = playlist[currentTrack];
+  document.addEventListener('click', () => { player.play(); }, { once: true });
+  player.addEventListener('ended', () => {
+    currentTrack = (currentTrack + 1) % playlist.length;
+    player.src = playlist[currentTrack];
+  });</script>
