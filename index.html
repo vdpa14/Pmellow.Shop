@@ -1593,8 +1593,8 @@
     // 5. ระบบเล่นวิดีโอพื้นหลัง + เพลย์ลิสต์เพลงอัตโนมัติเมื่อคลิกหน้าจอ
     // ==========================================
     const PLAYLIST = [
-      "feelingfestivemusic.mp3",
-      "NintendoChristmasmusic.mp3"
+      "NintendoChristmasmusic.mp3",
+      "feelingfestivemusic.mp3"
     ];
 
     const videoEl = document.getElementById("promoVideo");
@@ -1609,6 +1609,16 @@
       currentTrack = (currentTrack + 1) % PLAYLIST.length;
       bgMusic.src = PLAYLIST[currentTrack];
       bgMusic.play().then(updateMusicBtn).catch(() => {});
+    });
+
+    bgMusic.addEventListener("error", () => {
+      if (PLAYLIST.length > 1) {
+        currentTrack = (currentTrack + 1) % PLAYLIST.length;
+        bgMusic.src = PLAYLIST[currentTrack];
+        if (musicStarted) {
+          bgMusic.play().then(updateMusicBtn).catch(() => {});
+        }
+      }
     });
 
     function updateMusicBtn() {
