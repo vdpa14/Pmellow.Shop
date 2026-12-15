@@ -471,6 +471,7 @@
       top: 0;
       width: 138px;
       height: 92px;
+      transform-origin: 50% 50%;
       pointer-events: none !important;
       user-select: none !important;
       will-change: transform, opacity, filter;
@@ -485,6 +486,33 @@
       height: 100%;
       display: block;
       overflow: visible;
+    }
+
+    /* ແອນິເມຊັນວິ້ງຕາຕອນຊູມເຂົ້າມາໃກ້ໆທຸກໆ 38 ວິນາທີ (ຮັກສາລາຍເສັ້ນໂຕແມວເດີມ 100%) */
+    .cat-fairy-eye-left,
+    .cat-fairy-eye-right {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .cat-fairy-actor.is-winking-close .cat-fairy-eye-left,
+    .cat-fairy-actor.is-winking-close .cat-fairy-eye-right {
+      animation: catCloseWinkCycle 1.25s ease-in-out;
+    }
+
+    @keyframes catCloseWinkCycle {
+      0%, 100% {
+        transform: scaleY(1);
+      }
+      18%, 34% {
+        transform: scaleY(0.08);
+      }
+      52% {
+        transform: scaleY(1);
+      }
+      68%, 84% {
+        transform: scaleY(0.08);
+      }
     }
 
     .cat-fairy-firework-spark {
@@ -2443,7 +2471,7 @@
     }
 
     /* ==========================================
-       [ໃໝ່] ປ໋ອບອັບຢືນຢັນການຍົກເລີກ ແລະ ລຶບບິນລາຍການ ພ້ອມວົງກົມ Loading 1-70-100% (~0.7s)
+       ປ໋ອບອັບຢືນຢັນການຍົກເລີກ ແລະ ລຶບບິນລາຍການ ພ້ອມວົງກົມ Loading 1-70-100% (~0.7s)
        ========================================== */
     .cancel-confirm-card {
       position: relative;
@@ -3255,7 +3283,7 @@
   <!-- Soft Pastel Bokeh Dots Layer Behind Cards -->
   <div class="ambient-stardust" id="ambientStardust" aria-hidden="true"></div>
 
-  <!-- Pure Non-Interactive Ambient Layer for Cat + Fairy Every 10s -->
+  <!-- Pure Non-Interactive Ambient Layer for Cat + Fairy Every 10s & Close Wink Zoom Every 38s -->
   <div class="periodic-cat-fairy-layer" id="periodicCatFairyLayer" aria-hidden="true"></div>
 
   <!-- Background Music Playlist -->
@@ -3513,7 +3541,7 @@
     </div>
   </div>
 
-  <!-- [ໃໝ່] ປ໋ອບອັບຢືນຢັນການຍົກເລີກ ແລະ ລຶບບິນລາຍການ ພ້ອມວົງກົມ Loading 1-70-100% (~0.7s) -->
+  <!-- ປ໋ອບອັບຢືນຢັນການຍົກເລີກ ແລະ ລຶບບິນລາຍການ ພ້ອມວົງກົມ Loading 1-70-100% (~0.7s) -->
   <div class="overlay-center" id="cancelConfirmOverlay">
     <div class="cancel-confirm-card" role="dialog" aria-modal="true" aria-labelledby="cancelConfirmQuestion">
       <div class="cute-circle-loader-wrap" id="cancelCircleLoaderWrap">
@@ -4037,7 +4065,6 @@
     let firstOrderAnimRaf = null;
     let isFirstOrderBusy = false;
 
-    // สถานะป๊อปอัปยืนยันการยกเลิกและลบใบรายการ + วงกลม 1-70-100% (~0.7s)
     let cancelCircleRaf = null;
     let isCancelModalBusy = false;
     let lastChangeToastAt = 0;
@@ -4062,7 +4089,7 @@
       const arcEl = document.getElementById("cancelCircleArc");
       const pctEl = document.getElementById("cancelCirclePct");
       const statusEl = document.getElementById("cancelConfirmStatusText");
-      const circumference = 2 * Math.PI * 40; // ~251.327
+      const circumference = 2 * Math.PI * 40;
 
       if (loaderWrap) loaderWrap.style.display = "flex";
       if (promptBody) promptBody.style.display = "none";
@@ -4079,14 +4106,13 @@
         const elapsed = now - startTime;
         const t = Math.min(1, elapsed / durationMs);
 
-        // ปรับจังหวะให้ผ่าน 1% -> ~70% แบบลื่นๆ แล้วพุ่งสู่ 100% ภายใน ~0.7s
         let pct;
         if (t < 0.65) {
           const subT = t / 0.65;
-          pct = Math.round(1 + subT * 69); // 1% -> 70%
+          pct = Math.round(1 + subT * 69);
         } else {
           const subT = (t - 0.65) / 0.35;
-          pct = Math.round(70 + subT * 30); // 70% -> 100%
+          pct = Math.round(70 + subT * 30);
         }
         pct = Math.max(1, Math.min(100, pct));
 
@@ -4804,7 +4830,6 @@
       toggleCart(true);
     }
 
-    // กดปุ่มกากบาท ✕ ที่หน้าต่างรายการ -> เปิดป๊อปอัปยืนยันการยกเลิกและลบใบรายการพร้อมวงกลม Loading 1-70-100% (~0.7s)
     function handleCartCloseClick() {
       openCancelConfirmationModal();
     }
@@ -4844,19 +4869,18 @@
       syncCartSheetControls();
 
       if (!itemsEl) return;
-
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="empty-cart">ຍັງບໍ່ມີສິນຄ້າໃນກະຕ່າເທື່ອ 🐱<br>ເລືອກແພັກເກັດທີ່ມັກໄດ້ເລີຍ!</div>`;
+        itemsEl.innerHTML = `<div class="empty-cart">🎀 ຍັງບໍ່ມີສິນຄ້າໃນລາຍການເທື່ອ<br>ເລືອກແອັບທີ່ຕ້ອງການແລ້ວກົດ "+ ໃສ່ກະຕ່າ" ຫຼື "ສັ່ງເລີຍ" ໄດ້ເລີຍ!</div>`;
         return;
       }
 
       itemsEl.innerHTML = cart.map((item, idx) => {
-        const osBadge = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` • ${item.os}` : "";
+        const osBadge = item.os ? ` • ${item.os}` : "";
         return `
           <div class="cart-item">
             <div class="item-info">
               <strong>${item.name} (${item.label}${osBadge})</strong>
-              <span>${formatPrice(item.price * item.qty)}</span>
+              <span>${formatPrice(item.price * item.qty)} (${formatPrice(item.price)}/ຊຸດ)</span>
             </div>
             <div class="qty-controls">
               <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
@@ -4880,7 +4904,6 @@
       }
     }
 
-    // แตะพื้นที่มืดด้านนอก Cart Modal -> เปิดป๊อปอัปยืนยันการยกเลิกและลบใบรายการแทนการปิดดื้อๆ
     function handleBackdropClick(e) {
       if (e.target.id === "cartModal") {
         openCancelConfirmationModal();
@@ -4888,11 +4911,11 @@
     }
 
     function generateOrderCode() {
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return `#PM-${num}`;
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `#PM-${rand}`;
     }
 
-    function getNowTimeText() {
+    function formatThaiDateTime() {
       const now = new Date();
       return now.toLocaleString("lo-LA", {
         day: "2-digit",
@@ -4903,84 +4926,53 @@
       });
     }
 
-    function buildWhatsAppMessage(bill) {
-      const lines = [
-        `ສະບາຍດີຮ້ານ ${CONFIG.shopName} 🌸`,
-        `🧾 ໃບບິນເລກທີ: ${bill.code}`,
-        `🕒 ເວລາ: ${bill.time}`,
-        `------------------`,
-        ...bill.items.map((item, i) => {
-          const osStr = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` [${item.os}]` : "";
-          return `${i + 1}. ${item.name} (${item.label}${osStr}) x${item.qty} = ${formatPrice(item.price * item.qty)}`;
-        }),
-        `------------------`,
-        `💰 ຍອດລວມທັງໝົດ: ${formatPrice(bill.total)}`
-      ];
-
-      if (bill.note) {
-        lines.push(`📝 ໝາຍເຫດ: ${bill.note}`);
-      }
-
-      lines.push(`ລໍຖ້າແອັດມິນແຈ້ງເລກບັນຊີຊຳລະເງິນເດີ້ 🐱💕`);
-      return lines.join("\n");
-    }
-
-    function openWhatsApp(messageText) {
-      const encoded = encodeURIComponent(messageText);
-      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encoded}`;
-      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
-      if (!win || win.closed || typeof win.closed === "undefined") {
-        window.location.href = waUrl;
-      }
-    }
-
     function checkoutWhatsApp() {
       if (cart.length === 0) {
-        showToast("ກະລຸນາເລືອກແພັກເກັດກ່ອນສັ່ງຊື້ 🐱");
+        showToast("ກະລຸນາເລືອກສິນຄ້າກ່ອນສັ່ງຊື້ 🎀");
         return;
       }
 
-      const noteEl = document.getElementById("orderNote");
-      const note = noteEl ? noteEl.value.trim() : "";
+      const note = document.getElementById("orderNote").value.trim();
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const code = generateOrderCode();
+      const timeStr = formatThaiDateTime();
 
       pendingBill = {
-        code: generateOrderCode(),
-        time: getNowTimeText(),
+        code,
+        timeStr,
         items: cart.map(i => ({ ...i })),
-        total,
-        note
+        note,
+        total
       };
 
       toggleCart(false);
-
       const loading = document.getElementById("loadingOverlay");
-      const lTitle = document.getElementById("loadingCardTitle");
-      const lSub = document.getElementById("loadingCardSub");
-      const extras = document.getElementById("quickBuyLoaderExtras");
-      if (lTitle) lTitle.textContent = "ກຳລັງສ້າງໃບບິນ... 🧾";
-      if (lSub) lSub.textContent = "ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱";
-      if (extras) extras.style.display = "none";
-      if (loading) loading.classList.add("open");
+      const titleEl = document.getElementById("loadingCardTitle");
+      const subEl = document.getElementById("loadingCardSub");
+      const extrasEl = document.getElementById("quickBuyLoaderExtras");
+      if (titleEl) titleEl.textContent = "ກຳລັງສ້າງໃບບິນ... 🧾";
+      if (subEl) subEl.textContent = "ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱";
+      if (extrasEl) extrasEl.style.display = "none";
+      loading.classList.add("open");
 
       setTimeout(() => {
-        if (loading) loading.classList.remove("open");
+        loading.classList.remove("open");
         openBillModal(pendingBill);
-      }, 280);
+      }, 320);
     }
 
     function openBillModal(bill) {
       document.getElementById("billCode").textContent = `ລະຫັດ: ${bill.code}`;
-      document.getElementById("billTime").textContent = bill.time;
+      document.getElementById("billTime").textContent = bill.timeStr;
       document.getElementById("billTotal").textContent = formatPrice(bill.total);
 
       const rowsHtml = bill.items.map(item => {
-        const osStr = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` • ${item.os}` : "";
+        const osText = item.os ? ` • ${item.os}` : "";
         return `
           <div class="bill-row">
             <div>
-              <strong>${item.name}</strong><br>
-              <span style="font-size:0.82rem;color:var(--text-muted);">${item.label}${osStr} × ${item.qty}</span>
+              <strong>${item.name} (${item.label}${osText})</strong>
+              <div style="font-size:0.82rem;color:var(--text-muted);">ຈຳນວນ: ${item.qty} x ${formatPrice(item.price)}</div>
             </div>
             <strong style="color:var(--mint-dark);white-space:nowrap;">${formatPrice(item.price * item.qty)}</strong>
           </div>
@@ -4988,7 +4980,7 @@
       }).join("");
 
       const noteHtml = bill.note
-        ? `<div style="margin-top:6px;padding:8px 10px;border-radius:14px;background:var(--pink-bg);font-size:0.84rem;color:var(--text-main);">📝 <strong>ໝາຍເຫດ:</strong> ${bill.note}</div>`
+        ? `<div style="margin-top:6px;padding:8px 12px;background:var(--pink-bg);border-radius:14px;font-size:0.86rem;"><strong>📝 ໝາຍເຫດ:</strong> ${bill.note}</div>`
         : "";
 
       document.getElementById("billItems").innerHTML = rowsHtml + noteHtml;
@@ -5000,514 +4992,479 @@
       toggleCart(true);
     }
 
+    function openWhatsApp(text) {
+      const encoded = encodeURIComponent(text);
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encoded}`;
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win || win.closed || typeof win.closed === "undefined") {
+        window.location.href = url;
+      }
+    }
+
     function submitOrderFinal() {
       if (!pendingBill) return;
-      const billToSend = pendingBill;
-      pendingBill = null;
+
+      const lines = [
+        `✨ *ໃບສັ່ງຊື້ ${CONFIG.shopName}* ✨`,
+        `🧾 ລະຫັດບິນ: ${pendingBill.code}`,
+        `🕒 ເວລາ: ${pendingBill.timeStr}`,
+        `--------------------------------`
+      ];
+
+      pendingBill.items.forEach((item, i) => {
+        const osText = item.os ? ` | ລະບົບ: ${item.os}` : "";
+        lines.push(`${i + 1}. ${item.name} (${item.label}${osText}) x${item.qty} = ${formatPrice(item.price * item.qty)}`);
+      });
+
+      lines.push(`--------------------------------`);
+      lines.push(`💰 *ຍອດລວມທັງໝົດ: ${formatPrice(pendingBill.total)}*`);
+      if (pendingBill.note) {
+        lines.push(`📝 ໝາຍເຫດ: ${pendingBill.note}`);
+      }
+      lines.push(`🙏 ຂອບໃຈທີ່ໃຊ້ບໍລິການ Pmellow.apps ຄ່າ/ຄັບ!`);
+
+      const messageText = lines.join("\n");
 
       document.getElementById("billOverlay").classList.remove("open");
-
       const waLoading = document.getElementById("whatsappLoadingOverlay");
-      const barEl = document.getElementById("waRedirectBar");
-      if (barEl) barEl.innerHTML = '<div class="wa-redirect-bar-fill"></div>';
-      if (waLoading) waLoading.classList.add("open");
-
-      cart = [];
-      saveCart();
-      updateCartUI(true);
-      const noteInput = document.getElementById("orderNote");
-      if (noteInput) noteInput.value = "";
-      orderSessionMode = "cart";
-      isOrderSheetMinimized = false;
-      syncCartSheetControls();
+      const waBar = document.getElementById("waRedirectBar");
+      if (waBar) waBar.innerHTML = '<div class="wa-redirect-bar-fill"></div>';
+      waLoading.classList.add("open");
 
       setTimeout(() => {
-        if (waLoading) waLoading.classList.remove("open");
-        openWhatsApp(buildWhatsAppMessage(billToSend));
-        showToast("🎉 ສົ່ງໃບບິນໄປ WhatsApp ແລ້ວ! ລໍຖ້າແອັດມິນຕອບກັບເດີ້ 🐱");
+        waLoading.classList.remove("open");
+        openWhatsApp(messageText);
+
+        cart = [];
+        saveCart();
+        updateCartUI(false);
+        document.getElementById("orderNote").value = "";
+        orderSessionMode = "cart";
+        isOrderSheetMinimized = false;
+        syncCartSheetControls();
+        pendingBill = null;
+        showToast("✅ ສົ່ງໃບບິນໄປ WhatsApp ແລ້ວ! 🎀");
       }, 850);
     }
 
-    const PLAYLIST = [
-      "music1.mp3",
-      "music2.mp3",
-      "music3.mp3",
-      "music4.mp3"
+    const MUSIC_TRACKS = [
+      "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3",
+      "https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=cute-background-music-124455.mp3",
+      "https://cdn.pixabay.com/download/audio/2023/03/21/audio_67d69908a6.mp3?filename=sweet-lofi-142030.mp3"
     ];
-    let currentTrackIdx = 0;
+    let trackIndex = 0;
     let isMusicPlaying = false;
-    let musicStartedOnce = false;
+    const bgMusic = document.getElementById("bgMusic");
+    bgMusic.volume = 0.35;
 
-    function getAudioEl() {
-      return document.getElementById("bgMusic");
+    function loadTrack(idx) {
+      trackIndex = (idx + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+      bgMusic.src = MUSIC_TRACKS[trackIndex];
     }
 
-    function updateMusicBtnUI() {
-      const btn = document.getElementById("musicBtn");
-      if (!btn) return;
-      btn.textContent = isMusicPlaying ? "🔊 ເພງ" : "🔇 ເພງ";
-    }
-
-    function loadTrack(index, autoplay = false) {
-      const audio = getAudioEl();
-      if (!audio || PLAYLIST.length === 0) return;
-      currentTrackIdx = ((index % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
-      audio.src = PLAYLIST[currentTrackIdx];
-      audio.load();
-      if (autoplay) {
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise.then(() => {
-            isMusicPlaying = true;
-            musicStartedOnce = true;
-            updateMusicBtnUI();
-          }).catch(() => {});
-        }
+    bgMusic.addEventListener("ended", () => {
+      loadTrack(trackIndex + 1);
+      if (isMusicPlaying) {
+        bgMusic.play().catch(() => {});
       }
-    }
+    });
 
-    function initPlaylist() {
-      const audio = getAudioEl();
-      if (!audio) return;
-      audio.volume = 0.35;
-      audio.loop = false;
-      audio.addEventListener("ended", () => {
-        loadTrack(currentTrackIdx + 1, true);
-      });
-      audio.addEventListener("error", () => {
-        if (isMusicPlaying) {
-          setTimeout(() => loadTrack(currentTrackIdx + 1, true), 300);
-        }
-      });
-      loadTrack(0, false);
-    }
+    bgMusic.addEventListener("error", () => {
+      if (isMusicPlaying) {
+        loadTrack(trackIndex + 1);
+        bgMusic.play().catch(() => {});
+      }
+    });
 
     function toggleMusic(event) {
       if (event) event.stopPropagation();
-      const audio = getAudioEl();
-      if (!audio) return;
-
+      const btn = document.getElementById("musicBtn");
       if (!isMusicPlaying) {
-        if (!audio.src || audio.src === window.location.href) {
-          loadTrack(currentTrackIdx, false);
-        }
-        const p = audio.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            isMusicPlaying = true;
-            musicStartedOnce = true;
-            updateMusicBtnUI();
-            showToast("🎵 ເປີດເພງພາສເທລແລ້ວ ✨");
-          }).catch(() => {
-            showToast("ແຕະອີກຄັ້ງເພື່ອເປີດສຽງເພງ 🎵");
-          });
-        }
-      } else {
-        audio.pause();
-        isMusicPlaying = false;
-        updateMusicBtnUI();
-        showToast("🔇 ປິດເພງຊົ່ວຄາວແລ້ວ");
-      }
-    }
-
-    function tryAutoplayOnFirstInteraction() {
-      if (musicStartedOnce || isMusicPlaying) return;
-      const audio = getAudioEl();
-      if (!audio) return;
-      musicStartedOnce = true;
-      if (!audio.src || audio.src === window.location.href) {
-        loadTrack(currentTrackIdx, false);
-      }
-      const p = audio.play();
-      if (p && typeof p.then === "function") {
-        p.then(() => {
+        if (!bgMusic.src) loadTrack(0);
+        bgMusic.play().then(() => {
           isMusicPlaying = true;
-          updateMusicBtnUI();
-        }).catch(() => {});
+          btn.textContent = "🔊 ເພງ";
+          showToast("🎵 ເປີດເພງພາສເທລແລ້ວ ✨");
+        }).catch(() => {
+          showToast("ກົດອີກຄັ້ງເພື່ອເປີດເພງ 🎵");
+        });
+      } else {
+        bgMusic.pause();
+        isMusicPlaying = false;
+        btn.textContent = "🔇 ເພງ";
+        showToast("🔇 ປິດເພງແລ້ວ");
       }
     }
 
-    function initBackgroundVideo() {
-      const video = document.getElementById("promoVideo");
-      if (!video) return;
+    function initAmbientDots() {
+      const container = document.getElementById("ambientStardust");
+      if (!container || container.dataset.ready === "1") return;
+      container.dataset.ready = "1";
 
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.playbackRate = 0.97;
+      const colors = [
+        "rgba(255, 133, 173, 0.55)",
+        "rgba(255, 255, 255, 0.72)",
+        "rgba(110, 231, 183, 0.52)",
+        "rgba(216, 180, 254, 0.52)"
+      ];
 
-      const enforceSlowSpeed = () => {
-        try {
-          if (Math.abs(video.playbackRate - 0.97) > 0.01) {
-            video.playbackRate = 0.97;
-          }
-        } catch (e) {}
-      };
-
-      const ensurePlay = () => {
-        enforceSlowSpeed();
-        if (video.paused) {
-          const promise = video.play();
-          if (promise && typeof promise.catch === "function") {
-            promise.catch(() => {});
-          }
-        }
-      };
-
-      video.addEventListener("loadedmetadata", enforceSlowSpeed);
-      video.addEventListener("canplay", ensurePlay);
-      video.addEventListener("play", enforceSlowSpeed);
-
-      ensurePlay();
-      document.addEventListener("touchstart", ensurePlay, { passive: true, once: true });
-      document.addEventListener("click", ensurePlay, { passive: true, once: true });
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) ensurePlay();
-      });
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement("span");
+        dot.className = "ambient-dot";
+        const size = 4 + (i % 4) * 2;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = ((i * 19 + 7) % 94) + "%";
+        dot.style.top = ((i * 29 + 11) % 90) + "%";
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty("--dur", (3.6 + (i % 4) * 0.7) + "s");
+        dot.style.setProperty("--delay", ((i % 5) * 0.45) + "s");
+        container.appendChild(dot);
+      }
     }
 
-    function initConcertLedSign() {
+    function initConcertLedMarquee() {
       const topBulbs = document.getElementById("ledTopBulbs");
       const bottomBulbs = document.getElementById("ledBottomBulbs");
-      const bulbCount = 16;
-      const bulbMarkup = Array.from({ length: bulbCount }, () => '<span class="led-bulb"></span>').join("");
-      if (topBulbs) topBulbs.innerHTML = bulbMarkup;
-      if (bottomBulbs) bottomBulbs.innerHTML = bulbMarkup;
-
       const viewport = document.getElementById("concertLedViewport");
       const track = document.getElementById("concertLedTrack");
       if (!viewport || !track) return;
 
-      const baseItemHtml = `
-        <span class="concert-led-item">
-          ✨ ຍິນດີຕ້ອນຮັບສູ່ <span class="led-highlight-pink">Pmellow.apps</span> 🎀🐱 ແອັບ VIP ຄຸນນະພາບ ພ້ອມສົ່ງໄວ • 📞 ເບີໂທຕິດຕໍ່ແອັດມິນ: <span class="led-highlight-mint">20 5658 1224</span> • 📘 ເພສ Facebook: <span class="led-highlight-pink">Pmellow.apps</span> 🌸
-        </span>
-      `;
-
-      track.innerHTML = baseItemHtml + baseItemHtml;
-
-      let halfWidth = 0;
-      function measureTrack() {
-        const items = track.querySelectorAll(".concert-led-item");
-        if (items.length >= 2) {
-          halfWidth = items[0].getBoundingClientRect().width;
-        }
-        if (!halfWidth || halfWidth < 40) {
-          halfWidth = Math.max(260, track.scrollWidth / 2);
-        }
+      const bulbCount = 16;
+      if (topBulbs && !topBulbs.dataset.ready) {
+        topBulbs.dataset.ready = "1";
+        topBulbs.innerHTML = Array.from({ length: bulbCount }, () => '<span class="led-bulb"></span>').join("");
+      }
+      if (bottomBulbs && !bottomBulbs.dataset.ready) {
+        bottomBulbs.dataset.ready = "1";
+        bottomBulbs.innerHTML = Array.from({ length: bulbCount }, () => '<span class="led-bulb"></span>').join("");
       }
 
-      measureTrack();
-      setTimeout(measureTrack, 120);
-      window.addEventListener("resize", measureTrack, { passive: true });
+      const singleItem = track.querySelector(".concert-led-item");
+      if (!singleItem) return;
 
-      let posX = 0;
-      let lastTime = performance.now();
+      const itemWidth = singleItem.getBoundingClientRect().width;
+      if (!itemWidth) return;
+
+      const viewportWidth = viewport.getBoundingClientRect().width || 300;
+      const neededCopies = Math.max(2, Math.ceil((viewportWidth * 2) / itemWidth) + 1);
+      const baseMarkup = singleItem.outerHTML;
+      track.innerHTML = Array.from({ length: neededCopies }, () => baseMarkup).join("");
+
+      const loopDistance = track.querySelector(".concert-led-item").getBoundingClientRect().width || itemWidth;
+      let offsetX = 0;
       const speedPxPerSec = 52;
+      let lastTs = performance.now();
 
       function stepMarquee(now) {
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-        lastTime = now;
-
-        if (halfWidth > 0) {
-          posX -= speedPxPerSec * dt;
-          if (Math.abs(posX) >= halfWidth) {
-            posX += halfWidth;
-          }
-          track.style.transform = `translate3d(${posX.toFixed(2)}px, 0, 0)`;
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        offsetX -= speedPxPerSec * dt;
+        if (Math.abs(offsetX) >= loopDistance) {
+          offsetX += loopDistance;
         }
-
+        track.style.transform = `translate3d(${offsetX.toFixed(2)}px, 0, 0)`;
         requestAnimationFrame(stepMarquee);
       }
 
       requestAnimationFrame(stepMarquee);
     }
 
-    function createAmbientBokeh() {
-      const container = document.getElementById("ambientStardust");
-      if (!container) return;
-      container.innerHTML = "";
+    /* =====================================================================
+       ນ້ອງແມວນາງຟ້າພາສເທລ:
+       1. ອອກມາບິນສົດໃສທຸກໆ 10 ວິນາທີ
+       2. ທຸກໆ 38 ວິນາທີ (ຫຼັງຈາກຮອບປົກກະຕິ 3 ຮອບ):
+          ນ້ອງແມວນາງຟ້າຊູມເຂົ້າມາໃກ້ໆກາງໜ້າຈໍ (~1.72x) ແລ້ວ "ວິ້ງຕາ" ໜ້າຮັກສົດໃສ 2 ເທື່ອ!
+       ===================================================================== */
+    function initPeriodicCatFairyEvery10s() {
+      const layer = document.getElementById("periodicCatFairyLayer");
+      if (!layer) return;
 
-      const palette = [
-        "rgba(255, 133, 173, 0.45)",
-        "rgba(110, 231, 183, 0.42)",
-        "rgba(196, 181, 253, 0.42)",
-        "rgba(255, 255, 255, 0.65)"
-      ];
-
-      const dots = [
-        { x: "5%", y: "14%", s: 8, d: "4.2s", dl: "0.0s", c: 0 },
-        { x: "91%", y: "17%", s: 7, d: "4.8s", dl: "0.9s", c: 1 },
-        { x: "11%", y: "38%", s: 6, d: "3.9s", dl: "1.4s", c: 2 },
-        { x: "87%", y: "42%", s: 9, d: "5.1s", dl: "0.5s", c: 3 },
-        { x: "7%", y: "66%", s: 8, d: "4.4s", dl: "1.9s", c: 1 },
-        { x: "92%", y: "68%", s: 7, d: "4.6s", dl: "1.1s", c: 0 },
-        { x: "15%", y: "86%", s: 6, d: "5.0s", dl: "2.2s", c: 3 },
-        { x: "84%", y: "85%", s: 8, d: "4.1s", dl: "0.7s", c: 2 }
-      ];
-
-      dots.forEach((dot) => {
-        const el = document.createElement("span");
-        el.className = "ambient-dot";
-        el.style.left = dot.x;
-        el.style.top = dot.y;
-        el.style.width = dot.s + "px";
-        el.style.height = dot.s + "px";
-        el.style.background = palette[dot.c % palette.length];
-        el.style.setProperty("--dur", dot.d);
-        el.style.setProperty("--delay", dot.dl);
-        container.appendChild(el);
-      });
-    }
-
-    function createCatFairySvg(isLeftToRight) {
-      const flipTransform = isLeftToRight ? "" : 'transform="translate(138, 0) scale(-1, 1)"';
-      return `
-        <svg viewBox="0 0 138 92" xmlns="http://www.w3.org/2000/svg">
+      const CAT_FAIRY_SVG = `
+        <svg viewBox="0 0 156 104" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="fairyWingGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
-              <stop offset="50%" stop-color="#f5d0fe" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.92"/>
+            <linearGradient id="catFairyWingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+              <stop offset="55%" stop-color="#fce7f3" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.85"/>
             </linearGradient>
-            <linearGradient id="catBodyGrad" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="catFairyBodyGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ffffff"/>
               <stop offset="100%" stop-color="#ffe4ee"/>
             </linearGradient>
           </defs>
-
-          <g ${flipTransform}>
-            <ellipse cx="44" cy="24" rx="18" ry="11" transform="rotate(-24 44 24)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.6"/>
-            <ellipse cx="40" cy="34" rx="14" ry="8" transform="rotate(16 40 34)" fill="url(#fairyWingGrad)" stroke="#6ee7b7" stroke-width="1.5"/>
-
-            <path d="M24 54 Q10 42 14 28 Q17 20 23 25" fill="none" stroke="#ff7aa2" stroke-width="4.2" stroke-linecap="round"/>
-
-            <ellipse cx="52" cy="54" rx="22" ry="15" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.2"/>
-
-            <path d="M58 34 L53 16 L67 26 Q76 24 85 26 L99 16 L94 34 Q103 42 101 53 C98 66 48 66 45 53 C43 42 58 34 58 34 Z" fill="#ffffff" stroke="#ff7aa2" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M58 31 L56 21 L64 27 Z" fill="#ffb8d2"/>
-            <path d="M94 31 L96 21 L88 27 Z" fill="#ffb8d2"/>
-
-            <ellipse cx="67" cy="46" rx="3.4" ry="4.4" fill="#4a3540"/>
-            <ellipse cx="85" cy="46" rx="3.4" ry="4.4" fill="#4a3540"/>
-            <circle cx="65.8" cy="44.5" r="1.4" fill="#ffffff"/>
-            <circle cx="83.8" cy="44.5" r="1.4" fill="#ffffff"/>
-
-            <ellipse cx="59" cy="52" rx="4.5" ry="2.4" fill="#ff85ad" opacity="0.82"/>
-            <ellipse cx="93" cy="52" rx="4.5" ry="2.4" fill="#ff85ad" opacity="0.82"/>
-
-            <path d="M73 54 Q76 57 79 54" fill="none" stroke="#4a3540" stroke-width="2" stroke-linecap="round"/>
-
-            <line x1="101" y1="54" x2="122" y2="44" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
-            <polygon points="124,37 126.8,42.5 132.8,43.3 128.4,47.5 129.5,53.5 124,50.6 118.5,53.5 119.6,47.5 115.2,43.3 121.2,42.5" fill="#fde047" stroke="#ff6b9d" stroke-width="1.3"/>
+          <path d="M56 54 C36 26 10 24 14 46 C17 60 38 62 56 58 Z" fill="url(#catFairyWingGrad)" stroke="#ff85ad" stroke-width="2.2"/>
+          <path d="M56 60 C34 62 18 76 28 86 C37 94 50 76 58 64 Z" fill="url(#catFairyWingGrad)" stroke="#93c5fd" stroke-width="2.2"/>
+          <path d="M98 54 C118 26 144 24 140 46 C137 60 116 62 98 58 Z" fill="url(#catFairyWingGrad)" stroke="#ff85ad" stroke-width="2.2"/>
+          <path d="M98 60 C120 62 136 76 126 86 C117 94 104 76 96 64 Z" fill="url(#catFairyWingGrad)" stroke="#93c5fd" stroke-width="2.2"/>
+          <path d="M52 74 Q34 80 30 64" fill="none" stroke="#ff7aa2" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="77" cy="69" rx="22" ry="18" fill="url(#catFairyBodyGrad)" stroke="#ff7aa2" stroke-width="2.3"/>
+          <path d="M54 38 L47 13 L68 25 Q77 22 86 25 L107 13 L100 38 Q111 46 108 58 C103 70 51 70 46 58 C43 46 54 38 54 38 Z" fill="url(#catFairyBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M56 33 L52 18 L65 26 Z" fill="#ffb8d2"/>
+          <path d="M98 33 L102 18 L89 26 Z" fill="#ffb8d2"/>
+          <ellipse class="cat-fairy-eye-left" cx="65" cy="49" rx="3.4" ry="4.2" fill="#4a3540"/>
+          <ellipse class="cat-fairy-eye-right" cx="89" cy="49" rx="3.4" ry="4.2" fill="#4a3540"/>
+          <circle cx="63.9" cy="47.7" r="1.3" fill="#ffffff"/>
+          <circle cx="87.9" cy="47.7" r="1.3" fill="#ffffff"/>
+          <ellipse cx="56" cy="54" rx="4.5" ry="2.4" fill="#ff85ad" opacity="0.78"/>
+          <ellipse cx="98" cy="54" rx="4.5" ry="2.4" fill="#ff85ad" opacity="0.78"/>
+          <path d="M74.5 53.5 Q77 56.5 79.5 53.5" fill="none" stroke="#4a3540" stroke-width="2.1" stroke-linecap="round"/>
+          <g transform="translate(88 22) rotate(16)">
+            <path d="M0 0 L-8 -5 Q-11 0 -8 5 Z" fill="#ff5c93"/>
+            <path d="M0 0 L8 -5 Q11 0 8 5 Z" fill="#ff5c93"/>
+            <circle cx="0" cy="0" r="2.8" fill="#ffe0ec"/>
           </g>
+          <line x1="101" y1="68" x2="125" y2="48" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M125 40 L127.5 45.5 L133 48 L127.5 50.5 L125 56 L122.5 50.5 L117 48 L122.5 45.5 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.2"/>
         </svg>
       `;
-    }
 
-    function spawnCatFairyFireworkBurst(originX, originY) {
-      const layer = document.getElementById("periodicCatFairyLayer");
-      if (!layer) return;
+      const sparkChars = ["✦", "✧", "⋆", "♡", "✿", "·"];
+      const sparkColors = ["#ff85ad", "#fde047", "#6ee7b7", "#c4b5fd", "#ffffff", "#ff7aa2"];
 
-      const glyphs = ["✦", "✧", "★", "♡", "✿", "·"];
-      const colors = ["#ff85ad", "#fde047", "#6ee7b7", "#c084fc", "#ffffff", "#ff9ec2"];
-      const sparkCount = 26;
+      function spawnFairyFireworks(cx, cy, count = 14) {
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement("span");
+          sp.className = "cat-fairy-firework-spark";
+          sp.textContent = sparkChars[i % sparkChars.length];
+          sp.style.color = sparkColors[i % sparkColors.length];
+          sp.style.fontSize = (12 + (i % 4) * 4) + "px";
+          sp.style.left = cx + "px";
+          sp.style.top = cy + "px";
+          layer.appendChild(sp);
 
-      for (let i = 0; i < sparkCount; i++) {
-        const spark = document.createElement("span");
-        spark.className = "cat-fairy-firework-spark";
-        spark.textContent = glyphs[i % glyphs.length];
-        spark.style.color = colors[i % colors.length];
-        spark.style.fontSize = (12 + Math.floor(Math.random() * 9)) + "px";
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const dist = 34 + Math.random() * 54;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 10;
+          const rot = (Math.random() - 0.5) * 160;
 
-        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.24;
-        const speed = 58 + Math.random() * 92;
-        const dx = Math.cos(angle) * speed;
-        const dy = Math.sin(angle) * speed - 12;
-        const rot = (Math.random() - 0.5) * 220;
+          sp.animate([
+            { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(1.15) rotate(${rot.toFixed(0)}deg)`, opacity: 0 }
+          ], {
+            duration: 620 + Math.random() * 240,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "forwards"
+          }).onfinish = () => sp.remove();
+        }
+      }
 
-        layer.appendChild(spark);
+      let cycleCounter = 0;
 
-        spark.animate([
-          {
-            transform: `translate3d(${originX.toFixed(1)}px, ${originY.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.3) rotate(0deg)`,
-            opacity: 1
-          },
-          {
-            transform: `translate3d(${(originX + dx).toFixed(1)}px, ${(originY + dy).toFixed(1)}px, 0) translate(-50%, -50%) scale(1.22) rotate(${rot}deg)`,
-            opacity: 0
+      function runCatFairyFlight(isCloseWinkZoom = false) {
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 800;
+
+        const actor = document.createElement("div");
+        actor.className = "cat-fairy-actor";
+        if (isCloseWinkZoom) {
+          actor.classList.add("is-winking-close");
+        }
+        actor.innerHTML = CAT_FAIRY_SVG;
+        layer.appendChild(actor);
+
+        if (isCloseWinkZoom) {
+          // ຊູມເຂົ້າມາໃກ້ໆກາງໜ້າຈໍແລ້ວວິ້ງຕາ 2 ຄັ້ງ (ໃຊ້ເວລາປະມານ 1.55 ວິນາທີ)
+          const centerX = vw * 0.5 - 69;
+          const centerY = vh * 0.42 - 46;
+          const duration = 1550;
+          const start = performance.now();
+          let burstFired = false;
+
+          function stepCloseZoom(now) {
+            const p = Math.min(1, (now - start) / duration);
+            let scale = 0.7;
+            let opacity = 0;
+
+            if (p < 0.25) {
+              const t = p / 0.25;
+              const ease = 1 - Math.pow(1 - t, 3);
+              scale = 0.7 + ease * 1.02; // ຊູມເຂົ້າມາໃກ້ໆ ~1.72x
+              opacity = Math.min(1, t * 2.2);
+            } else if (p < 0.78) {
+              const t = (p - 0.25) / 0.53;
+              scale = 1.72 + Math.sin(t * Math.PI * 2) * 0.06;
+              opacity = 1;
+              if (!burstFired && t >= 0.25) {
+                burstFired = true;
+                spawnFairyFireworks(vw * 0.5, vh * 0.42, 16);
+              }
+            } else {
+              const t = (p - 0.78) / 0.22;
+              scale = 1.72 - t * 0.5;
+              opacity = Math.max(0, 1 - t);
+            }
+
+            const bobY = Math.sin(p * Math.PI * 3) * 8;
+            actor.style.opacity = opacity.toFixed(3);
+            actor.style.transform = `translate3d(${centerX.toFixed(1)}px, ${(centerY + bobY).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+
+            if (p < 1) {
+              requestAnimationFrame(stepCloseZoom);
+            } else {
+              actor.remove();
+            }
           }
-        ], {
-          duration: 620 + Math.random() * 240,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "forwards"
-        }).onfinish = () => spark.remove();
-      }
-    }
 
-    function runPeriodicCatFairyGlider(isLeftToRight) {
-      const layer = document.getElementById("periodicCatFairyLayer");
-      if (!layer) return;
-
-      const vw = window.innerWidth || 390;
-      const vh = window.innerHeight || 844;
-      const actorW = 138;
-      const actorH = 92;
-
-      const startX = isLeftToRight ? -actorW - 20 : vw + 20;
-      const endX = isLeftToRight ? vw + 20 : -actorW - 20;
-
-      const minY = Math.max(84, vh * 0.2);
-      const maxY = Math.max(minY + 90, vh * 0.72);
-      const baseY = minY + Math.random() * (maxY - minY);
-      const waveAmp = Math.min(34, vh * 0.045);
-
-      const actor = document.createElement("div");
-      actor.className = "cat-fairy-actor";
-      actor.innerHTML = createCatFairySvg(isLeftToRight);
-      layer.appendChild(actor);
-
-      const duration = 3100;
-      const startTime = performance.now();
-      let burstTriggered = false;
-      const burstTriggerProgress = 0.46 + Math.random() * 0.1;
-
-      function animateActor(now) {
-        const elapsed = now - startTime;
-        const p = Math.min(1, elapsed / duration);
-
-        const curX = startX + (endX - startX) * p;
-        const curY = baseY + Math.sin(p * Math.PI * 2.4) * waveAmp;
-        const tiltDeg = Math.cos(p * Math.PI * 2.4) * (isLeftToRight ? 7 : -7);
-
-        let opacity = 1;
-        if (p < 0.1) opacity = p / 0.1;
-        else if (p > 0.88) opacity = Math.max(0, (1 - p) / 0.12);
-
-        actor.style.opacity = opacity.toFixed(3);
-        actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(1)}deg)`;
-
-        if (!burstTriggered && p >= burstTriggerProgress) {
-          burstTriggered = true;
-          const wandTipX = curX + (isLeftToRight ? actorW * 0.86 : actorW * 0.14);
-          const wandTipY = curY + actorH * 0.45;
-          spawnCatFairyFireworkBurst(wandTipX, wandTipY);
+          requestAnimationFrame(stepCloseZoom);
+          return;
         }
 
-        if (p < 1) {
-          requestAnimationFrame(animateActor);
-        } else {
-          actor.remove();
+        // ຮອບບິນປົກກະຕິທຸກໆ 10 ວິນາທີ
+        const fromLeft = Math.random() < 0.5;
+        const startX = fromLeft ? -155 : vw + 25;
+        const endX = fromLeft ? vw + 25 : -155;
+        const baseY = vh * (0.16 + Math.random() * 0.52);
+        const waveAmp = 24 + Math.random() * 18;
+        const duration = 2900;
+        const start = performance.now();
+        let lastSparkAt = 0;
+
+        function stepNormalFlight(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const curX = startX + (endX - startX) * p;
+          const waveY = Math.sin(p * Math.PI * 2.5) * waveAmp;
+          const curY = baseY + waveY;
+          const tilt = Math.cos(p * Math.PI * 2.5) * 9;
+          const flipX = fromLeft ? 1 : -1;
+
+          actor.style.opacity = p < 0.12 ? (p / 0.12).toFixed(2) : (p > 0.88 ? ((1 - p) / 0.12).toFixed(2) : "1");
+          actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scaleX(${flipX}) rotate(${tilt.toFixed(1)}deg)`;
+
+          if (now - lastSparkAt > 240 && p > 0.1 && p < 0.9) {
+            lastSparkAt = now;
+            spawnFairyFireworks(curX + 69, curY + 46, 5);
+          }
+
+          if (p < 1) {
+            requestAnimationFrame(stepNormalFlight);
+          } else {
+            actor.remove();
+          }
         }
+
+        requestAnimationFrame(stepNormalFlight);
       }
-
-      requestAnimationFrame(animateActor);
-    }
-
-    function initPeriodicCatFairyCycle() {
-      let goLeftToRight = true;
-      setTimeout(() => {
-        runPeriodicCatFairyGlider(goLeftToRight);
-        goLeftToRight = !goLeftToRight;
-      }, 1500);
 
       setInterval(() => {
-        runPeriodicCatFairyGlider(goLeftToRight);
-        goLeftToRight = !goLeftToRight;
+        cycleCounter += 1;
+        // ທຸກໆ ~38-40 ວິນາທີ (ທຸກໆ 4 ຮອບຂອງ 10 ວິນາທີ) ໃຫ້ນ້ອງແມວຊູມເຂົ້າມາໃກ້ໆແລ້ວວິ້ງຕາ
+        const isCloseWinkZoom = (cycleCounter % 4 === 0);
+        runCatFairyFlight(isCloseWinkZoom);
       }, 10000);
     }
 
-    const SPARKLE_ICONS = ["✨", "💖", "🌸", "⭐", "🎀", "🐱"];
-    const TRAIL_COLORS = ["#ff7aa2", "#c084fc", "#34d399", "#fde047", "#ff9ec2"];
-    let lastTrailTime = 0;
+    function initClickSparkles() {
+      const sparkles = ["✨", "💖", "🌸", "⭐", "🎀", "💚", "🐱"];
+      const trailColors = ["#ff7aa2", "#6ee7b7", "#c4b5fd", "#fde047", "#ffffff"];
 
-    function spawnClickSparkles(x, y, count = 7) {
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = "click-sparkle";
-        el.textContent = SPARKLE_ICONS[(i + Math.floor(Math.random() * SPARKLE_ICONS.length)) % SPARKLE_ICONS.length];
-        el.style.fontSize = (13 + Math.floor(Math.random() * 6)) + "px";
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-        const dist = 24 + Math.random() * 34;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 10;
-        const rot = (Math.random() - 0.5) * 140;
-
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.4) rotate(0deg)`;
-        document.body.appendChild(el);
-
-        el.animate([
-          { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.4) rotate(0deg)`, opacity: 1 },
-          { transform: `translate3d(${(x + dx).toFixed(1)}px, ${(y + dy).toFixed(1)}px, 0) translate(-50%, -50%) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
+      function spawnSparkBurst(x, y, count = 5) {
+        const ring = document.createElement("span");
+        ring.className = "click-ring";
+        ring.style.left = x + "px";
+        ring.style.top = y + "px";
+        document.body.appendChild(ring);
+        ring.animate([
+          { transform: "translate(-50%, -50%) scale(0.35)", opacity: 0.95 },
+          { transform: "translate(-50%, -50%) scale(2.2)", opacity: 0 }
         ], {
-          duration: 520 + Math.random() * 140,
+          duration: 380,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
           fill: "forwards"
-        }).onfinish = () => el.remove();
+        }).onfinish = () => ring.remove();
+
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "click-sparkle";
+          el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+          el.style.fontSize = (13 + Math.floor(Math.random() * 6)) + "px";
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          document.body.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 24 + Math.random() * 28;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 10;
+          const rot = (Math.random() - 0.5) * 140;
+
+          el.animate([
+            { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(1.12) rotate(${rot.toFixed(0)}deg)`, opacity: 0 }
+          ], {
+            duration: 500 + Math.random() * 140,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "forwards"
+          }).onfinish = () => el.remove();
+        }
       }
-    }
-
-    function spawnClickRing(x, y) {
-      const ring = document.createElement("span");
-      ring.className = "click-ring";
-      ring.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.35)`;
-      document.body.appendChild(ring);
-
-      ring.animate([
-        { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.35)`, opacity: 0.92 },
-        { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(2.1)`, opacity: 0 }
-      ], {
-        duration: 380,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "forwards"
-      }).onfinish = () => ring.remove();
-    }
-
-    function spawnDragTrail(x, y) {
-      const now = performance.now();
-      if (now - lastTrailTime < 28) return;
-      lastTrailTime = now;
-
-      const dot = document.createElement("span");
-      dot.className = "trail-dot";
-      const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
-      dot.style.background = color;
-      dot.style.color = color;
-      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(1)`;
-      document.body.appendChild(dot);
-
-      dot.animate([
-        { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(1)`, opacity: 0.95 },
-        { transform: `translate3d(${x.toFixed(1)}px, ${(y - 12).toFixed(1)}px, 0) translate(-50%, -50%) scale(0.2)`, opacity: 0 }
-      ], {
-        duration: 360,
-        easing: "ease-out",
-        fill: "forwards"
-      }).onfinish = () => dot.remove();
-    }
-
-    function initPointerSparkles() {
-      let isPointerDown = false;
 
       document.addEventListener("pointerdown", (e) => {
-        isPointerDown = true;
-        spawnClickRing(e.clientX, e.clientY);
-        spawnClickSparkles(e.clientX, e.clientY, 7);
-        tryAutoplayOnFirstInteraction();
+        spawnSparkBurst(e.clientX, e.clientY, 5);
       }, { passive: true });
 
+      let lastTrailTime = 0;
       document.addEventListener("pointermove", (e) => {
-        if (!isPointerDown) return;
-        spawnDragTrail(e.clientX, e.clientY);
-      }, { passive: true });
+        const now = performance.now();
+        if (now - lastTrailTime < 55) return;
+        lastTrailTime = now;
 
-      window.addEventListener("pointerup", () => { isPointerDown = false; }, { passive: true });
-      window.addEventListener("pointercancel", () => { isPointerDown = false; }, { passive: true });
+        const dot = document.createElement("span");
+        dot.className = "trail-dot";
+        const color = trailColors[Math.floor(Math.random() * trailColors.length)];
+        dot.style.background = color;
+        dot.style.color = color;
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+        document.body.appendChild(dot);
+
+        dot.animate([
+          { transform: "translate(-50%, -50%) scale(1.05)", opacity: 0.92 },
+          { transform: "translate(-50%, -70%) scale(0.2)", opacity: 0 }
+        ], {
+          duration: 380,
+          easing: "ease-out",
+          fill: "forwards"
+        }).onfinish = () => dot.remove();
+      }, { passive: true });
     }
 
-    function dismissEntryLoader() {
+    function initBackgroundVideoPlayback() {
+      const video = document.getElementById("promoVideo");
+      if (!video) return;
+
+      const applySmoothSlowPlayback = () => {
+        try {
+          video.playbackRate = 0.97;
+        } catch (e) {}
+      };
+
+      video.addEventListener("loadedmetadata", applySmoothSlowPlayback);
+      video.addEventListener("canplay", applySmoothSlowPlayback);
+      video.addEventListener("play", applySmoothSlowPlayback);
+      applySmoothSlowPlayback();
+
+      const tryPlay = () => {
+        applySmoothSlowPlayback();
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      };
+
+      tryPlay();
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          tryPlay();
+        }
+      });
+
+      window.addEventListener("pageshow", tryPlay);
+    }
+
+    function dismissEntryLoaderSmoothly() {
       const loader = document.getElementById("entryLoader");
       if (!loader || loader.classList.contains("hide")) return;
       loader.classList.add("hide");
@@ -5516,29 +5473,22 @@
       }, 150);
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      syncAutoTimeTheme();
-      initBackgroundVideo();
-      updateStoreOpenStatus();
-      renderProductsOnce();
-      populateAddMoreSelect();
-      updateCartUI(false);
-      initPlaylist();
-      createAmbientBokeh();
-      initConcertLedSign();
-      initPointerSparkles();
-      initPeriodicCatFairyCycle();
+    syncAutoTimeTheme();
+    updateStoreOpenStatus();
+    setInterval(syncAutoTimeTheme, 30000);
+    setInterval(updateStoreOpenStatus, 30000);
+    renderProductsOnce();
+    populateAddMoreSelect();
+    updateCartUI(false);
+    initAmbientDots();
+    initClickSparkles();
+    initBackgroundVideoPlayback();
+    initConcertLedMarquee();
+    initPeriodicCatFairyEvery10s();
 
-      setInterval(() => {
-        updateStoreOpenStatus();
-        syncAutoTimeTheme();
-      }, 30000);
-
-      setTimeout(dismissEntryLoader, 750);
-    });
-
+    setTimeout(dismissEntryLoaderSmoothly, 750);
     window.addEventListener("load", () => {
-      setTimeout(dismissEntryLoader, 550);
+      setTimeout(dismissEntryLoaderSmoothly, 200);
     });
   </script>
 </body>
