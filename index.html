@@ -287,7 +287,9 @@
       100% { width: 100%; }
     }
 
-    /* Full-Screen Background Video with Smooth Blur */
+    /* ==========================================
+       Full-Screen Background Video + Crisp Anime / Pixel Sky Vibe
+       ========================================== */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -313,23 +315,52 @@
       min-height: 100%;
       width: 100%;
       height: 100%;
-      transform: translate(-50%, -50%) scale(1.08);
+      transform: translate(-50%, -50%) scale(1.03);
       object-fit: cover;
-      filter: blur(14px) saturate(1.1);
-      -webkit-filter: blur(14px) saturate(1.1);
+      filter: blur(2px) brightness(1.08) contrast(1.08) saturate(1.38);
+      -webkit-filter: blur(2px) brightness(1.08) contrast(1.08) saturate(1.38);
       will-change: transform, filter;
     }
 
+    [data-theme="dark"] .bg-video-wrap video {
+      filter: blur(2.5px) brightness(0.88) contrast(1.1) saturate(1.32);
+      -webkit-filter: blur(2.5px) brightness(0.88) contrast(1.1) saturate(1.32);
+    }
+
+    /* Delicate Pixel-Art Matrix & Dreamy Anime Sunlight Glow */
+    .bg-anime-pixel-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 214, 231, 0.12) 38%, transparent 65%),
+        radial-gradient(circle at 82% 24%, rgba(209, 250, 229, 0.28) 0%, transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 4px 4px, 4px 4px;
+      mix-blend-mode: soft-light;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .bg-anime-pixel-layer {
+      background-image:
+        radial-gradient(circle at 22% 20%, rgba(255, 133, 173, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 80% 25%, rgba(52, 211, 153, 0.16) 0%, transparent 52%),
+        linear-gradient(rgba(255, 182, 206, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 182, 206, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 4px 4px, 4px 4px;
+      opacity: 0.65;
+    }
+
+    /* Lighter, Airy Tint Overlay so video is bright and never dark */
     .bg-video-overlay {
       position: absolute;
       inset: 0;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       background: linear-gradient(
         180deg,
-        rgba(255, 236, 244, 0.56) 0%,
-        rgba(255, 245, 249, 0.64) 50%,
-        rgba(243, 253, 249, 0.62) 100%
+        rgba(255, 238, 246, 0.24) 0%,
+        rgba(255, 247, 251, 0.28) 50%,
+        rgba(240, 253, 248, 0.28) 100%
       );
       transition: background 0.3s ease;
     }
@@ -337,9 +368,9 @@
     [data-theme="dark"] .bg-video-overlay {
       background: linear-gradient(
         180deg,
-        rgba(30, 18, 27, 0.74) 0%,
-        rgba(25, 15, 23, 0.8) 50%,
-        rgba(18, 32, 28, 0.8) 100%
+        rgba(30, 18, 27, 0.44) 0%,
+        rgba(25, 15, 23, 0.48) 50%,
+        rgba(18, 32, 28, 0.48) 100%
       );
     }
 
@@ -365,16 +396,16 @@
 
     @keyframes ambientTwinkle {
       0%, 100% {
-        opacity: 0.16;
+        opacity: 0.18;
         transform: translateY(0px) scale(0.75) rotate(0deg);
       }
       50% {
-        opacity: 0.92;
-        transform: translateY(-7px) scale(1.18) rotate(18deg);
+        opacity: 0.95;
+        transform: translateY(-7px) scale(1.2) rotate(18deg);
       }
     }
 
-    /* Click / Tap Sparkle Burst Particles */
+    /* Click & Drag Sparkle Particles */
     .click-sparkle {
       position: fixed;
       left: 0;
@@ -383,6 +414,20 @@
       user-select: none;
       z-index: 9999;
       line-height: 1;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 122, 162, 0.65);
+      will-change: transform, opacity;
+    }
+
+    .trail-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      box-shadow: 0 0 10px currentColor, 0 0 16px rgba(255, 255, 255, 0.95);
       will-change: transform, opacity;
     }
 
@@ -418,7 +463,7 @@
     }
 
     .nav-wrap {
-      max-width: 760px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -629,7 +674,7 @@
 
     /* Main Container */
     main {
-      max-width: 760px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -873,19 +918,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       padding: 10px 18px;
-      border-radius: 26px;
+      border-radius: 999px;
       border: 2px solid rgba(255, 194, 214, 0.85);
       box-shadow: 0 6px 18px rgba(255, 122, 162, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.95);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     [data-theme="dark"] .section-head {
-      background: rgba(40, 25, 36, 0.9);
+      background: rgba(40, 25, 36, 0.92);
       border-color: rgba(255, 133, 173, 0.42);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 3px rgba(255, 182, 206, 0.2);
     }
@@ -901,48 +946,80 @@
       text-shadow: none;
     }
 
-    /* Product Grid */
+    /* ==========================================
+       Product Grid (Responsive for Desktop, Tablet & Mobile)
+       ========================================== */
     .product-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
     }
 
-    /* Fluffy Cloud-like Soft Product Card (Always visible, never hides or re-renders) */
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* ==========================================
+       Smooth Cloud-Bordered Product Card (Zero Top/Bottom Notches)
+       ========================================== */
     .product-card {
+      position: relative;
+      z-index: 1;
       opacity: 1;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 246, 250, 0.93) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 2.5px solid rgba(255, 204, 222, 0.92);
-      border-radius: 34px;
-      padding: 19px;
-      box-shadow:
-        0 10px 26px rgba(255, 122, 162, 0.16),
-        0 0 0 4px rgba(255, 255, 255, 0.58),
-        inset 0 4px 10px rgba(255, 255, 255, 0.98),
-        inset 0 -4px 10px rgba(255, 214, 231, 0.42);
+      width: 100%;
+      background: transparent;
+      border-style: solid;
+      border-width: 24px;
+      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M 16 40 C 6 34 6 18 18 12 C 26 7 35 9 40 14 A 11 11 0 0 1 60 14 A 11 11 0 0 1 80 14 C 85 9 94 7 102 12 C 114 18 114 34 104 40 A 11 11 0 0 1 104 60 A 11 11 0 0 1 104 80 C 114 86 114 102 102 108 C 94 113 85 111 80 106 A 11 11 0 0 1 60 106 A 11 11 0 0 1 40 106 C 35 111 26 113 18 108 C 6 102 6 86 16 80 A 11 11 0 0 1 16 60 A 11 11 0 0 1 16 40 Z' fill='%23fff8fb' fill-opacity='0.96' stroke='%23ff8fb1' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+      border-image-slice: 40 fill;
+      border-image-repeat: round;
+      padding: 4px 6px;
+      filter: drop-shadow(0 8px 18px rgba(255, 122, 162, 0.24)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.28s ease, filter 0.28s ease;
     }
 
     [data-theme="dark"] .product-card {
-      background: linear-gradient(180deg, rgba(44, 27, 40, 0.95) 0%, rgba(35, 21, 31, 0.93) 100%);
-      border-color: rgba(255, 133, 173, 0.48);
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.45),
-        0 0 0 4px rgba(255, 133, 173, 0.12),
-        inset 0 2px 8px rgba(255, 182, 206, 0.22);
+      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M 16 40 C 6 34 6 18 18 12 C 26 7 35 9 40 14 A 11 11 0 0 1 60 14 A 11 11 0 0 1 80 14 C 85 9 94 7 102 12 C 114 18 114 34 104 40 A 11 11 0 0 1 104 60 A 11 11 0 0 1 104 80 C 114 86 114 102 102 108 C 94 113 85 111 80 106 A 11 11 0 0 1 60 106 A 11 11 0 0 1 40 106 C 35 111 26 113 18 108 C 6 102 6 86 16 80 A 11 11 0 0 1 16 60 A 11 11 0 0 1 16 40 Z' fill='%23281824' fill-opacity='0.95' stroke='%23ff85b3' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 12px rgba(255, 133, 179, 0.35));
+    }
+
+    /* Guarantee zero top/bottom bracket pseudo-elements */
+    .product-card::before,
+    .product-card::after {
+      content: none !important;
+      display: none !important;
     }
 
     .product-card:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 14px 30px rgba(255, 122, 162, 0.24),
-        0 0 0 4px rgba(255, 255, 255, 0.72),
-        inset 0 4px 10px rgba(255, 255, 255, 1);
+      transform: translateY(-3px);
+      filter: drop-shadow(0 12px 24px rgba(255, 122, 162, 0.34)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
+    }
+
+    [data-theme="dark"] .product-card:hover {
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(255, 133, 179, 0.48));
+    }
+
+    @media (max-width: 620px) {
+      .product-card {
+        border-width: 20px;
+        padding: 2px 4px;
+      }
     }
 
     /* Gentle low-speed smooth pulse when selecting a package (no refresh, no disappear) */
@@ -1064,10 +1141,11 @@
       border-radius: 999px;
       background: var(--mint-soft);
       color: var(--mint-dark);
+      white-space: nowrap;
     }
 
     .product-title {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 800;
       color: #d94673;
       margin-bottom: 6px;
@@ -1080,10 +1158,10 @@
     }
 
     .product-desc {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: #5a404e;
-      line-height: 1.58;
+      line-height: 1.56;
       margin-bottom: 12px;
     }
 
@@ -1096,10 +1174,10 @@
       background: linear-gradient(135deg, #fff0f5 0%, #ffe4ee 100%);
       border: 1.5px dashed var(--pink-main);
       color: #d94673;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       padding: 6px 12px;
-      border-radius: 18px;
+      border-radius: 20px;
       margin-bottom: 12px;
       line-height: 1.45;
     }
@@ -1113,7 +1191,7 @@
     .pkg-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 14px;
     }
 
@@ -1122,9 +1200,9 @@
       background: linear-gradient(180deg, #ffffff 0%, #fff2f7 100%);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow:
@@ -1166,21 +1244,23 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 6px;
       margin-bottom: 12px;
       padding-top: 8px;
       border-top: 1px dashed var(--pink-border);
     }
 
     .price-label {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .price-value {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--mint-dark);
+      white-space: nowrap;
     }
 
     .card-actions {
@@ -1190,12 +1270,14 @@
     }
 
     .btn-add, .btn-buy {
+      width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 10px 12px;
+      padding: 10px 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.2s ease;
     }
@@ -1801,11 +1883,12 @@
     </div>
   </div>
 
-  <!-- Full-Screen Looping Background Video with Smooth Blur -->
+  <!-- Full-Screen Looping Background Video + Crisp Anime / Pixel Sky Layer -->
   <div class="bg-video-wrap" aria-hidden="true">
     <video id="promoVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="meitulogo.jpg">
       <source src="skyvideo.mp4" type="video/mp4">
     </video>
+    <div class="bg-anime-pixel-layer"></div>
     <div class="bg-video-overlay"></div>
   </div>
 
@@ -2709,7 +2792,7 @@
     }
 
     // ==========================================
-    // 6. เอฟเฟกต์ละอองดาวระยิบระยับทั่วเว็บ + ดาวกระจายตอนคลิก/แตะ
+    // 6. เอฟเฟกต์ละอองดาวระยิบระยับ + ดาวกระจายตอนคลิก + ประกายฟุ้งลากตามนิ้ว/เมาส์
     // ==========================================
     function initAmbientStardust() {
       const container = document.getElementById("ambientStardust");
@@ -2794,8 +2877,102 @@
       }
     }
 
+    // Fairy-dust sparkle trail following cursor / finger drag
+    let lastTrailTime = 0;
+    let lastTrailX = -999;
+    let lastTrailY = -999;
+    let activeTrailCount = 0;
+    const MAX_TRAIL_PARTICLES = 45;
+
+    function spawnTrailSparkle(x, y) {
+      if (activeTrailCount >= MAX_TRAIL_PARTICLES) return;
+
+      const trailIcons = ["✦", "✧", "✨", "⋆", "♡", "·"];
+      const trailColors = ["#ff7aa2", "#ffd166", "#6ee7b7", "#f9a8d4", "#ffffff", "#c4b5fd"];
+
+      const spark = document.createElement("span");
+      spark.className = "click-sparkle";
+      spark.textContent = trailIcons[Math.floor(Math.random() * trailIcons.length)];
+      const offsetX = (Math.random() - 0.5) * 10;
+      const offsetY = (Math.random() - 0.5) * 10;
+      spark.style.left = (x + offsetX) + "px";
+      spark.style.top = (y + offsetY) + "px";
+      spark.style.fontSize = (9 + Math.floor(Math.random() * 6)) + "px";
+      spark.style.color = trailColors[Math.floor(Math.random() * trailColors.length)];
+      document.body.appendChild(spark);
+      activeTrailCount++;
+
+      const driftX = (Math.random() - 0.5) * 26;
+      const driftY = -10 - Math.random() * 20;
+      const rot = (Math.random() - 0.5) * 140;
+      const duration = 520 + Math.random() * 180;
+
+      spark.animate([
+        { transform: "translate(-50%, -50%) scale(0.95) rotate(0deg)", opacity: 0.98 },
+        { transform: `translate(calc(-50% + ${driftX}px), calc(-50% + ${driftY}px)) scale(0.15) rotate(${rot}deg)`, opacity: 0 }
+      ], {
+        duration: duration,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      }).onfinish = () => {
+        spark.remove();
+        activeTrailCount = Math.max(0, activeTrailCount - 1);
+      };
+
+      if (activeTrailCount < MAX_TRAIL_PARTICLES && Math.random() > 0.3) {
+        const dot = document.createElement("span");
+        dot.className = "trail-dot";
+        const dotColor = trailColors[Math.floor(Math.random() * trailColors.length)];
+        dot.style.left = (x + (Math.random() - 0.5) * 14) + "px";
+        dot.style.top = (y + (Math.random() - 0.5) * 14) + "px";
+        dot.style.backgroundColor = dotColor;
+        dot.style.color = dotColor;
+        document.body.appendChild(dot);
+        activeTrailCount++;
+
+        const dotDriftX = (Math.random() - 0.5) * 20;
+        const dotDriftY = -6 - Math.random() * 16;
+
+        dot.animate([
+          { transform: "translate(-50%, -50%) scale(1)", opacity: 0.9 },
+          { transform: `translate(calc(-50% + ${dotDriftX}px), calc(-50% + ${dotDriftY}px)) scale(0.1)`, opacity: 0 }
+        ], {
+          duration: 420 + Math.random() * 140,
+          easing: "ease-out",
+          fill: "forwards"
+        }).onfinish = () => {
+          dot.remove();
+          activeTrailCount = Math.max(0, activeTrailCount - 1);
+        };
+      }
+    }
+
+    function handlePointerTrail(x, y) {
+      const now = performance.now();
+      const dist = Math.hypot(x - lastTrailX, y - lastTrailY);
+      if (now - lastTrailTime < 24 && dist < 10) return;
+
+      lastTrailTime = now;
+      lastTrailX = x;
+      lastTrailY = y;
+      spawnTrailSparkle(x, y);
+    }
+
     document.addEventListener("pointerdown", (e) => {
+      lastTrailX = e.clientX;
+      lastTrailY = e.clientY;
       spawnClickSparkles(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener("pointermove", (e) => {
+      handlePointerTrail(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches.length > 0) {
+        const touch = e.touches[0];
+        handlePointerTrail(touch.clientX, touch.clientY);
+      }
     }, { passive: true });
 
     // ==========================================
