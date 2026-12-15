@@ -1118,10 +1118,10 @@ function initPromoVideo(){
 const SONG_PLAYLIST=["NintendoChristmasmusic.mp3"];
 let currentSongIndex=0,musicPlaying=false,userPausedMusic=false;
 const audio=$("bgMusic"),musicBtn=$("musicBtn");
-function updateMusicButtonUI(){if(musicBtn)musicBtn.textContent=musicPlaying?`🎵 ເພງ ${currentSongIndex+1}`:"🔇 ເພງ"}
+function updateMusicButtonUI(){if(musicBtn)musicBtn.textContent=musicPlaying?`🎵 ເພງ ${currentSongIndex}`:"🔇 ເພງ"}
 function playSongAtIndex(idx){
   if(!audio)return;currentSongIndex=((idx%SONG_PLAYLIST.length)+SONG_PLAYLIST.length)%SONG_PLAYLIST.length;
-  audio.src=SONG_PLAYLIST[currentSongIndex];audio.volume=.35;
+  audio.src=SONG_PLAYLIST[currentSongIndex];audio.volume=.25;
   const p=audio.play();p&&p.then&&p.then(()=>{musicPlaying=true;updateMusicButtonUI()}).catch(()=>{musicPlaying=false;updateMusicButtonUI()});
 }
 if(audio){
