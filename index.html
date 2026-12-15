@@ -22,17 +22,15 @@
         }
       } catch (e) {}
 
-      // 1. ຖ້າເຄື່ອງລູກຄ້າຕັ້ງຄ່າ Dark Mode ຢູ່ແລ້ວ -> ລັອກຕີມ Dark Mode ທັນທີ
       const systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (systemPrefersDark) {
         return "dark";
       }
 
-      // 2. ຖ້າເຄື່ອງລູກຄ້າໃຊ້ Light Mode -> ສະຫຼັບຕາມເວລາທ້ອງຖິ່ນ (18:30 - 06:59 ມືດ, 07:00 - 18:29 ແຈ້ງ)
       const now = new Date();
       const totalMinutes = now.getHours() * 60 + now.getMinutes();
-      const nightStartMinutes = 18 * 60 + 30; // 18:30 (6 ໂມງ 30 ຕອນແລງ)
-      const morningStartMinutes = 7 * 60;      // 07:00 (7 ໂມງເຊົ້າ)
+      const nightStartMinutes = 18 * 60 + 30;
+      const morningStartMinutes = 7 * 60;
 
       if (totalMinutes >= nightStartMinutes || totalMinutes < morningStartMinutes) {
         return "dark";
@@ -137,10 +135,9 @@
       --white: #ffffff;
       --surface: #ffffff;
       --shadow: 0 8px 24px rgba(255, 122, 162, 0.16);
-      --mode-speed: 0.13s;
+      --mode-speed: 0.1s;
     }
 
-    /* Pastel Two-Tone Dark Mode Variables */
     [data-theme="dark"] {
       --pink-bg: #1e131b;
       --pink-soft: #362130;
@@ -156,7 +153,7 @@
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 133, 173, 0.14);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -171,7 +168,7 @@
     }
 
     body {
-      font-family: 'Mali', 'Noto Sans Lao Looped', 'Noto Sans Lao', sans-serif;
+      font-family: 'Noto Sans Lao Looped', 'Mali', 'Noto Sans Lao', sans-serif;
       background: transparent;
       color: var(--text-main);
       min-height: 100vh;
@@ -181,8 +178,12 @@
       overflow-x: hidden;
     }
 
+    button, input, select, textarea {
+      font-family: 'Noto Sans Lao Looped', 'Mali', 'Noto Sans Lao', sans-serif;
+    }
+
     /* ==========================================
-       Fast Entry Splash Loader (~1.1s Fast Smooth)
+       Fast Entry Splash Loader (~0.75s Snappy Smooth)
        ========================================== */
     .entry-loader {
       position: fixed;
@@ -193,7 +194,7 @@
       justify-content: center;
       padding: 20px;
       background: radial-gradient(circle at 30% 25%, #ffe6f0 0%, #fff5f8 52%, #e6fcf5 100%);
-      transition: opacity 0.16s ease, visibility 0.16s ease;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
     }
 
     [data-theme="dark"] .entry-loader {
@@ -211,26 +212,26 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 2.5px solid var(--pink-border);
       border-radius: 34px;
-      padding: 26px 30px;
+      padding: 24px 28px;
       max-width: 300px;
       width: 100%;
       box-shadow: 0 16px 36px rgba(255, 122, 162, 0.25);
     }
 
     [data-theme="dark"] .entry-loader-box {
-      background: rgba(40, 25, 36, 0.94);
+      background: rgba(40, 25, 36, 0.95);
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 133, 173, 0.2);
     }
 
     .entry-ring-wrap {
       position: relative;
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
@@ -244,12 +245,12 @@
       border: 4px solid var(--pink-soft);
       border-top-color: var(--pink-main);
       border-right-color: var(--mint-main);
-      animation: spin 0.65s linear infinite;
+      animation: spin 0.55s linear infinite;
     }
 
     .entry-mascot {
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ffd6e7, #c4b5fd);
       border: 2px solid #ffffff;
@@ -258,7 +259,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(255, 122, 162, 0.3);
-      animation: mascotBounce 0.85s ease-in-out infinite alternate;
+      animation: mascotBounce 0.75s ease-in-out infinite alternate;
     }
 
     .entry-mascot svg {
@@ -300,12 +301,12 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--pink-main), var(--mint-main));
-      animation: entryProgressFill 1.05s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+      animation: entryProgressFill 0.72s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
     }
 
     @keyframes entryProgressFill {
       0% { width: 0%; }
-      65% { width: 85%; }
+      65% { width: 88%; }
       100% { width: 100%; }
     }
 
@@ -398,7 +399,6 @@
       );
     }
 
-    /* Backmost Theme Chibi Cat & Paw Line-Art Layer (Mobile & PC Compatible) */
     .backmost-theme-cats-layer {
       position: fixed;
       inset: 0;
@@ -422,7 +422,6 @@
       display: block;
     }
 
-    /* Soft Pastel Ambient Bokeh Dots Behind Cards */
     .ambient-stardust {
       position: fixed;
       inset: 0;
@@ -453,9 +452,6 @@
       }
     }
 
-    /* ==========================================
-       [ສ່ວນທີ່ 8] Non-Interactive Cat + Fairy Burst Animation Every 10s
-       ========================================== */
     .periodic-cat-fairy-layer {
       position: fixed;
       inset: 0;
@@ -505,7 +501,6 @@
       will-change: transform, opacity;
     }
 
-    /* Click & Drag Sparkle Particles */
     .click-sparkle {
       position: fixed;
       left: 0;
@@ -545,14 +540,14 @@
       will-change: transform, opacity;
     }
 
-    /* Header (Spacious & Non-Overlapping on Both Mobile & PC) */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 2px solid var(--pink-border);
       padding: 10px 14px;
       transition: background var(--mode-speed) ease, border-color var(--mode-speed) ease;
@@ -610,7 +605,7 @@
       font-size: 1.06rem;
       font-weight: 800;
       color: var(--pink-dark);
-      line-height: 1.18;
+      line-height: 1.22;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -649,9 +644,6 @@
       flex-shrink: 0;
     }
 
-    /* ==========================================
-       Left-to-Right Light/Dark Switch with Active Glow & Dimmed Opposite Icon
-       ========================================== */
     .theme-lr-switch {
       position: relative;
       display: inline-grid;
@@ -665,7 +657,7 @@
       border: 1.5px solid #ff8fb1;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(255, 122, 162, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.9);
-      transition: background var(--mode-speed) ease, border-color var(--mode-speed) ease, box-shadow var(--mode-speed) ease, transform 0.1s ease;
+      transition: background var(--mode-speed) ease, border-color var(--mode-speed) ease, box-shadow var(--mode-speed) ease, transform 0.08s ease;
       flex-shrink: 0;
     }
 
@@ -735,33 +727,31 @@
       transform: scale(1.04);
     }
 
-    /* Top-Right Cart Sparkle Burst & Number Bounce */
     .cart-trigger {
       position: relative;
-      background: var(--pink-main);
+      background: linear-gradient(180deg, #ff8bb0 0%, var(--pink-main) 55%, var(--pink-dark) 100%);
       color: var(--white);
-      border: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
       border-radius: 999px;
       padding: 7px 11px;
-      font-family: inherit;
       font-weight: 700;
       font-size: 0.84rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.35);
-      transition: transform 0.14s ease, box-shadow 0.2s ease, background var(--mode-speed) ease;
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
+      transition: transform 0.1s ease, box-shadow 0.16s ease, background var(--mode-speed) ease;
       white-space: nowrap;
       overflow: visible;
     }
 
     .cart-trigger:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .cart-trigger.top-cart-flare {
-      animation: topCartFlareAnim 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: topCartFlareAnim 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes topCartFlareAnim {
@@ -783,7 +773,7 @@
       background: radial-gradient(circle, rgba(255, 133, 173, 0.85) 0%, rgba(110, 231, 183, 0.55) 48%, rgba(255, 255, 255, 0) 75%);
       pointer-events: none;
       z-index: -1;
-      animation: fireGlowBurst 0.44s ease-out forwards;
+      animation: fireGlowBurst 0.34s ease-out forwards;
     }
 
     @keyframes fireGlowBurst {
@@ -803,17 +793,17 @@
       align-items: center;
       justify-content: center;
       padding: 0 5px;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .cart-badge.num-pop {
-      animation: badgeNumberPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: badgeNumberPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes badgeNumberPop {
       0% { transform: translateY(0) scale(1); }
-      38% { transform: translateY(-7px) scale(1.36); }
-      72% { transform: translateY(1px) scale(0.94); }
+      38% { transform: translateY(-6px) scale(1.32); }
+      72% { transform: translateY(1px) scale(0.95); }
       100% { transform: translateY(0) scale(1); }
     }
 
@@ -823,19 +813,17 @@
       border: 1.5px solid var(--mint-main);
       border-radius: 999px;
       padding: 6px 10px;
-      font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background var(--mode-speed) ease, color var(--mode-speed) ease;
+      transition: transform 0.1s ease, background var(--mode-speed) ease, color var(--mode-speed) ease;
       white-space: nowrap;
     }
 
     .music-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
-    /* Mobile Header Spacing & Proportion Tuning */
     @media (max-width: 480px) {
       header {
         padding: 8px 10px;
@@ -907,9 +895,7 @@
       padding: 16px;
     }
 
-    /* ==========================================
-       Full-Width Parallel Neon Welcome Sign + Clinging Line-Art Cats (Mobile & PC)
-       ========================================== */
+    /* Hero Card */
     .hero-card {
       position: relative;
       width: 100%;
@@ -919,8 +905,8 @@
         rgba(255, 255, 255, 0.96) 50%,
         rgba(209, 250, 229, 0.96) 100%
       );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 3.5px solid #ff6b9d;
       border-radius: 32px;
       padding: 10px;
@@ -963,7 +949,6 @@
       }
     }
 
-    /* Clinging Line-Art Cats on Welcome Sign Border (Visible on Mobile & PC) */
     .hero-cling-cat-left {
       position: absolute;
       top: -18px;
@@ -1030,7 +1015,6 @@
         inset 0 0 18px rgba(255, 133, 173, 0.25);
     }
 
-    /* Separate Backmost Layer Inside Welcome Frame (Mobile Friendly & Never Blocks Text) */
     .welcome-chibi-bg-layer {
       position: absolute;
       inset: 0;
@@ -1053,7 +1037,6 @@
       display: block;
     }
 
-    /* Foreground Text Content Layer Above Chibi Cats (z-index: 2) */
     .hero-content-layer {
       position: relative;
       z-index: 2;
@@ -1072,11 +1055,11 @@
     .hero-top h2 {
       width: 100%;
       text-align: center;
-      font-size: clamp(1.42rem, 4.5vw, 2.25rem);
+      font-size: clamp(1.38rem, 4.4vw, 2.2rem);
       font-weight: 800;
       color: #e11d63;
-      letter-spacing: 0.4px;
-      line-height: 1.32;
+      letter-spacing: 0.3px;
+      line-height: 1.38;
       text-shadow:
         0 2px 0 #ffffff,
         0 0 10px rgba(255, 122, 162, 0.75),
@@ -1109,7 +1092,6 @@
         0 0 38px rgba(52, 211, 153, 0.45);
     }
 
-    /* Real-Time Store Status Pill (Open Green / Closed Red) */
     .status-pill {
       font-size: 0.88rem;
       background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
@@ -1143,7 +1125,6 @@
       box-shadow: 0 3px 0 rgba(244, 63, 94, 0.25), 0 0 12px rgba(251, 113, 133, 0.28);
     }
 
-    /* Store Opening & Closing Hours Dimensional Banner */
     .store-hours-box {
       position: relative;
       overflow: hidden;
@@ -1226,11 +1207,11 @@
       font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.68;
+      line-height: 1.72;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
       background: rgba(255, 255, 255, 0.62);
       border-radius: 18px;
-      padding: 8px 12px;
+      padding: 9px 13px;
       margin-bottom: 12px;
     }
 
@@ -1239,21 +1220,18 @@
       background: rgba(34, 21, 31, 0.62);
     }
 
-    /* ==========================================
-       [ສ່ວນທີ່ 7 & 10] Concert LED Scrolling Sign (Ultra-Smooth Continuous Loop)
-       ========================================== */
     .concert-led-sign {
       position: relative;
       width: 100%;
-      margin-top: 4px;
-      border-radius: 18px;
-      padding: 8px 12px;
+      margin-top: 6px;
+      border-radius: 20px;
+      padding: 9px 12px;
       background: linear-gradient(90deg, #2b1329 0%, #3b1438 50%, #162a2c 100%);
-      border: 2px solid #ff85ad;
+      border: 2px solid rgba(255, 133, 173, 0.55);
       box-shadow:
-        0 0 12px rgba(255, 122, 162, 0.55),
-        0 0 22px rgba(192, 132, 252, 0.32),
-        inset 0 0 12px rgba(255, 133, 173, 0.25);
+        0 0 12px rgba(255, 122, 162, 0.45),
+        0 0 22px rgba(192, 132, 252, 0.25),
+        inset 0 0 12px rgba(255, 133, 173, 0.22);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1263,11 +1241,47 @@
 
     [data-theme="dark"] .concert-led-sign {
       background: linear-gradient(90deg, #1b0c1a 0%, #2b0f2a 50%, #0f2022 100%);
-      border-color: #ff9ec2;
+      border-color: rgba(255, 158, 194, 0.55);
       box-shadow:
-        0 0 14px rgba(255, 133, 173, 0.62),
-        0 0 24px rgba(52, 211, 153, 0.3),
-        inset 0 0 14px rgba(255, 133, 173, 0.28);
+        0 0 14px rgba(255, 133, 173, 0.5),
+        0 0 24px rgba(52, 211, 153, 0.25),
+        inset 0 0 14px rgba(255, 133, 173, 0.24);
+    }
+
+    .concert-led-sign::before {
+      content: "";
+      position: absolute;
+      inset: -140%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(110, 231, 183, 0.95) 0deg,
+        rgba(255, 133, 173, 0.95) 120deg,
+        rgba(253, 224, 71, 0.9) 240deg,
+        transparent 242deg,
+        transparent 360deg
+      );
+      animation: ledArcOrbit240 3.2s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .concert-led-sign::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      border-radius: 17.5px;
+      background: linear-gradient(90deg, #2b1329 0%, #3b1438 50%, #162a2c 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    [data-theme="dark"] .concert-led-sign::after {
+      background: linear-gradient(90deg, #1b0c1a 0%, #2b0f2a 50%, #0f2022 100%);
+    }
+
+    @keyframes ledArcOrbit240 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .led-bulb-strip {
@@ -1321,14 +1335,27 @@
       position: relative;
       z-index: 2;
       flex-shrink: 0;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      color: #064e3b;
-      background: linear-gradient(135deg, #fde047 0%, #6ee7b7 100%);
-      padding: 3px 8px;
+      letter-spacing: 0.5px;
+      color: #ecfdf5;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      padding: 3px 9px;
       border-radius: 999px;
-      box-shadow: 0 0 10px rgba(110, 231, 183, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
+    }
+
+    .live-green-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .concert-led-viewport {
@@ -1341,7 +1368,6 @@
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
 
-    /* JS-Driven Seamless Loop Track (Zero Jump, Zero Freeze, Always Running) */
     .concert-led-track {
       display: inline-flex;
       align-items: center;
@@ -1383,7 +1409,7 @@
         gap: 6px;
       }
       .concert-led-tag {
-        font-size: 0.66rem;
+        font-size: 0.68rem;
         padding: 2px 7px;
       }
       .concert-led-item {
@@ -1392,7 +1418,6 @@
       }
     }
 
-    /* Section Title with Line-Art Cat Accent */
     .section-head {
       position: relative;
       display: flex;
@@ -1424,7 +1449,7 @@
     }
 
     .section-head h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--pink-dark);
       text-shadow: 0 1px 0 #ffffff;
@@ -1444,9 +1469,7 @@
       justify-content: center;
     }
 
-    /* ==========================================
-       Product Grid (Responsive for Desktop, Tablet & Mobile)
-       ========================================== */
+    /* Product Grid */
     .product-grid {
       position: relative;
       z-index: 2;
@@ -1470,9 +1493,6 @@
       }
     }
 
-    /* ==========================================
-       Two-Tone Pastel Cloud Box Frame (Coral-Pink + Mint-Aqua Inner Line)
-       ========================================== */
     .product-card {
       position: relative;
       z-index: 1;
@@ -1489,7 +1509,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, filter var(--mode-speed) ease;
+      transition: transform 0.14s ease, filter var(--mode-speed) ease;
     }
 
     [data-theme="dark"] .product-card {
@@ -1520,12 +1540,12 @@
     }
 
     .product-card.nudge-gentle {
-      animation: gentleCardPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: gentleCardPulse 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes gentleCardPulse {
       0% { transform: scale(1); }
-      45% { transform: scale(1.016); }
+      45% { transform: scale(1.015); }
       100% { transform: scale(1); }
     }
 
@@ -1641,10 +1661,11 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 1.14rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: #d94673;
       margin-bottom: 6px;
+      line-height: 1.35;
       text-shadow: 0 1px 0 #ffffff, 0 2px 6px rgba(255, 122, 162, 0.2);
     }
 
@@ -1654,10 +1675,10 @@
     }
 
     .product-desc {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 600;
       color: #5a404e;
-      line-height: 1.56;
+      line-height: 1.62;
       margin-bottom: 12px;
     }
 
@@ -1683,7 +1704,6 @@
       color: #ffb8d4;
     }
 
-    /* Package Days Section */
     .pkg-section-block {
       margin-bottom: 10px;
     }
@@ -1708,7 +1728,6 @@
       border: 2px solid rgba(255, 194, 214, 0.95);
       background: linear-gradient(180deg, #ffffff 0%, #fff2f7 100%);
       color: var(--text-main);
-      font-family: inherit;
       font-size: 0.82rem;
       font-weight: 700;
       padding: 6px 12px;
@@ -1717,7 +1736,7 @@
       box-shadow:
         0 3px 8px rgba(255, 122, 162, 0.14),
         inset 0 2px 3px rgba(255, 255, 255, 0.95);
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+      transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease, transform 0.1s ease;
     }
 
     [data-theme="dark"] .pkg-btn {
@@ -1750,7 +1769,6 @@
         0 0 0 2.5px rgba(52, 211, 153, 0.2);
     }
 
-    /* [ສ່ວນທີ່ 11] ປຸ່ມເລືອກລະບົບປະຕິບັດການພິເສດໃນແຕ່ລະສິນຄ້າ (ແຍກຫົວຂໍ້ຊັດເຈນ) */
     .card-os-block {
       margin-bottom: 13px;
       padding: 8px 10px;
@@ -1795,7 +1813,6 @@
       border: 2px solid rgba(255, 194, 214, 0.95);
       background: linear-gradient(180deg, #ffffff 0%, #fff6fa 100%);
       color: var(--text-main);
-      font-family: inherit;
       font-size: 0.8rem;
       font-weight: 800;
       padding: 6px 8px;
@@ -1806,7 +1823,7 @@
       justify-content: center;
       gap: 4px;
       box-shadow: 0 2px 6px rgba(255, 122, 162, 0.12);
-      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+      transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     [data-theme="dark"] .card-os-btn {
@@ -1837,7 +1854,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       padding: 9px 13px;
       border-radius: 18px;
       background: linear-gradient(135deg, #ffeaf2 0%, #e4fbf2 100%);
@@ -1845,7 +1862,7 @@
       box-shadow:
         0 3px 10px rgba(255, 122, 162, 0.16),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, border-color 0.14s ease;
     }
 
     [data-theme="dark"] .price-row {
@@ -1857,7 +1874,7 @@
     }
 
     .price-row.price-updated {
-      animation: realTimePricePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: realTimePricePop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       border-color: var(--mint-main);
       box-shadow: 0 0 16px rgba(52, 211, 153, 0.45);
     }
@@ -1880,7 +1897,7 @@
     }
 
     .price-value {
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: #047857;
       white-space: nowrap;
@@ -1895,57 +1912,121 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.08fr;
       gap: 8px;
     }
 
     .btn-add, .btn-buy {
+      position: relative;
       width: 100%;
-      border: none;
       border-radius: 999px;
-      padding: 10px 10px;
-      font-family: inherit;
-      font-size: 0.86rem;
+      padding: 10px 8px;
+      font-size: 0.82rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      letter-spacing: 0.15px;
+      transition: transform 0.12s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .emoji-bob {
+      display: inline-block;
+      animation: pastelEmojiBob 1.7s ease-in-out infinite;
+    }
+
+    .emoji-tilt {
+      display: inline-block;
+      animation: pastelEmojiTilt 2.1s ease-in-out infinite;
+    }
+
+    @keyframes pastelEmojiBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.12); }
+    }
+
+    @keyframes pastelEmojiTilt {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(12deg) scale(1.1); }
     }
 
     .btn-add {
-      background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);
-      color: #3b0764;
-      border: 1.5px solid #c084fc;
+      background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 58%, #d8b4fe 100%);
+      color: #4c1d95;
+      border: 2px solid #ffffff;
       box-shadow:
-        0 3px 10px rgba(192, 132, 252, 0.32),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+        0 4px 0 #a855f7,
+        0 8px 16px rgba(168, 85, 247, 0.26),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
     }
 
     [data-theme="dark"] .btn-add {
-      background: linear-gradient(135deg, #d8b4fe 0%, #c084fc 100%);
+      background: linear-gradient(180deg, #e9d5ff 0%, #d8b4fe 60%, #c084fc 100%);
       color: #2e1065;
-      border: 1.5px solid #f3e8ff;
+      border: 2px solid rgba(255, 255, 255, 0.82);
       box-shadow:
-        0 4px 14px rgba(192, 132, 252, 0.45),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+        0 4px 0 #7e22ce,
+        0 8px 18px rgba(0, 0, 0, 0.42),
+        0 0 12px rgba(216, 180, 254, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
     }
 
     .btn-add:hover {
-      filter: brightness(1.04);
-      box-shadow: 0 5px 14px rgba(192, 132, 252, 0.45);
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    .btn-add:active {
+      transform: translateY(3px) scale(0.96);
+      box-shadow:
+        0 1px 0 #a855f7,
+        0 3px 8px rgba(168, 85, 247, 0.22);
     }
 
     .btn-buy {
-      background: var(--mint-main);
-      color: #064e3b;
-      box-shadow: 0 3px 10px rgba(52, 211, 153, 0.28);
+      background: linear-gradient(180deg, #ff9ec2 0%, #ff7aa2 54%, #ec5b89 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      text-shadow: 0 1px 2px rgba(157, 23, 77, 0.38);
+      box-shadow:
+        0 4px 0 #be185d,
+        0 8px 18px rgba(236, 72, 153, 0.34),
+        0 0 14px rgba(255, 158, 194, 0.45),
+        inset 0 2px 1.5px rgba(255, 255, 255, 0.82);
     }
 
-    .btn-add:active, .btn-buy:active {
-      transform: scale(0.95);
+    [data-theme="dark"] .btn-buy {
+      background: linear-gradient(180deg, #ff9ec2 0%, #ff7aa2 56%, #db4b7c 100%);
+      color: #ffffff;
+      border: 2px solid rgba(255, 240, 246, 0.88);
+      text-shadow: 0 1px 3px rgba(80, 12, 42, 0.55);
+      box-shadow:
+        0 4px 0 #9d174d,
+        0 9px 20px rgba(0, 0, 0, 0.45),
+        0 0 16px rgba(255, 133, 173, 0.42),
+        inset 0 2px 1.5px rgba(255, 255, 255, 0.72);
     }
 
-    /* Floating Bottom-Left Contact Admin Button */
+    .btn-buy:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow:
+        0 5px 0 #be185d,
+        0 10px 20px rgba(236, 72, 153, 0.4),
+        0 0 18px rgba(255, 158, 194, 0.58),
+        inset 0 2px 1.5px rgba(255, 255, 255, 0.88);
+    }
+
+    .btn-buy:active {
+      transform: translateY(3px) scale(0.96);
+      box-shadow:
+        0 1px 0 #be185d,
+        0 4px 10px rgba(236, 72, 153, 0.28);
+    }
+
     .floating-admin-btn {
       position: fixed;
       bottom: 22px;
@@ -1954,10 +2035,9 @@
       height: 54px;
       padding: 0 18px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      background: linear-gradient(180deg, #6ee7b7 0%, #34d399 50%, #10b981 100%);
       border: 3px solid #ffffff;
       color: #ffffff;
-      font-family: inherit;
       font-size: 0.92rem;
       font-weight: 800;
       display: inline-flex;
@@ -1965,8 +2045,8 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 5px 0 #059669, 0 12px 24px rgba(16, 185, 129, 0.42);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
     .floating-admin-btn:hover {
@@ -1974,7 +2054,8 @@
     }
 
     .floating-admin-btn:active {
-      transform: scale(0.94);
+      transform: translateY(2px) scale(0.95);
+      box-shadow: 0 2px 0 #059669, 0 6px 14px rgba(16, 185, 129, 0.35);
     }
 
     .floating-admin-btn svg {
@@ -1988,7 +2069,6 @@
       flex-shrink: 0;
     }
 
-    /* Contact Admin Choice Modal */
     .admin-card {
       background: var(--surface);
       width: 100%;
@@ -2000,11 +2080,11 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      animation: popIn 0.18s ease;
+      animation: popIn 0.14s ease;
     }
 
     @keyframes popIn {
-      from { transform: scale(0.92); opacity: 0; }
+      from { transform: scale(0.93); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
@@ -2026,7 +2106,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .admin-choice-btn {
@@ -2034,7 +2114,6 @@
       border-radius: 22px;
       padding: 13px 16px;
       border: 2px solid transparent;
-      font-family: inherit;
       font-size: 0.96rem;
       font-weight: 800;
       display: flex;
@@ -2043,7 +2122,7 @@
       gap: 12px;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
     .admin-choice-btn:active {
@@ -2109,7 +2188,6 @@
       color: #a7f3d0;
     }
 
-    /* Floating Bottom-Right Cart Button + ~2x Bouncy Catch Animation */
     .floating-cart-btn {
       position: fixed;
       bottom: 22px;
@@ -2118,15 +2196,18 @@
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff7aa2 0%, #e85a84 100%);
+      background: linear-gradient(180deg, #ff96b8 0%, #ff7aa2 52%, #e85a84 100%);
       border: 3px solid #ffffff;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(232, 90, 132, 0.42);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow:
+        0 5px 0 #c23b66,
+        0 12px 24px rgba(232, 90, 132, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.78);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
     .floating-cart-btn:hover {
@@ -2134,35 +2215,28 @@
     }
 
     .floating-cart-btn:active {
-      transform: scale(0.94);
+      transform: translateY(2px) scale(0.94);
     }
 
     .floating-cart-btn.catch-bounce-2x {
-      animation: cartCatchBounce2x 0.68s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+      animation: cartCatchBounce2x 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
     }
 
     @keyframes cartCatchBounce2x {
       0% {
         transform: translate3d(0, 0, 0) scale(1);
-        box-shadow: 0 10px 24px rgba(232, 90, 132, 0.42);
+        box-shadow: 0 5px 0 #c23b66, 0 12px 24px rgba(232, 90, 132, 0.45);
       }
-      18% {
-        transform: translate3d(0, -14px, 0) scale(1.22);
-        box-shadow: 0 18px 34px rgba(255, 107, 157, 0.65), 0 0 24px rgba(110, 231, 183, 0.55);
+      35% {
+        transform: translate3d(0, -10px, 0) scale(1.38);
+        box-shadow: 0 8px 0 #c23b66, 0 18px 34px rgba(255, 107, 157, 0.72), 0 0 24px rgba(110, 231, 183, 0.58);
       }
-      42% {
-        transform: translate3d(0, -6px, 0) scale(1.96);
-        box-shadow: 0 22px 42px rgba(255, 107, 157, 0.78), 0 0 32px rgba(240, 171, 252, 0.65);
-      }
-      64% {
-        transform: translate3d(0, 3px, 0) scale(1.62);
-      }
-      82% {
-        transform: translate3d(0, -3px, 0) scale(1.14);
+      70% {
+        transform: translate3d(0, 2px, 0) scale(1.12);
       }
       100% {
         transform: translate3d(0, 0, 0) scale(1);
-        box-shadow: 0 10px 24px rgba(232, 90, 132, 0.42);
+        box-shadow: 0 5px 0 #c23b66, 0 12px 24px rgba(232, 90, 132, 0.45);
       }
     }
 
@@ -2193,14 +2267,13 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 3px 8px rgba(255, 37, 58, 0.45);
-      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.14s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     .floating-red-badge.bump {
-      transform: scale(1.3);
+      transform: scale(1.28);
     }
 
-    /* First-Order Confirmation Popup */
     .first-order-card {
       position: relative;
       background: linear-gradient(180deg, var(--surface) 0%, var(--pink-bg) 100%);
@@ -2214,7 +2287,7 @@
       flex-direction: column;
       gap: 11px;
       text-align: center;
-      animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: popIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: visible;
     }
 
@@ -2264,7 +2337,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #ff7aa2 0%, #c084fc 55%, #34d399 100%);
-      transition: width 0.03s linear;
+      transition: width 0.02s linear;
     }
 
     .first-order-tag-note {
@@ -2315,11 +2388,10 @@
       color: var(--text-main);
       border-radius: 999px;
       padding: 10px 12px;
-      font-family: inherit;
       font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease;
+      transition: transform 0.1s ease, background 0.1s ease;
     }
 
     .first-order-back-btn:active {
@@ -2332,12 +2404,11 @@
       color: #ffffff;
       border-radius: 999px;
       padding: 10px 14px;
-      font-family: inherit;
       font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 5px 15px rgba(255, 122, 162, 0.38);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      transition: transform 0.1s ease, filter 0.1s ease;
     }
 
     .first-order-confirm-btn:active {
@@ -2355,23 +2426,163 @@
       position: fixed;
       left: 0;
       top: 0;
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ff7aa2 0%, #c084fc 60%, #34d399 100%);
       border: 2.5px solid #ffffff;
-      box-shadow: 0 8px 22px rgba(255, 107, 157, 0.55), 0 0 18px rgba(192, 132, 252, 0.5);
+      box-shadow: 0 8px 20px rgba(255, 107, 157, 0.55), 0 0 16px rgba(192, 132, 252, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       pointer-events: none;
       z-index: 99995;
       will-change: transform, opacity;
     }
 
-    /* Cart Drawer Modal */
+    /* ==========================================
+       [ໃໝ່] ປ໋ອບອັບຢືນຢັນການຍົກເລີກ ແລະ ລຶບບິນລາຍການ ພ້ອມວົງກົມ Loading 1-70-100% (~0.7s)
+       ========================================== */
+    .cancel-confirm-card {
+      position: relative;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--pink-bg) 100%);
+      width: 100%;
+      max-width: 380px;
+      border-radius: 34px;
+      border: 3px solid var(--pink-main);
+      box-shadow: 0 18px 42px rgba(255, 107, 157, 0.36), 0 0 26px rgba(192, 132, 252, 0.24);
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+      animation: popIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cute-circle-loader-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 2px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cute-circle-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+    }
+
+    .cute-circle-track {
+      fill: none;
+      stroke: var(--pink-soft);
+      stroke-width: 7;
+    }
+
+    .cute-circle-arc {
+      fill: none;
+      stroke: url(#cuteCircleGrad);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 251.327;
+      stroke-dashoffset: 251.327;
+      transition: stroke-dashoffset 0.02s linear;
+    }
+
+    .cute-circle-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .cute-circle-pct {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      line-height: 1.1;
+    }
+
+    .cute-circle-cat-emoji {
+      font-size: 0.92rem;
+      line-height: 1;
+      animation: mascotBounce 0.55s ease-in-out infinite alternate;
+    }
+
+    .cancel-confirm-status-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cancel-confirm-question {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.55;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 20px;
+      padding: 12px 13px;
+    }
+
+    [data-theme="dark"] .cancel-confirm-question {
+      background: rgba(30, 19, 27, 0.78);
+    }
+
+    .cancel-confirm-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .cancel-keep-btn {
+      border: 2px solid var(--mint-main);
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      color: #065f46;
+      border-radius: 999px;
+      padding: 10px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    [data-theme="dark"] .cancel-keep-btn {
+      background: linear-gradient(135deg, #163a30 0%, #1d4d3f 100%);
+      color: #6ee7b7;
+    }
+
+    .cancel-keep-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cancel-confirm-delete-btn {
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #ff7aa2 0%, #f43f5e 100%);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(244, 63, 94, 0.34);
+      transition: transform 0.1s ease;
+    }
+
+    .cancel-confirm-delete-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Cart Drawer Modal & Minimized Floating Pill */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2397,7 +2608,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      animation: slideUp 0.18s ease;
+      animation: slideUp 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes slideUp {
@@ -2409,6 +2620,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1.5px solid var(--pink-soft);
     }
@@ -2417,6 +2629,34 @@
       color: var(--pink-dark);
       font-size: 1.12rem;
       font-weight: 800;
+    }
+
+    .sheet-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .minimize-btn {
+      background: var(--mint-soft);
+      border: 1.5px solid var(--mint-main);
+      color: var(--mint-dark);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+
+    .minimize-btn:active {
+      transform: scale(0.92);
     }
 
     .close-btn {
@@ -2429,6 +2669,62 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .minimized-order-bar {
+      position: fixed;
+      bottom: 88px;
+      right: 20px;
+      z-index: 65;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--pink-bg) 100%);
+      border: 2.5px solid var(--mint-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28), 0 0 14px rgba(255, 122, 162, 0.25);
+      animation: popIn 0.14s ease;
+    }
+
+    .minimized-order-bar.show {
+      display: inline-flex;
+    }
+
+    .minimized-restore-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .minimized-clear-btn {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid var(--pink-border);
+      border-radius: 999px;
+      width: 22px;
+      height: 22px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cart-items {
@@ -2436,7 +2732,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 40vh;
+      max-height: 36vh;
       padding-right: 2px;
     }
 
@@ -2480,6 +2776,89 @@
       cursor: pointer;
     }
 
+    .add-more-in-cart-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(209, 250, 229, 0.55) 0%, rgba(255, 228, 238, 0.55) 100%);
+      border: 1.5px dashed var(--mint-main);
+    }
+
+    [data-theme="dark"] .add-more-in-cart-box {
+      background: linear-gradient(135deg, rgba(24, 58, 49, 0.55) 0%, rgba(54, 33, 48, 0.55) 100%);
+    }
+
+    .add-more-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .add-more-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--mint-dark);
+    }
+
+    .add-more-plus-btn {
+      background: linear-gradient(180deg, #6ee7b7 0%, #34d399 55%, #10b981 100%);
+      color: #064e3b;
+      border: 1.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 #059669, 0 5px 12px rgba(16, 185, 129, 0.28);
+      transition: transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .add-more-plus-btn:active {
+      transform: translateY(2px) scale(0.95);
+    }
+
+    .add-more-picker-row {
+      display: none;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      padding-top: 4px;
+    }
+
+    .add-more-picker-row.open {
+      display: grid;
+    }
+
+    .add-more-select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .add-more-confirm-btn {
+      background: linear-gradient(135deg, #ff7aa2 0%, #c084fc 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .note-input {
       width: 100%;
       padding: 10px 14px;
@@ -2487,7 +2866,6 @@
       border: 1.5px solid var(--pink-border);
       background: var(--surface);
       color: var(--text-main);
-      font-family: inherit;
       font-size: 0.88rem;
       outline: none;
     }
@@ -2537,27 +2915,31 @@
 
     .whatsapp-btn {
       width: 100%;
-      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      background: linear-gradient(180deg, #6ee7b7 0%, #34d399 52%, #10b981 100%);
       color: #ffffff;
-      border: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
       border-radius: 999px;
       padding: 13px;
-      font-family: inherit;
       font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 0 #059669, 0 8px 18px rgba(16, 185, 129, 0.35);
+      transition: transform 0.1s ease;
+    }
+
+    .whatsapp-btn:active {
+      transform: translateY(2px) scale(0.98);
     }
 
     .empty-cart {
       text-align: center;
-      padding: 24px 12px;
+      padding: 20px 12px;
       color: var(--text-muted);
       font-size: 0.95rem;
       font-weight: 600;
+      line-height: 1.55;
     }
 
-    /* Loading & Bill Overlays */
     .overlay-center {
       position: fixed;
       inset: 0;
@@ -2573,8 +2955,9 @@
       display: flex;
     }
 
-    #firstOrderOverlay {
-      z-index: 90;
+    #firstOrderOverlay,
+    #cancelConfirmOverlay {
+      z-index: 92;
     }
 
     .loading-card {
@@ -2586,18 +2969,18 @@
       max-width: 310px;
       width: 100%;
       box-shadow: var(--shadow);
-      animation: popIn 0.16s ease;
+      animation: popIn 0.12s ease;
     }
 
     .spinner {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       margin: 0 auto 10px;
       border-radius: 50%;
       border: 5px solid var(--pink-soft);
       border-top-color: var(--pink-main);
       border-right-color: var(--mint-main);
-      animation: spin 0.65s linear infinite;
+      animation: spin 0.55s linear infinite;
     }
 
     @keyframes spin {
@@ -2619,12 +3002,12 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--pink-main), #25d366);
-      animation: waProgressFill 1.05s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+      animation: waProgressFill 0.85s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
     }
 
     @keyframes waProgressFill {
       0% { width: 0%; }
-      65% { width: 84%; }
+      65% { width: 85%; }
       100% { width: 100%; }
     }
 
@@ -2697,7 +3080,6 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-family: inherit;
       font-size: 0.86rem;
       font-weight: 700;
       padding: 4px;
@@ -2721,7 +3103,7 @@
       z-index: 95;
       max-width: calc(100vw - 26px);
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.45;
       text-shadow:
         0 0 8px rgba(255, 255, 255, 0.95),
         0 0 16px rgba(244, 114, 182, 0.95),
@@ -2731,7 +3113,7 @@
         0 0 28px rgba(192, 132, 252, 0.6),
         0 0 42px rgba(52, 211, 153, 0.38),
         inset 0 0 12px rgba(240, 171, 252, 0.45);
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.12s ease;
       pointer-events: none;
     }
 
@@ -2830,10 +3212,9 @@
     <div class="bg-video-overlay"></div>
   </div>
 
-  <!-- Backmost Chibi Cat & Paw Line-Art Theme Layer (Mobile & PC Visible) -->
+  <!-- Backmost Chibi Cat & Paw Line-Art Theme Layer -->
   <div class="backmost-theme-cats-layer" aria-hidden="true">
     <svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top-Left Clinging Line-Art Cat -->
       <g transform="translate(24, 115) rotate(-8)" fill="none" stroke="#ff6b9d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 44 L16 14 L42 28 Q60 22 78 28 L104 14 L98 44 Q112 58 108 78 C102 100 18 100 12 78 C8 58 22 44 22 44 Z"/>
         <circle cx="44" cy="58" r="3.5" fill="#ff6b9d"/>
@@ -2841,7 +3222,6 @@
         <path d="M53 67 Q60 73 67 67"/>
         <path d="M6 62 L20 64 M6 70 L20 69 M114 62 L100 64 M114 70 L100 69"/>
       </g>
-      <!-- Top-Right Paw Prints & Sparkles -->
       <g transform="translate(650, 125) rotate(12)" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round">
         <ellipse cx="40" cy="48" rx="14" ry="11"/>
         <circle cx="24" cy="31" r="5"/>
@@ -2850,14 +3230,12 @@
         <circle cx="58" cy="32" r="5"/>
         <path d="M85 15 L88 24 L97 27 L88 30 L85 39 L82 30 L73 27 L82 24 Z"/>
       </g>
-      <!-- Mid-Right Clinging Cat Line Art -->
       <g transform="translate(655, 520) rotate(9)" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M24 42 L18 16 L43 28 Q60 22 77 28 L102 16 L96 42 Q110 55 106 74 C100 94 20 94 14 74 C10 55 24 42 24 42 Z"/>
         <path d="M39 56 Q44 50 49 56"/>
         <path d="M71 56 Q76 50 81 56"/>
         <path d="M54 65 Q60 71 66 65"/>
       </g>
-      <!-- Bottom-Left Sleeping Chibi Cat Line Art -->
       <g transform="translate(30, 930) rotate(6)" fill="none" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M26 42 L20 16 L44 28 Q60 23 76 28 L100 16 L94 42 Q108 55 104 72 C98 92 22 92 16 72 C12 55 26 42 26 42 Z"/>
         <path d="M38 56 Q45 61 52 56"/>
@@ -2865,7 +3243,6 @@
         <path d="M55 66 Q60 70 65 66"/>
         <text x="108" y="34" font-size="14" fill="#c084fc" stroke="none">zZ</text>
       </g>
-      <!-- Bottom-Right Chibi Cat Line Art -->
       <g transform="translate(645, 935) rotate(-8)" fill="none" stroke="#ff6b9d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M24 44 L18 15 L44 28 Q60 22 76 28 L102 15 L96 44 Q110 58 106 76 C100 96 20 96 14 76 C10 58 24 44 24 44 Z"/>
         <path d="M39 56 Q44 50 49 56"/>
@@ -2878,7 +3255,7 @@
   <!-- Soft Pastel Bokeh Dots Layer Behind Cards -->
   <div class="ambient-stardust" id="ambientStardust" aria-hidden="true"></div>
 
-  <!-- [ສ່ວນທີ່ 8] Pure Non-Interactive Ambient Layer for Cat + Fairy Every 10s -->
+  <!-- Pure Non-Interactive Ambient Layer for Cat + Fairy Every 10s -->
   <div class="periodic-cat-fairy-layer" id="periodicCatFairyLayer" aria-hidden="true"></div>
 
   <!-- Background Music Playlist -->
@@ -2952,9 +3329,8 @@
   </header>
 
   <main>
-    <!-- Full-Width Parallel Neon Welcome Sign + Clinging Line-Art Cats -->
+    <!-- Hero Card -->
     <section class="hero-card">
-      <!-- Clinging Line-Art Cat Top-Left -->
       <div class="hero-cling-cat-left" aria-hidden="true">
         <svg viewBox="0 0 64 52" fill="none" stroke="#ff6b9d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 24 L9 8 L22 15 Q32 12 42 15 L55 8 L52 24 Q59 31 57 41 C53 49 11 49 7 41 C5 31 12 24 12 24 Z" fill="#fff5f8"/>
@@ -2965,7 +3341,6 @@
         </svg>
       </div>
 
-      <!-- Clinging Line-Art Cat Top-Right -->
       <div class="hero-cling-cat-right" aria-hidden="true">
         <svg viewBox="0 0 64 52" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 24 L9 8 L22 15 Q32 12 42 15 L55 8 L52 24 Q59 31 57 41 C53 49 11 49 7 41 C5 31 12 24 12 24 Z" fill="#ecfdf5"/>
@@ -2976,7 +3351,6 @@
         </svg>
       </div>
 
-      <!-- Peeking Line-Art Cat Bottom-Right -->
       <div class="hero-cling-cat-bottom" aria-hidden="true">
         <svg viewBox="0 0 72 42" fill="none" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
           <path d="M16 20 L13 6 L25 13 Q36 10 47 13 L59 6 L56 20 Q63 26 61 36 C56 41 16 41 11 36 C9 26 16 20 16 20 Z" fill="#faf5ff"/>
@@ -2987,10 +3361,8 @@
       </div>
 
       <div class="hero-inner-layer">
-        <!-- Backmost Chibi Cat Line-Art Layer Inside Welcome Frame (Mobile & PC Compatible) -->
         <div class="welcome-chibi-bg-layer" aria-hidden="true">
           <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-            <!-- Left Peeking Chibi Cat Line-Art -->
             <g transform="translate(12, 20) rotate(-8)" fill="none" stroke="#ff6b9d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 40 L16 12 L40 25 Q56 20 72 25 L96 12 L90 40 Q104 54 100 72 C94 92 18 92 12 72 C8 54 22 40 22 40 Z"/>
               <circle cx="40" cy="54" r="3.2" fill="#ff6b9d"/>
@@ -2998,7 +3370,6 @@
               <path d="M50 63 Q56 69 62 63"/>
               <path d="M5 58 L18 60 M5 66 L18 65 M107 58 L94 60 M107 66 L94 65"/>
             </g>
-            <!-- Right Peeking Chibi Cat Line-Art -->
             <g transform="translate(486, 18) rotate(8)" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 40 L16 12 L40 25 Q56 20 72 25 L96 12 L90 40 Q104 54 100 72 C94 92 18 92 12 72 C8 54 22 40 22 40 Z"/>
               <path d="M36 52 Q41 46 46 52"/>
@@ -3006,7 +3377,6 @@
               <path d="M50 63 Q56 69 62 63"/>
               <path d="M5 58 L18 60 M107 58 L94 60"/>
             </g>
-            <!-- Bottom-Left Cute Cat Paw Line Art -->
             <g transform="translate(24, 232) rotate(12)" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round">
               <ellipse cx="30" cy="36" rx="11" ry="8.5"/>
               <circle cx="17" cy="23" r="3.8"/>
@@ -3014,7 +3384,6 @@
               <circle cx="36" cy="18" r="3.8"/>
               <circle cx="44" cy="24" r="3.8"/>
             </g>
-            <!-- Bottom-Right Cute Cat Paw Line Art -->
             <g transform="translate(520, 230) rotate(-12)" fill="none" stroke="#ff6b9d" stroke-width="2.2" stroke-linecap="round">
               <ellipse cx="30" cy="36" rx="11" ry="8.5"/>
               <circle cx="17" cy="23" r="3.8"/>
@@ -3040,10 +3409,9 @@
             💖 ບໍລິການແອັບແຕ່ງຮູບ-ວິດີໂອ VIP ລາຄາໜ້າຮັກ ໃຊ້ງານງ່າຍ ປອດໄພ ມີປະກັນຕະຫຼອດອາຍຸການໃຊ້ງານ ເລືອກແພັກເກັດແລ້ວກົດສັ່ງຜ່ານ WhatsApp ໄດ້ເລີຍ!
           </p>
 
-          <!-- [ສ່ວນທີ່ 7 & 10] Concert LED Scrolling Marquee Sign (Ultra-Smooth Loop) -->
-          <div class="concert-led-sign" aria-label="ປ້າຍໄຟ LED ຕ້ອນຮັບຮ້ານ">
+          <div class="concert-led-sign" aria-label="ປ້າຍໄຟຕ້ອນຮັບຮ້ານ">
             <div class="led-bulb-strip top-strip" id="ledTopBulbs"></div>
-            <span class="concert-led-tag">🎤 LIVE LED</span>
+            <span class="concert-led-tag"><span class="live-green-dot" aria-hidden="true"></span>LIVE</span>
             <div class="concert-led-viewport" id="concertLedViewport">
               <div class="concert-led-track" id="concertLedTrack">
                 <span class="concert-led-item">
@@ -3060,7 +3428,6 @@
       </div>
     </section>
 
-    <!-- Product List Section Header with Line-Art Cat -->
     <div class="section-head">
       <div class="section-head-title-wrap">
         <h3>🎀 ເລືອກແອັບທີ່ຕ້ອງການ</h3>
@@ -3096,6 +3463,15 @@
     </svg>
     <span class="floating-red-badge" id="floatingCartCount">0</span>
   </button>
+
+  <!-- Minimized Order Bar -->
+  <div class="minimized-order-bar" id="minimizedOrderBar" role="status">
+    <button type="button" class="minimized-restore-btn" onclick="restoreMinimizedOrderSheet()">
+      <span>📋 ລາຍການສັ່ງຊື້ (ຫຍໍ້ຢູ່)</span>
+      <span id="minimizedOrderQtyBadge" style="background:var(--mint-soft);color:var(--mint-dark);padding:1px 8px;border-radius:999px;font-size:0.75rem;">0</span>
+    </button>
+    <button type="button" class="minimized-clear-btn" onclick="openCancelConfirmationModal()" title="ລ້າງ & ຍົກເລີກ">✕</button>
+  </div>
 
   <!-- First-Order Confirmation Popup -->
   <div class="overlay-center" id="firstOrderOverlay">
@@ -3133,6 +3509,46 @@
         <p class="first-order-single-hint">
           🐾 ຖ້າຫາກທ່ານຕ້ອງການຊື້ ແພັກເກັດດ່ຽວ ແມ່ນໃຫ້ຍ້ອນກັບຫຼັງ ..
         </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- [ໃໝ່] ປ໋ອບອັບຢືນຢັນການຍົກເລີກ ແລະ ລຶບບິນລາຍການ ພ້ອມວົງກົມ Loading 1-70-100% (~0.7s) -->
+  <div class="overlay-center" id="cancelConfirmOverlay">
+    <div class="cancel-confirm-card" role="dialog" aria-modal="true" aria-labelledby="cancelConfirmQuestion">
+      <div class="cute-circle-loader-wrap" id="cancelCircleLoaderWrap">
+        <svg class="cute-circle-svg" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="cuteCircleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7aa2"/>
+              <stop offset="60%" stop-color="#c084fc"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <circle class="cute-circle-track" cx="50" cy="50" r="40"></circle>
+          <circle class="cute-circle-arc" id="cancelCircleArc" cx="50" cy="50" r="40"></circle>
+        </svg>
+        <div class="cute-circle-center">
+          <span class="cute-circle-pct" id="cancelCirclePct">1%</span>
+          <span class="cute-circle-cat-emoji">🐱✨</span>
+        </div>
+      </div>
+
+      <div class="cancel-confirm-status-text" id="cancelConfirmStatusText">ກຳລັງໂຫຼດໜ້າຕ່າງຢືນຢັນ...</div>
+
+      <div id="cancelConfirmPromptBody" style="display: none; flex-direction: column; gap: 10px;">
+        <div class="cancel-confirm-question" id="cancelConfirmQuestion">
+          ລູກຄ້າຕ້ອງການຍົກເລີກແລະລືບບິນລາຍການແທ້ບໍ? 🥺🙏
+        </div>
+
+        <div class="cancel-confirm-btns">
+          <button type="button" class="cancel-keep-btn" onclick="keepCartAndReturn()">
+            🛒 ກັບໄປລາຍການໃນກະຕ່າ
+          </button>
+          <button type="button" class="cancel-confirm-delete-btn" onclick="confirmDeleteAndCancelCart()">
+            🗑️ ຍືນຍັນການຍົກເລີກ
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -3190,21 +3606,53 @@
     </div>
   </div>
 
-  <!-- Cart Drawer Modal (OS Selector Removed From Here) -->
+  <!-- Cart & Quick-Buy Order Drawer Modal -->
   <div class="modal-backdrop" id="cartModal" onclick="handleBackdropClick(event)">
     <div class="cart-sheet">
       <div class="sheet-head">
-        <h3>🛒 ລາຍການສັ່ງຊື້ຂອງເຈົ້າ</h3>
-        <button type="button" class="close-btn" onclick="toggleCart(false)">✕</button>
+        <h3 id="cartSheetTitle">🛒 ລາຍການສັ່ງຊື້ຂອງເຈົ້າ</h3>
+        <div class="sheet-head-actions">
+          <button
+            type="button"
+            class="minimize-btn"
+            id="cartMinimizeBtn"
+            title="ຫຍໍ້ໜ້າລາຍການສັ່ງຊື້"
+            aria-label="ຫຍໍ້ໜ້າລາຍການສັ່ງຊື້"
+            style="display: none;"
+            onclick="minimizeQuickBuyOrderSheet()"
+          >−</button>
+          <button
+            type="button"
+            class="close-btn"
+            id="cartCloseBtn"
+            aria-label="ປິດ ແລະ ຢືນຢັນການຍົກເລີກບິນ"
+            onclick="handleCartCloseClick()"
+          >✕</button>
+        </div>
       </div>
 
       <div class="cart-items" id="cartItems"></div>
+
+      <div class="add-more-in-cart-box" id="addMoreInCartBox">
+        <div class="add-more-top-row">
+          <span class="add-more-label">➕ ຕ້ອງການເພີ່ມສິນຄ້າໂຕອື່ນບໍ່?</span>
+          <button type="button" class="add-more-plus-btn" id="addMorePlusBtn" onclick="toggleAddMorePicker()">
+            <span>＋</span>
+            <span>ເພີ່ມສິນຄ້າ</span>
+          </button>
+        </div>
+        <div class="add-more-picker-row" id="addMorePickerRow">
+          <select id="addMoreProductSelect" class="add-more-select" aria-label="ເລືອກສິນຄ້າທີ່ຕ້ອງການເພີ່ມ"></select>
+          <button type="button" class="add-more-confirm-btn" onclick="confirmAddMoreProductInCart()">+ ຕື່ມ</button>
+        </div>
+      </div>
 
       <input
         type="text"
         id="orderNote"
         class="note-input"
         placeholder="📝 ໝາຍເຫດເພີ່ມເຕີມ (ເຊັ່ນ: ອີເມວ ຫຼື ລາຍລະອຽດເພີ່ມເຕີມ)..."
+        oninput="notifyCartPageChange()"
       />
 
       <div class="sheet-footer">
@@ -3274,9 +3722,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==========================================
-    // 0. ระบบสลับโหมด Two-Tone (Pastel Light / Pastel Dark)
-    // ==========================================
     function syncThemeUI(theme) {
       const meta = document.getElementById("themeColorMeta");
       if (meta) meta.setAttribute("content", theme === "dark" ? "#241620" : "#ff9ec2");
@@ -3325,16 +3770,13 @@
       showToast(next === "dark" ? "🌙 ປ່ຽນເປັນໂໝດມືດພາສເທລແລ້ວ ✨" : "☀️ ປ່ຽນເປັນໂໝດແຈ້ງພາສເທລແລ້ວ 🌸");
     }
 
-    // ==========================================
-    // 1. ตั้งค่าข้อมูลร้านค้า & เวลาเปิด-ปิดร้านจริง (08:00 - 00:00 กลางคืน)
-    // ==========================================
     const CONFIG = {
       shopName: "Pmellow.apps 🎀🐱",
       whatsappNumber: "8562056581224",
       facebookUrl: "https://www.facebook.com/profile.php?id=61594432780029",
       currency: "ກີບ",
-      openHour: 8,   // 08:00 ຕອນເຊົ້າ
-      closeHour: 24  // 00:00 ກາງຄືນ (24:00 ຕາມທາມໂຊນທ້ອງຖິ່ນ)
+      openHour: 8,
+      closeHour: 24
     };
 
     function updateStoreOpenStatus() {
@@ -3354,9 +3796,6 @@
       }
     }
 
-    // ==========================================
-    // 2. โลโก้แอปน่ารักฟุ้งฟิ้ง
-    // ==========================================
     const APP_LOGOS = {
       meitu: `
         <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -3498,9 +3937,6 @@
       </svg>
     `;
 
-    // ==========================================
-    // 3. [ສ່ວນທີ່ 9] รายการสินค้า Meitu S VIP ກັບເປັນ 5 ມື້ຄືເກົ່າ
-    // ==========================================
     const PRODUCTS = [
       {
         id: "meitu",
@@ -3570,9 +4006,6 @@
       }
     ];
 
-    // ==========================================
-    // 4. [ສ່ວນທີ່ 11] ระบบทำงานหลักของเว็บไซต์ + OS Selector ຢູ່ໃນແຕ່ລະສິນຄ້າ
-    // ==========================================
     const selectedPkg = {};
     const selectedOsByProduct = {};
     let lastSelectedOS = "";
@@ -3594,14 +4027,146 @@
       cart = [];
     }
 
+    let orderSessionMode = "cart";
+    let isOrderSheetMinimized = false;
+
     let toastTimer = null;
     let toastSparkleTimer = null;
     let pendingBill = null;
     let pendingFirstOrderPayload = null;
     let firstOrderAnimRaf = null;
-    let quickBuyAnimRaf = null;
     let isFirstOrderBusy = false;
-    let isQuickBuyBusy = false;
+
+    // สถานะป๊อปอัปยืนยันการยกเลิกและลบใบรายการ + วงกลม 1-70-100% (~0.7s)
+    let cancelCircleRaf = null;
+    let isCancelModalBusy = false;
+    let lastChangeToastAt = 0;
+
+    function notifyCartPageChange(customMsg = null) {
+      const now = Date.now();
+      if (customMsg) {
+        showToast(customMsg);
+        return;
+      }
+      if (now - lastChangeToastAt > 900) {
+        lastChangeToastAt = now;
+        showToast("✨ ອັບເດດການປ່ຽນແປງໃນໜ້າລາຍການແລ້ວ 🐱");
+      }
+    }
+
+    function runCircleProgressLoader(durationMs, onComplete, statusText = "ກຳລັງໂຫຼດ...") {
+      if (cancelCircleRaf) cancelAnimationFrame(cancelCircleRaf);
+
+      const loaderWrap = document.getElementById("cancelCircleLoaderWrap");
+      const promptBody = document.getElementById("cancelConfirmPromptBody");
+      const arcEl = document.getElementById("cancelCircleArc");
+      const pctEl = document.getElementById("cancelCirclePct");
+      const statusEl = document.getElementById("cancelConfirmStatusText");
+      const circumference = 2 * Math.PI * 40; // ~251.327
+
+      if (loaderWrap) loaderWrap.style.display = "flex";
+      if (promptBody) promptBody.style.display = "none";
+      if (statusEl) statusEl.textContent = statusText;
+      if (pctEl) pctEl.textContent = "1%";
+      if (arcEl) {
+        arcEl.style.strokeDasharray = String(circumference);
+        arcEl.style.strokeDashoffset = String(circumference * 0.99);
+      }
+
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+
+        // ปรับจังหวะให้ผ่าน 1% -> ~70% แบบลื่นๆ แล้วพุ่งสู่ 100% ภายใน ~0.7s
+        let pct;
+        if (t < 0.65) {
+          const subT = t / 0.65;
+          pct = Math.round(1 + subT * 69); // 1% -> 70%
+        } else {
+          const subT = (t - 0.65) / 0.35;
+          pct = Math.round(70 + subT * 30); // 70% -> 100%
+        }
+        pct = Math.max(1, Math.min(100, pct));
+
+        if (pctEl) pctEl.textContent = pct + "%";
+        if (arcEl) {
+          const offset = circumference * (1 - pct / 100);
+          arcEl.style.strokeDashoffset = String(offset);
+        }
+
+        if (t < 1) {
+          cancelCircleRaf = requestAnimationFrame(tick);
+        } else {
+          cancelCircleRaf = null;
+          if (typeof onComplete === "function") onComplete();
+        }
+      }
+
+      cancelCircleRaf = requestAnimationFrame(tick);
+    }
+
+    function openCancelConfirmationModal() {
+      if (isCancelModalBusy) return;
+      isCancelModalBusy = true;
+
+      const overlay = document.getElementById("cancelConfirmOverlay");
+      const loaderWrap = document.getElementById("cancelCircleLoaderWrap");
+      const promptBody = document.getElementById("cancelConfirmPromptBody");
+
+      if (overlay) overlay.classList.add("open");
+
+      runCircleProgressLoader(700, () => {
+        if (loaderWrap) loaderWrap.style.display = "none";
+        if (promptBody) promptBody.style.display = "flex";
+        const statusEl = document.getElementById("cancelConfirmStatusText");
+        if (statusEl) statusEl.textContent = "🐱 ກວດສອບລາຍການສຳເລັດແລ້ວ";
+        isCancelModalBusy = false;
+      }, "🐱 ກຳລັງໂຫຼດໜ້າຕ່າງຢືນຢັນ (1% → 70% → 100%)...");
+    }
+
+    function keepCartAndReturn() {
+      if (isCancelModalBusy) return;
+      isCancelModalBusy = true;
+
+      runCircleProgressLoader(700, () => {
+        const overlay = document.getElementById("cancelConfirmOverlay");
+        if (overlay) overlay.classList.remove("open");
+        isCancelModalBusy = false;
+        if (!isOrderSheetMinimized) {
+          toggleCart(true);
+        }
+        showToast("🛒 ກັບໄປລາຍການໃນກະຕ່າແລ້ວ ✨");
+      }, "🛒 ກຳລັງກັບໄປລາຍການໃນກະຕ່າ...");
+    }
+
+    function confirmDeleteAndCancelCart() {
+      if (isCancelModalBusy) return;
+      isCancelModalBusy = true;
+
+      runCircleProgressLoader(700, () => {
+        cart = [];
+        saveCart();
+        updateCartUI(true);
+        const noteEl = document.getElementById("orderNote");
+        if (noteEl) noteEl.value = "";
+        const pickerRow = document.getElementById("addMorePickerRow");
+        if (pickerRow) pickerRow.classList.remove("open");
+        orderSessionMode = "cart";
+        isOrderSheetMinimized = false;
+        syncCartSheetControls();
+
+        const cartModal = document.getElementById("cartModal");
+        if (cartModal) cartModal.classList.remove("open");
+
+        const overlay = document.getElementById("cancelConfirmOverlay");
+        if (overlay) overlay.classList.remove("open");
+
+        isCancelModalBusy = false;
+        showToast("🗑️ ຍົກເລີກ ແລະ ລຶບບິນລາຍການຮຽບຮ້ອຍແລ້ວ ✨");
+      }, "🗑️ ກຳລັງຍົກເລີກ ແລະ ລຶບບິນລາຍການ...");
+    }
 
     function selectCardOS(productId, osName) {
       selectedOsByProduct[productId] = osName;
@@ -3646,45 +4211,30 @@
 
       const icons = ["✨", "♡", "🌸", "💜", "✦", "·"];
       const colors = ["#f0abfc", "#ff7aa2", "#6ee7b7", "#fde047", "#ffffff", "#c4b5fd"];
-      const count = 16;
+      const count = 12;
 
       for (let i = 0; i < count; i++) {
         const spark = document.createElement("span");
         spark.className = "toast-sparkle-particle";
         spark.textContent = icons[i % icons.length];
-        spark.style.fontSize = (11 + Math.floor(Math.random() * 6)) + "px";
+        spark.style.fontSize = (11 + Math.floor(Math.random() * 5)) + "px";
         spark.style.color = colors[i % colors.length];
 
-        const t = i / count;
-        let startX, startY, dx, dy;
-        if (t < 0.4) {
-          startX = rect.left + (rect.width * (0.1 + Math.random() * 0.8));
-          startY = rect.top + 2;
-          dx = (Math.random() - 0.5) * 34;
-          dy = -18 - Math.random() * 24;
-        } else if (t < 0.7) {
-          const isLeft = i % 2 === 0;
-          startX = isLeft ? rect.left + 6 : rect.right - 6;
-          startY = rect.top + rect.height * (0.2 + Math.random() * 0.6);
-          dx = (isLeft ? -1 : 1) * (18 + Math.random() * 26);
-          dy = -10 - Math.random() * 20;
-        } else {
-          startX = rect.left + (rect.width * (0.15 + Math.random() * 0.7));
-          startY = rect.bottom - 2;
-          dx = (Math.random() - 0.5) * 32;
-          dy = 12 + Math.random() * 18;
-        }
+        const startX = rect.left + rect.width * (0.12 + Math.random() * 0.76);
+        const startY = rect.top + rect.height * (0.15 + Math.random() * 0.7);
+        const dx = (Math.random() - 0.5) * 32;
+        const dy = -14 - Math.random() * 18;
 
         spark.style.left = startX + "px";
         spark.style.top = startY + "px";
         document.body.appendChild(spark);
 
-        const rot = (Math.random() - 0.5) * 110;
+        const rot = (Math.random() - 0.5) * 90;
         spark.animate([
           { transform: "translate(-50%, -50%) scale(0.35) rotate(0deg)", opacity: 1 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.05) rotate(${rot}deg)`, opacity: 0 }
         ], {
-          duration: 650 + Math.random() * 200,
+          duration: 520 + Math.random() * 140,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
           fill: "forwards"
         }).onfinish = () => spark.remove();
@@ -3703,17 +4253,12 @@
       toast.classList.add("show");
 
       requestAnimationFrame(() => {
-        setTimeout(() => spawnToastSparkles(toast), 50);
+        spawnToastSparkles(toast);
       });
-      toastSparkleTimer = setTimeout(() => {
-        if (toast.classList.contains("show")) {
-          spawnToastSparkles(toast);
-        }
-      }, 400);
 
       toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 2500);
+      }, 1900);
     }
 
     function toggleAdminModal(open) {
@@ -3743,7 +4288,7 @@
       setTimeout(() => {
         if (overlay) overlay.classList.remove("open");
         if (typeof callback === "function") callback();
-      }, 1050);
+      }, 850);
     }
 
     function contactViaFacebook() {
@@ -3777,7 +4322,7 @@
       clearTimeout(card._nudgeTimer);
       card._nudgeTimer = setTimeout(() => {
         card.classList.remove("nudge-gentle");
-      }, 430);
+      }, 310);
     }
 
     function renderProductsOnce() {
@@ -3817,13 +4362,11 @@
               <p class="product-desc">${product.description}</p>
               ${promoHtml}
 
-              <!-- ຫົວຂໍ້ທີ 1: ເລືອກຈຳນວນມື້ຂອງແພັກເກັດ -->
               <div class="pkg-section-block">
                 <div class="pkg-section-heading">⏳ ເລືອກຈຳນວນມື້:</div>
                 <div class="pkg-list">${pillsHtml}</div>
               </div>
 
-              <!-- ຫົວຂໍ້ທີ 2 (ແຍກຊັດເຈນ): ເລືອກລະບົບປະຕິບັດການ (iOS ຫຼື Android) -->
               <div class="card-os-block">
                 <div class="card-os-heading">
                   <span>📱 ເລືອກລະບົບປະຕິບັດການ:</span>
@@ -3852,13 +4395,71 @@
                 <span class="price-value">${formatPrice(currentPkg.price)}</span>
               </div>
               <div class="card-actions">
-                <button type="button" class="btn-add" id="add-btn-${product.id}" onclick="addToCart('${product.id}', this)">+ ໃສ່ກະຕ່າ</button>
-                <button type="button" class="btn-buy" id="buy-btn-${product.id}" onclick="quickBuy('${product.id}', this)">ສັ່ງເລີຍ 💬</button>
+                <button type="button" class="btn-add" id="add-btn-${product.id}" onclick="addToCart('${product.id}', this)">
+                  <span class="emoji-bob">🛒</span><span>+ ໃສ່ກະຕ່າ</span><span class="emoji-tilt">🛍️</span>
+                </button>
+                <button type="button" class="btn-buy" id="buy-btn-${product.id}" onclick="quickBuy('${product.id}', this)">
+                  <span class="emoji-bob">💞</span><span>ສັ່ງເລີຍ</span><span class="emoji-tilt">🗯️</span>
+                </button>
               </div>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    function populateAddMoreSelect() {
+      const selectEl = document.getElementById("addMoreProductSelect");
+      if (!selectEl) return;
+      const optionsHtml = [];
+      PRODUCTS.forEach((prod) => {
+        const shortName = prod.name.replace(/\s*\([^)]*\)/g, "").trim();
+        prod.packages.forEach((pkg, pIdx) => {
+          optionsHtml.push(
+            `<option value="${prod.id}|${pIdx}">${shortName} — ${pkg.label} (${formatPrice(pkg.price)})</option>`
+          );
+        });
+      });
+      selectEl.innerHTML = optionsHtml.join("");
+    }
+
+    function toggleAddMorePicker() {
+      const row = document.getElementById("addMorePickerRow");
+      if (!row) return;
+      row.classList.toggle("open");
+      notifyCartPageChange("➕ ເປີດເມນູເພີ່ມສິນຄ້າໃນໜ້າລາຍການ ✨");
+    }
+
+    function confirmAddMoreProductInCart() {
+      const selectEl = document.getElementById("addMoreProductSelect");
+      if (!selectEl || !selectEl.value) return;
+      const [prodId, pIdxStr] = selectEl.value.split("|");
+      const pkgIdx = parseInt(pIdxStr, 10) || 0;
+      const product = PRODUCTS.find(p => p.id === prodId);
+      if (!product) return;
+      const pkg = product.packages[pkgIdx] || product.packages[0];
+      const shortName = product.name.replace(/\s*\([^)]*\)/g, "").trim();
+      const chosenOs = getProductOS(prodId) || "ບໍ່ໄດ້ລະບຸ";
+
+      const key = `${product.id}_${pkg.label}_${chosenOs}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          name: product.name,
+          label: pkg.label,
+          os: chosenOs,
+          price: pkg.price,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI(true);
+      triggerTopCartBurst();
+      showToast(`➕ ເພີ່ມ ${shortName} (${pkg.label}) ແລ້ວ ✨`);
     }
 
     function selectPackage(productId, pkgIndex) {
@@ -3886,7 +4487,7 @@
         clearTimeout(priceRow._flashTimer);
         priceRow._flashTimer = setTimeout(() => {
           priceRow.classList.remove("price-updated");
-        }, 280);
+        }, 230);
       }
 
       triggerGentleCardNudge(card);
@@ -3906,7 +4507,7 @@
       if (pctText) pctText.textContent = "1%";
       if (fillEl) fillEl.style.width = "1%";
 
-      const duration = 650;
+      const duration = 360;
       const startTime = performance.now();
 
       function step(now) {
@@ -3976,6 +4577,8 @@
       });
     }
 
+    let activeCartBounceTimer = null;
+
     function launchCartFlightToBottomRight(sourceEl, onArrived) {
       const destBtn = document.getElementById("floatingCartBtn");
       if (!destBtn) {
@@ -4000,24 +4603,22 @@
       const bubble = document.createElement("div");
       bubble.className = "flying-cart-bubble";
       bubble.textContent = "🛒";
-      bubble.style.transform = `translate3d(${startX - 24}px, ${startY - 24}px, 0) scale(0.95)`;
+      bubble.style.transform = `translate3d(${(startX - 22).toFixed(1)}px, ${(startY - 22).toFixed(1)}px, 0) scale(0.95)`;
       document.body.appendChild(bubble);
 
-      const flightDuration = 380;
+      const flightDuration = 240;
       const flightStart = performance.now();
 
       function animateFlight(now) {
         const rawT = Math.min(1, (now - flightStart) / flightDuration);
-        const ease = rawT < 0.5
-          ? 4 * rawT * rawT * rawT
-          : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+        const ease = 1 - Math.pow(1 - rawT, 3);
 
         const curX = startX + (endX - startX) * ease;
-        const arcLift = -72 * Math.sin(Math.PI * rawT);
+        const arcLift = -54 * Math.sin(Math.PI * rawT);
         const curY = startY + (endY - startY) * ease + arcLift;
-        const scale = 0.95 + 0.25 * Math.sin(Math.PI * rawT) - 0.15 * rawT;
+        const scale = 0.94 + 0.22 * Math.sin(Math.PI * rawT) - 0.14 * rawT;
 
-        bubble.style.transform = `translate3d(${curX - 24}px, ${curY - 24}px, 0) scale(${scale.toFixed(3)})`;
+        bubble.style.transform = `translate3d(${(curX - 22).toFixed(1)}px, ${(curY - 22).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         bubble.style.opacity = rawT > 0.85 ? String(Math.max(0, (1 - rawT) / 0.15)) : "1";
 
         if (rawT < 1) {
@@ -4028,9 +4629,10 @@
           destBtn.classList.remove("catch-bounce-2x");
           void destBtn.offsetWidth;
           destBtn.classList.add("catch-bounce-2x");
-          setTimeout(() => {
+          clearTimeout(activeCartBounceTimer);
+          activeCartBounceTimer = setTimeout(() => {
             destBtn.classList.remove("catch-bounce-2x");
-          }, 700);
+          }, 430);
 
           if (typeof onArrived === "function") onArrived();
         }
@@ -4051,16 +4653,16 @@
         const glow = document.createElement("span");
         glow.className = "top-cart-fire-glow";
         topCartBtn.appendChild(glow);
-        setTimeout(() => glow.remove(), 460);
+        setTimeout(() => glow.remove(), 350);
 
-        setTimeout(() => topCartBtn.classList.remove("top-cart-flare"), 480);
+        setTimeout(() => topCartBtn.classList.remove("top-cart-flare"), 370);
       }
 
       if (badgeEl) {
         badgeEl.classList.remove("num-pop");
         void badgeEl.offsetWidth;
         badgeEl.classList.add("num-pop");
-        setTimeout(() => badgeEl.classList.remove("num-pop"), 420);
+        setTimeout(() => badgeEl.classList.remove("num-pop"), 310);
       }
     }
 
@@ -4083,14 +4685,14 @@
 
       if (payload.card) triggerGentleCardNudge(payload.card);
       saveCart();
+      updateCartUI(true);
+      triggerTopCartBurst();
 
       const originEl = fromConfirmPopup
         ? document.getElementById("firstOrderConfirmBtn")
         : (payload.sourceEl || payload.card);
 
       launchCartFlightToBottomRight(originEl, () => {
-        updateCartUI(true);
-        triggerTopCartBurst();
         const osText = payload.os ? ` • ${payload.os}` : "";
         showToast(`✨ ເພີ່ມ ${payload.shortName} (${payload.label}${osText}) ໃສ່ກະຕ່າແລ້ວ! 💜`);
         if (typeof afterArrived === "function") afterArrived();
@@ -4098,7 +4700,7 @@
     }
 
     function addToCart(productId, btnEl) {
-      if (isFirstOrderBusy || isQuickBuyBusy) return;
+      if (isFirstOrderBusy) return;
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
       const pkg = product.packages[selectedPkg[productId] || 0];
@@ -4121,78 +4723,90 @@
       if (totalCartItems === 0) {
         openFirstOrderConfirmationPopup(payload);
       } else {
+        orderSessionMode = "cart";
+        isOrderSheetMinimized = false;
         commitItemToCartWithFlight(payload, false);
       }
     }
 
-    function runQuickBuyFastLoader(onComplete) {
-      if (quickBuyAnimRaf) cancelAnimationFrame(quickBuyAnimRaf);
-      const overlay = document.getElementById("loadingOverlay");
-      const titleEl = document.getElementById("loadingCardTitle");
-      const subEl = document.getElementById("loadingCardSub");
-      const extrasEl = document.getElementById("quickBuyLoaderExtras");
-      const pctEl = document.getElementById("quickBuyPctDisplay");
-      const fillEl = document.getElementById("quickBuyProgressFill");
-
-      if (titleEl) titleEl.textContent = "ກຳລັງກຽມລາຍການສັ່ງຊື້... ⚡";
-      if (subEl) subEl.textContent = "ກຳລັງເພີ່ມເຂົ້າກະຕ່າອໍໂຕ້ 🎀🐱";
-      if (extrasEl) extrasEl.style.display = "block";
-      if (pctEl) pctEl.textContent = "1%";
-      if (fillEl) fillEl.style.width = "1%";
-      if (overlay) overlay.classList.add("open");
-
-      const duration = 550;
-      const startTime = performance.now();
-
-      function step(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(1, elapsed / duration);
-        const pct = Math.max(1, Math.min(100, Math.round(1 + t * 99)));
-
-        if (pctEl) pctEl.textContent = pct + "%";
-        if (fillEl) fillEl.style.width = pct + "%";
-
-        if (t < 1) {
-          quickBuyAnimRaf = requestAnimationFrame(step);
-        } else {
-          quickBuyAnimRaf = null;
-          if (overlay) overlay.classList.remove("open");
-          if (extrasEl) extrasEl.style.display = "none";
-          if (typeof onComplete === "function") onComplete();
-        }
-      }
-
-      quickBuyAnimRaf = requestAnimationFrame(step);
-    }
-
     function quickBuy(productId, btnEl) {
-      if (isQuickBuyBusy || isFirstOrderBusy) return;
+      if (isFirstOrderBusy) return;
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
       const pkg = product.packages[selectedPkg[productId] || 0];
       const card = document.getElementById(`card-${productId}`);
-      const shortName = product.name.replace(/\s*\([^)]*\)/g, "").trim();
-      const chosenOs = getProductOS(productId);
+      const chosenOs = getProductOS(productId) || "ບໍ່ໄດ້ລະບຸ";
 
-      isQuickBuyBusy = true;
+      orderSessionMode = "quickbuy";
+      isOrderSheetMinimized = false;
+      syncCartSheetControls();
 
-      runQuickBuyFastLoader(() => {
-        const payload = {
-          productId: product.id,
+      const key = `${product.id}_${pkg.label}_${chosenOs}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
           name: product.name,
-          shortName: shortName,
           label: pkg.label,
           os: chosenOs,
           price: pkg.price,
-          card: card,
-          sourceEl: btnEl || card
-        };
-
-        commitItemToCartWithFlight(payload, false, () => {
-          isQuickBuyBusy = false;
-          toggleCart(true);
+          qty: 1
         });
-      });
+      }
+
+      if (card) triggerGentleCardNudge(card);
+      saveCart();
+      updateCartUI(true);
+      triggerTopCartBurst();
+      toggleCart(true);
+    }
+
+    function syncCartSheetControls() {
+      const titleEl = document.getElementById("cartSheetTitle");
+      const minBtn = document.getElementById("cartMinimizeBtn");
+      const minBar = document.getElementById("minimizedOrderBar");
+      const minBadge = document.getElementById("minimizedOrderQtyBadge");
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      if (titleEl) {
+        titleEl.textContent = orderSessionMode === "quickbuy"
+          ? "⚡ ລາຍການສັ່ງຊື້ (Quick Order)"
+          : "🛒 ລາຍການສັ່ງຊື້ຂອງເຈົ້າ";
+      }
+
+      if (minBtn) {
+        minBtn.style.display = orderSessionMode === "quickbuy" ? "inline-flex" : "none";
+      }
+
+      if (minBadge) {
+        minBadge.textContent = String(totalQty);
+      }
+
+      if (minBar) {
+        const shouldShowMinBar = orderSessionMode === "quickbuy" && isOrderSheetMinimized && totalQty > 0;
+        minBar.classList.toggle("show", shouldShowMinBar);
+      }
+    }
+
+    function minimizeQuickBuyOrderSheet() {
+      isOrderSheetMinimized = true;
+      const modal = document.getElementById("cartModal");
+      if (modal) modal.classList.remove("open");
+      syncCartSheetControls();
+      showToast("🔽 ຫຍໍ້ໜ້າລາຍການສັ່ງຊື້ໄວ້ແລ້ວ");
+    }
+
+    function restoreMinimizedOrderSheet() {
+      isOrderSheetMinimized = false;
+      syncCartSheetControls();
+      toggleCart(true);
+    }
+
+    // กดปุ่มกากบาท ✕ ที่หน้าต่างรายการ -> เปิดป๊อปอัปยืนยันการยกเลิกและลบใบรายการพร้อมวงกลม Loading 1-70-100% (~0.7s)
+    function handleCartCloseClick() {
+      openCancelConfirmationModal();
     }
 
     function updateQty(index, delta) {
@@ -4203,6 +4817,7 @@
       }
       saveCart();
       updateCartUI(true);
+      notifyCartPageChange(delta > 0 ? "➕ ເພີ່ມຈຳນວນໃນລາຍການແລ້ວ ✨" : "➖ ປັບຈຳນວນໃນລາຍການແລ້ວ ✨");
     }
 
     function updateCartUI(animateBadge = false) {
@@ -4221,11 +4836,13 @@
           floatingCountEl.classList.remove("bump");
           void floatingCountEl.offsetWidth;
           floatingCountEl.classList.add("bump");
-          setTimeout(() => floatingCountEl.classList.remove("bump"), 220);
+          setTimeout(() => floatingCountEl.classList.remove("bump"), 160);
         }
       }
 
       if (totalEl) totalEl.textContent = formatPrice(totalPrice);
+      syncCartSheetControls();
+
       if (!itemsEl) return;
 
       if (cart.length === 0) {
@@ -4242,8 +4859,8 @@
               <span>${formatPrice(item.price * item.qty)}</span>
             </div>
             <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">−</button>
-              <strong>${item.qty}</strong>
+              <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+              <span style="font-weight:800;min-width:18px;text-align:center;">${item.qty}</span>
               <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
             </div>
           </div>
@@ -4255,510 +4872,530 @@
       const modal = document.getElementById("cartModal");
       if (!modal) return;
       if (open) {
-        updateCartUI();
+        isOrderSheetMinimized = false;
+        syncCartSheetControls();
         modal.classList.add("open");
       } else {
         modal.classList.remove("open");
       }
     }
 
+    // แตะพื้นที่มืดด้านนอก Cart Modal -> เปิดป๊อปอัปยืนยันการยกเลิกและลบใบรายการแทนการปิดดื้อๆ
     function handleBackdropClick(e) {
       if (e.target.id === "cartModal") {
-        toggleCart(false);
+        openCancelConfirmationModal();
       }
     }
 
-    function openWhatsApp(text) {
-      const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
-      const win = window.open(url, "_blank", "noopener,noreferrer");
+    function generateOrderCode() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `#PM-${num}`;
+    }
+
+    function getNowTimeText() {
+      const now = new Date();
+      return now.toLocaleString("lo-LA", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function buildWhatsAppMessage(bill) {
+      const lines = [
+        `ສະບາຍດີຮ້ານ ${CONFIG.shopName} 🌸`,
+        `🧾 ໃບບິນເລກທີ: ${bill.code}`,
+        `🕒 ເວລາ: ${bill.time}`,
+        `------------------`,
+        ...bill.items.map((item, i) => {
+          const osStr = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` [${item.os}]` : "";
+          return `${i + 1}. ${item.name} (${item.label}${osStr}) x${item.qty} = ${formatPrice(item.price * item.qty)}`;
+        }),
+        `------------------`,
+        `💰 ຍອດລວມທັງໝົດ: ${formatPrice(bill.total)}`
+      ];
+
+      if (bill.note) {
+        lines.push(`📝 ໝາຍເຫດ: ${bill.note}`);
+      }
+
+      lines.push(`ລໍຖ້າແອັດມິນແຈ້ງເລກບັນຊີຊຳລະເງິນເດີ້ 🐱💕`);
+      return lines.join("\n");
+    }
+
+    function openWhatsApp(messageText) {
+      const encoded = encodeURIComponent(messageText);
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encoded}`;
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
       if (!win || win.closed || typeof win.closed === "undefined") {
-        window.location.href = url;
+        window.location.href = waUrl;
       }
     }
 
     function checkoutWhatsApp() {
       if (cart.length === 0) {
-        showToast("ກະລຸນາເລືອກສິນຄ້າກ່ອນເດີ້ 🎀");
+        showToast("ກະລຸນາເລືອກແພັກເກັດກ່ອນສັ່ງຊື້ 🐱");
         return;
       }
-      const note = document.getElementById("orderNote").value.trim();
-      const firstValidOs = cart.map(i => i.os).find(o => o && o !== "ບໍ່ໄດ້ລະບຸ") || lastSelectedOS || "ບໍ່ໄດ້ລະບຸ";
-      startBillFlow(cart, note, firstValidOs);
-    }
 
-    function startBillFlow(items, note, osType) {
-      const now = new Date();
-      const timeStr = now.toLocaleDateString("en-GB") + " " + now.toTimeString().slice(0, 5);
-      const code = "PM-" + Math.floor(1000 + Math.random() * 9000);
-      const totalPrice = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const noteEl = document.getElementById("orderNote");
+      const note = noteEl ? noteEl.value.trim() : "";
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
       pendingBill = {
-        code: code,
-        time: timeStr,
-        os: osType || lastSelectedOS || "ບໍ່ໄດ້ລະບຸ",
-        items: items.map(i => ({ ...i })),
-        note: note || "",
-        totalPrice: totalPrice
+        code: generateOrderCode(),
+        time: getNowTimeText(),
+        items: cart.map(i => ({ ...i })),
+        total,
+        note
       };
 
-      const titleEl = document.getElementById("loadingCardTitle");
-      const subEl = document.getElementById("loadingCardSub");
-      const extrasEl = document.getElementById("quickBuyLoaderExtras");
-      if (extrasEl) extrasEl.style.display = "none";
-      if (titleEl) titleEl.textContent = "ກຳລັງສ້າງໃບບິນ... 🧾";
-      if (subEl) subEl.textContent = "ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱";
-
       toggleCart(false);
-      document.getElementById("loadingOverlay").classList.add("open");
+
+      const loading = document.getElementById("loadingOverlay");
+      const lTitle = document.getElementById("loadingCardTitle");
+      const lSub = document.getElementById("loadingCardSub");
+      const extras = document.getElementById("quickBuyLoaderExtras");
+      if (lTitle) lTitle.textContent = "ກຳລັງສ້າງໃບບິນ... 🧾";
+      if (lSub) lSub.textContent = "ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱";
+      if (extras) extras.style.display = "none";
+      if (loading) loading.classList.add("open");
 
       setTimeout(() => {
-        document.getElementById("loadingOverlay").classList.remove("open");
-        document.getElementById("billCode").textContent = "ລະຫັດ: #" + pendingBill.code;
-        document.getElementById("billTime").textContent = pendingBill.time;
-        document.getElementById("billTotal").textContent = formatPrice(pendingBill.totalPrice);
+        if (loading) loading.classList.remove("open");
+        openBillModal(pendingBill);
+      }, 280);
+    }
 
-        let html = "";
+    function openBillModal(bill) {
+      document.getElementById("billCode").textContent = `ລະຫັດ: ${bill.code}`;
+      document.getElementById("billTime").textContent = bill.time;
+      document.getElementById("billTotal").textContent = formatPrice(bill.total);
 
-        html += pendingBill.items.map(item => {
-          const itemOs = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` (${item.os})` : "";
-          return `
-            <div class="bill-row">
-              <div>
-                <strong>${item.name} (${item.label})${itemOs}</strong>
-                <div style="font-size:0.8rem; color:var(--text-muted);">ຈຳນວນ: ${item.qty}</div>
-              </div>
-              <strong style="color:var(--pink-dark);">${formatPrice(item.price * item.qty)}</strong>
+      const rowsHtml = bill.items.map(item => {
+        const osStr = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` • ${item.os}` : "";
+        return `
+          <div class="bill-row">
+            <div>
+              <strong>${item.name}</strong><br>
+              <span style="font-size:0.82rem;color:var(--text-muted);">${item.label}${osStr} × ${item.qty}</span>
             </div>
-          `;
-        }).join("");
+            <strong style="color:var(--mint-dark);white-space:nowrap;">${formatPrice(item.price * item.qty)}</strong>
+          </div>
+        `;
+      }).join("");
 
-        if (pendingBill.note) {
-          html += `<div style="font-size:0.85rem; background:var(--pink-bg); padding:8px 10px; border-radius:10px;">📝 ໝາຍເຫດ: ${pendingBill.note}</div>`;
-        }
+      const noteHtml = bill.note
+        ? `<div style="margin-top:6px;padding:8px 10px;border-radius:14px;background:var(--pink-bg);font-size:0.84rem;color:var(--text-main);">📝 <strong>ໝາຍເຫດ:</strong> ${bill.note}</div>`
+        : "";
 
-        html += `<div style="font-size:0.88rem; text-align:center; color:var(--pink-dark); font-weight:700; padding-top:4px;">ຂອບໃຈທີ່ອຸດໜູນຮ້ານເຮົາເດີ້ 🙏😊❤️✨</div>`;
-
-        document.getElementById("billItems").innerHTML = html;
-        document.getElementById("billOverlay").classList.add("open");
-      }, 480);
+      document.getElementById("billItems").innerHTML = rowsHtml + noteHtml;
+      document.getElementById("billOverlay").classList.add("open");
     }
 
     function closeBill() {
       document.getElementById("billOverlay").classList.remove("open");
+      toggleCart(true);
     }
 
     function submitOrderFinal() {
       if (!pendingBill) return;
-      const bill = pendingBill;
+      const billToSend = pendingBill;
       pendingBill = null;
 
-      const lines = bill.items.map(item => {
-        const osPart = item.os && item.os !== "ບໍ່ໄດ້ລະບຸ" ? ` [${item.os}]` : "";
-        return `• ${item.name} (${item.label})${osPart} x ${item.qty} = ${formatPrice(item.price * item.qty)}`;
-      });
+      document.getElementById("billOverlay").classList.remove("open");
 
-      const messageParts = [
-        `ສະບາຍດີ ${CONFIG.shopName} 🌸`,
-        `🧾 ໃບບິນສັ່ງຊື້: #${bill.code}`,
-        `🕒 ເວລາ: ${bill.time}`,
-        `-------------------`,
-        ...lines,
-        `-------------------`,
-        `ຍອດລວມ: ${formatPrice(bill.totalPrice)}`
-      ];
-
-      if (bill.note) {
-        messageParts.push(`📝 ໝາຍເຫດ: ${bill.note}`);
-      }
-
-      messageParts.push(`ຂອບໃຈທີ່ອຸດໜູນຮ້ານເຮົາເດີ້ 🙏😊❤️✨`);
+      const waLoading = document.getElementById("whatsappLoadingOverlay");
+      const barEl = document.getElementById("waRedirectBar");
+      if (barEl) barEl.innerHTML = '<div class="wa-redirect-bar-fill"></div>';
+      if (waLoading) waLoading.classList.add("open");
 
       cart = [];
       saveCart();
-      document.getElementById("orderNote").value = "";
-      updateCartUI();
-      closeBill();
-
-      const waOverlay = document.getElementById("whatsappLoadingOverlay");
-      const waBar = document.getElementById("waRedirectBar");
-      if (waBar) {
-        waBar.innerHTML = '<div class="wa-redirect-bar-fill"></div>';
-      }
-      if (waOverlay) {
-        waOverlay.classList.add("open");
-      }
+      updateCartUI(true);
+      const noteInput = document.getElementById("orderNote");
+      if (noteInput) noteInput.value = "";
+      orderSessionMode = "cart";
+      isOrderSheetMinimized = false;
+      syncCartSheetControls();
 
       setTimeout(() => {
-        if (waOverlay) {
-          waOverlay.classList.remove("open");
-        }
-        showToast("✅ ຢືນຢັນສັ່ງຊື້ສຳເລັດແລ້ວ!");
-        openWhatsApp(messageParts.join("\n"));
-      }, 950);
+        if (waLoading) waLoading.classList.remove("open");
+        openWhatsApp(buildWhatsAppMessage(billToSend));
+        showToast("🎉 ສົ່ງໃບບິນໄປ WhatsApp ແລ້ວ! ລໍຖ້າແອັດມິນຕອບກັບເດີ້ 🐱");
+      }, 850);
     }
 
-    // ==========================================
-    // 5. [ສ່ວນທີ່ 10] ວິດີໂອພື້ນຫຼັງ (-3%) + ເພງ (ຫຍຸດເມື່ອສະຫຼັບແອັບ & ແລ່ນຕໍ່ຈຸດເກົ່າທັນທີເມື່ອກັບມາ)
-    // ==========================================
     const PLAYLIST = [
-      "NintendoChristmasmusic.mp3",
-      "feelingfestivemusic.mp3"
+      "music1.mp3",
+      "music2.mp3",
+      "music3.mp3",
+      "music4.mp3"
     ];
+    let currentTrackIdx = 0;
+    let isMusicPlaying = false;
+    let musicStartedOnce = false;
 
-    const BG_VIDEO_RATE = 0.97;
-    const MUSIC_VOLUME = 0.65;
-
-    const videoEl = document.getElementById("promoVideo");
-    const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
-    let currentTrack = 0;
-    let musicStarted = false;
-    let shouldResumeMusicOnReturn = false;
-    let pausedTrackTime = 0;
-
-    function applySmoothVideoRate() {
-      if (!videoEl) return;
-      try {
-        videoEl.defaultPlaybackRate = BG_VIDEO_RATE;
-        videoEl.playbackRate = BG_VIDEO_RATE;
-      } catch (e) {}
+    function getAudioEl() {
+      return document.getElementById("bgMusic");
     }
 
-    if (videoEl) {
-      applySmoothVideoRate();
-      ["loadedmetadata", "canplay", "play", "playing"].forEach(evt => {
-        videoEl.addEventListener(evt, applySmoothVideoRate);
-      });
+    function updateMusicBtnUI() {
+      const btn = document.getElementById("musicBtn");
+      if (!btn) return;
+      btn.textContent = isMusicPlaying ? "🔊 ເພງ" : "🔇 ເພງ";
     }
 
-    if (bgMusic) {
-      bgMusic.volume = MUSIC_VOLUME;
-      bgMusic.src = PLAYLIST[currentTrack];
-
-      bgMusic.addEventListener("play", () => {
-        bgMusic.volume = MUSIC_VOLUME;
-        updateMusicBtn();
-      });
-
-      bgMusic.addEventListener("pause", () => {
-        if (!document.hidden) {
-          updateMusicBtn();
-        }
-      });
-
-      bgMusic.addEventListener("ended", () => {
-        currentTrack = (currentTrack + 1) % PLAYLIST.length;
-        pausedTrackTime = 0;
-        bgMusic.src = PLAYLIST[currentTrack];
-        bgMusic.volume = MUSIC_VOLUME;
-        bgMusic.play().then(updateMusicBtn).catch(() => {});
-      });
-
-      bgMusic.addEventListener("error", () => {
-        if (PLAYLIST.length > 1) {
-          currentTrack = (currentTrack + 1) % PLAYLIST.length;
-          bgMusic.src = PLAYLIST[currentTrack];
-          bgMusic.volume = MUSIC_VOLUME;
-          if (musicStarted) {
-            bgMusic.play().then(updateMusicBtn).catch(() => {});
-          }
-        }
-      });
-    }
-
-    function pauseMusicWhenLeavingPage() {
-      if (!bgMusic) return;
-      const wasPlaying = musicStarted && !bgMusic.paused && !bgMusic.ended;
-      if (wasPlaying) {
-        shouldResumeMusicOnReturn = true;
-        try {
-          pausedTrackTime = bgMusic.currentTime || 0;
-        } catch (e) {}
-        try {
-          bgMusic.pause();
-        } catch (e) {}
-      }
-    }
-
-    function resumeMusicWhenReturningPage() {
-      if (videoEl) {
-        applySmoothVideoRate();
-        if (videoEl.paused) {
-          videoEl.play().catch(() => {});
-        }
-      }
-      if (bgMusic && shouldResumeMusicOnReturn) {
-        shouldResumeMusicOnReturn = false;
-        bgMusic.volume = MUSIC_VOLUME;
-        try {
-          if (pausedTrackTime > 0 && Math.abs((bgMusic.currentTime || 0) - pausedTrackTime) > 0.25) {
-            bgMusic.currentTime = pausedTrackTime;
-          }
-        } catch (e) {}
-        const playPromise = bgMusic.play();
+    function loadTrack(index, autoplay = false) {
+      const audio = getAudioEl();
+      if (!audio || PLAYLIST.length === 0) return;
+      currentTrackIdx = ((index % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+      audio.src = PLAYLIST[currentTrackIdx];
+      audio.load();
+      if (autoplay) {
+        const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === "function") {
           playPromise.then(() => {
-            musicStarted = true;
-            updateMusicBtn();
-          }).catch(() => {
-            updateMusicBtn();
-          });
-        } else {
-          updateMusicBtn();
+            isMusicPlaying = true;
+            musicStartedOnce = true;
+            updateMusicBtnUI();
+          }).catch(() => {});
         }
       }
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        pauseMusicWhenLeavingPage();
-      } else {
-        resumeMusicWhenReturningPage();
-      }
-    });
-
-    window.addEventListener("pagehide", pauseMusicWhenLeavingPage);
-    window.addEventListener("pageshow", resumeMusicWhenReturningPage);
-    window.addEventListener("focus", resumeMusicWhenReturningPage);
-
-    function updateMusicBtn() {
-      if (!musicBtn || !bgMusic) return;
-      if (!bgMusic.paused && !bgMusic.muted) {
-        musicBtn.textContent = "🎵 ເປີດຢູ່";
-      } else {
-        musicBtn.textContent = "🔇 ເພງ";
-      }
-    }
-
-    function startAudioOnFirstClick() {
-      if (videoEl) {
-        applySmoothVideoRate();
-        if (videoEl.paused) {
-          videoEl.play().catch(() => {});
+    function initPlaylist() {
+      const audio = getAudioEl();
+      if (!audio) return;
+      audio.volume = 0.35;
+      audio.loop = false;
+      audio.addEventListener("ended", () => {
+        loadTrack(currentTrackIdx + 1, true);
+      });
+      audio.addEventListener("error", () => {
+        if (isMusicPlaying) {
+          setTimeout(() => loadTrack(currentTrackIdx + 1, true), 300);
         }
-      }
-
-      if (musicStarted || !bgMusic) return;
-
-      bgMusic.volume = MUSIC_VOLUME;
-      bgMusic.play().then(() => {
-        musicStarted = true;
-        updateMusicBtn();
-        document.removeEventListener("click", startAudioOnFirstClick);
-        document.removeEventListener("touchstart", startAudioOnFirstClick);
-      }).catch(() => {});
+      });
+      loadTrack(0, false);
     }
-
-    document.addEventListener("click", startAudioOnFirstClick);
-    document.addEventListener("touchstart", startAudioOnFirstClick, { passive: true });
 
     function toggleMusic(event) {
       if (event) event.stopPropagation();
-      document.removeEventListener("click", startAudioOnFirstClick);
-      document.removeEventListener("touchstart", startAudioOnFirstClick);
+      const audio = getAudioEl();
+      if (!audio) return;
 
-      if (!bgMusic) return;
-      if (bgMusic.paused) {
-        musicStarted = true;
-        shouldResumeMusicOnReturn = false;
-        bgMusic.volume = MUSIC_VOLUME;
-        bgMusic.play().then(updateMusicBtn).catch(() => {});
+      if (!isMusicPlaying) {
+        if (!audio.src || audio.src === window.location.href) {
+          loadTrack(currentTrackIdx, false);
+        }
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            isMusicPlaying = true;
+            musicStartedOnce = true;
+            updateMusicBtnUI();
+            showToast("🎵 ເປີດເພງພາສເທລແລ້ວ ✨");
+          }).catch(() => {
+            showToast("ແຕະອີກຄັ້ງເພື່ອເປີດສຽງເພງ 🎵");
+          });
+        }
       } else {
-        musicStarted = false;
-        shouldResumeMusicOnReturn = false;
-        bgMusic.pause();
-        updateMusicBtn();
+        audio.pause();
+        isMusicPlaying = false;
+        updateMusicBtnUI();
+        showToast("🔇 ປິດເພງຊົ່ວຄາວແລ້ວ");
       }
     }
 
-    // ==========================================
-    // 6. [ສ່ວນທີ່ 7 & 10] Concert LED Bulbs + Smooth Never-Freeze Loop Engine
-    // ==========================================
-    function initConcertLedBulbs() {
-      const topStrip = document.getElementById("ledTopBulbs");
-      const bottomStrip = document.getElementById("ledBottomBulbs");
-      const count = 18;
-      if (topStrip) {
-        topStrip.innerHTML = Array.from({ length: count }, () => '<span class="led-bulb"></span>').join("");
+    function tryAutoplayOnFirstInteraction() {
+      if (musicStartedOnce || isMusicPlaying) return;
+      const audio = getAudioEl();
+      if (!audio) return;
+      musicStartedOnce = true;
+      if (!audio.src || audio.src === window.location.href) {
+        loadTrack(currentTrackIdx, false);
       }
-      if (bottomStrip) {
-        bottomStrip.innerHTML = Array.from({ length: count }, () => '<span class="led-bulb"></span>').join("");
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          isMusicPlaying = true;
+          updateMusicBtnUI();
+        }).catch(() => {});
       }
     }
 
-    let ledScrollOffset = 0;
-    let ledLastFrameTime = 0;
+    function initBackgroundVideo() {
+      const video = document.getElementById("promoVideo");
+      if (!video) return;
 
-    function tickConcertLedSmooth(now) {
-      if (!ledLastFrameTime) ledLastFrameTime = now;
-      const dtSec = Math.min(0.05, Math.max(0, (now - ledLastFrameTime) / 1000));
-      ledLastFrameTime = now;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.playbackRate = 0.97;
 
+      const enforceSlowSpeed = () => {
+        try {
+          if (Math.abs(video.playbackRate - 0.97) > 0.01) {
+            video.playbackRate = 0.97;
+          }
+        } catch (e) {}
+      };
+
+      const ensurePlay = () => {
+        enforceSlowSpeed();
+        if (video.paused) {
+          const promise = video.play();
+          if (promise && typeof promise.catch === "function") {
+            promise.catch(() => {});
+          }
+        }
+      };
+
+      video.addEventListener("loadedmetadata", enforceSlowSpeed);
+      video.addEventListener("canplay", ensurePlay);
+      video.addEventListener("play", enforceSlowSpeed);
+
+      ensurePlay();
+      document.addEventListener("touchstart", ensurePlay, { passive: true, once: true });
+      document.addEventListener("click", ensurePlay, { passive: true, once: true });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) ensurePlay();
+      });
+    }
+
+    function initConcertLedSign() {
+      const topBulbs = document.getElementById("ledTopBulbs");
+      const bottomBulbs = document.getElementById("ledBottomBulbs");
+      const bulbCount = 16;
+      const bulbMarkup = Array.from({ length: bulbCount }, () => '<span class="led-bulb"></span>').join("");
+      if (topBulbs) topBulbs.innerHTML = bulbMarkup;
+      if (bottomBulbs) bottomBulbs.innerHTML = bulbMarkup;
+
+      const viewport = document.getElementById("concertLedViewport");
       const track = document.getElementById("concertLedTrack");
-      if (track) {
-        const halfWidth = track.scrollWidth / 2;
+      if (!viewport || !track) return;
+
+      const baseItemHtml = `
+        <span class="concert-led-item">
+          ✨ ຍິນດີຕ້ອນຮັບສູ່ <span class="led-highlight-pink">Pmellow.apps</span> 🎀🐱 ແອັບ VIP ຄຸນນະພາບ ພ້ອມສົ່ງໄວ • 📞 ເບີໂທຕິດຕໍ່ແອັດມິນ: <span class="led-highlight-mint">20 5658 1224</span> • 📘 ເພສ Facebook: <span class="led-highlight-pink">Pmellow.apps</span> 🌸
+        </span>
+      `;
+
+      track.innerHTML = baseItemHtml + baseItemHtml;
+
+      let halfWidth = 0;
+      function measureTrack() {
+        const items = track.querySelectorAll(".concert-led-item");
+        if (items.length >= 2) {
+          halfWidth = items[0].getBoundingClientRect().width;
+        }
+        if (!halfWidth || halfWidth < 40) {
+          halfWidth = Math.max(260, track.scrollWidth / 2);
+        }
+      }
+
+      measureTrack();
+      setTimeout(measureTrack, 120);
+      window.addEventListener("resize", measureTrack, { passive: true });
+
+      let posX = 0;
+      let lastTime = performance.now();
+      const speedPxPerSec = 52;
+
+      function stepMarquee(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
         if (halfWidth > 0) {
-          const speedPxPerSec = 58;
-          ledScrollOffset += speedPxPerSec * dtSec;
-          if (ledScrollOffset >= halfWidth) {
-            ledScrollOffset -= halfWidth;
+          posX -= speedPxPerSec * dt;
+          if (Math.abs(posX) >= halfWidth) {
+            posX += halfWidth;
           }
-          track.style.transform = `translate3d(${(-ledScrollOffset).toFixed(2)}px, 0, 0)`;
+          track.style.transform = `translate3d(${posX.toFixed(2)}px, 0, 0)`;
         }
+
+        requestAnimationFrame(stepMarquee);
       }
 
-      requestAnimationFrame(tickConcertLedSmooth);
+      requestAnimationFrame(stepMarquee);
     }
 
-    // ==========================================
-    // 7. [ສ່ວນທີ່ 8] Non-Interactive Cat + Fairy Burst Every 10s
-    // ==========================================
-    const CAT_FAIRY_SVG = `
-      <svg viewBox="0 0 180 116" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="fairyWingGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-            <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.82"/>
-            <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.85"/>
-          </linearGradient>
-          <linearGradient id="fairyDressGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ff9ec2"/>
-            <stop offset="100%" stop-color="#e9d5ff"/>
-          </linearGradient>
-          <linearGradient id="catBodyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#ffe4ee"/>
-          </linearGradient>
-        </defs>
+    function createAmbientBokeh() {
+      const container = document.getElementById("ambientStardust");
+      if (!container) return;
+      container.innerHTML = "";
 
-        <path d="M22 18 L25 26 L33 29 L25 32 L22 40 L19 32 L11 29 L19 26 Z" fill="#fde047"/>
-        <path d="M156 14 L158.5 21 L165.5 23.5 L158.5 26 L156 33 L153.5 26 L146.5 23.5 L153.5 21 Z" fill="#6ee7b7"/>
-        <circle cx="90" cy="14" r="3.5" fill="#ff85ad"/>
+      const palette = [
+        "rgba(255, 133, 173, 0.45)",
+        "rgba(110, 231, 183, 0.42)",
+        "rgba(196, 181, 253, 0.42)",
+        "rgba(255, 255, 255, 0.65)"
+      ];
 
-        <g transform="translate(24, 30)">
-          <path d="M12 52 C-4 50 -6 30 6 24" fill="none" stroke="#ff7aa2" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M18 24 L14 6 L30 16 Z" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M48 24 L52 6 L36 16 Z" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M19 20 L17 11 L26 16 Z" fill="#ffb8d2"/>
-          <path d="M47 20 L49 11 L40 16 Z" fill="#ffb8d2"/>
-          <ellipse cx="33" cy="36" rx="22" ry="18" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4"/>
-          <ellipse cx="33" cy="56" rx="16" ry="13" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.4"/>
-          <path d="M23 34 Q26.5 30 30 34" fill="none" stroke="#4a3540" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M36 34 Q39.5 30 43 34" fill="none" stroke="#4a3540" stroke-width="2.4" stroke-linecap="round"/>
-          <ellipse cx="20" cy="39" rx="4.2" ry="2.2" fill="#ff85ad" opacity="0.75"/>
-          <ellipse cx="46" cy="39" rx="4.2" ry="2.2" fill="#ff85ad" opacity="0.75"/>
-          <path d="M30 39 Q33 42.5 36 39" fill="none" stroke="#4a3540" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="24" cy="63" r="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
-          <circle cx="42" cy="63" r="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
-        </g>
+      const dots = [
+        { x: "5%", y: "14%", s: 8, d: "4.2s", dl: "0.0s", c: 0 },
+        { x: "91%", y: "17%", s: 7, d: "4.8s", dl: "0.9s", c: 1 },
+        { x: "11%", y: "38%", s: 6, d: "3.9s", dl: "1.4s", c: 2 },
+        { x: "87%", y: "42%", s: 9, d: "5.1s", dl: "0.5s", c: 3 },
+        { x: "7%", y: "66%", s: 8, d: "4.4s", dl: "1.9s", c: 1 },
+        { x: "92%", y: "68%", s: 7, d: "4.6s", dl: "1.1s", c: 0 },
+        { x: "15%", y: "86%", s: 6, d: "5.0s", dl: "2.2s", c: 3 },
+        { x: "84%", y: "85%", s: 8, d: "4.1s", dl: "0.7s", c: 2 }
+      ];
 
-        <g transform="translate(96, 22)">
-          <ellipse cx="14" cy="34" rx="13" ry="8" transform="rotate(-24 14 34)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.8"/>
-          <ellipse cx="46" cy="34" rx="13" ry="8" transform="rotate(24 46 34)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.8"/>
-          <ellipse cx="30" cy="9" rx="11" ry="3.2" fill="none" stroke="#fde047" stroke-width="2.2"/>
-          <circle cx="30" cy="24" r="12" fill="#fff0f6" stroke="#c084fc" stroke-width="2.2"/>
-          <circle cx="26" cy="24" r="1.9" fill="#4a3540"/>
-          <circle cx="34" cy="24" r="1.9" fill="#4a3540"/>
-          <path d="M27.5 28 Q30 30.5 32.5 28" fill="none" stroke="#ff6b9d" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M22 36 L38 36 L44 56 L16 56 Z" fill="url(#fairyDressGrad)" stroke="#c084fc" stroke-width="2"/>
-          <line x1="42" y1="42" x2="54" y2="24" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M55 15 L57.5 20.5 L63 21.5 L59 25.5 L60 31 L55 28.2 L50 31 L51 25.5 L47 21.5 L52.5 20.5 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.3" stroke-linejoin="round"/>
-        </g>
-      </svg>
-    `;
+      dots.forEach((dot) => {
+        const el = document.createElement("span");
+        el.className = "ambient-dot";
+        el.style.left = dot.x;
+        el.style.top = dot.y;
+        el.style.width = dot.s + "px";
+        el.style.height = dot.s + "px";
+        el.style.background = palette[dot.c % palette.length];
+        el.style.setProperty("--dur", dot.d);
+        el.style.setProperty("--delay", dot.dl);
+        container.appendChild(el);
+      });
+    }
 
-    function spawnFireworkBurstAt(centerX, centerY) {
+    function createCatFairySvg(isLeftToRight) {
+      const flipTransform = isLeftToRight ? "" : 'transform="translate(138, 0) scale(-1, 1)"';
+      return `
+        <svg viewBox="0 0 138 92" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fairyWingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#f5d0fe" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.92"/>
+            </linearGradient>
+            <linearGradient id="catBodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ffe4ee"/>
+            </linearGradient>
+          </defs>
+
+          <g ${flipTransform}>
+            <ellipse cx="44" cy="24" rx="18" ry="11" transform="rotate(-24 44 24)" fill="url(#fairyWingGrad)" stroke="#c084fc" stroke-width="1.6"/>
+            <ellipse cx="40" cy="34" rx="14" ry="8" transform="rotate(16 40 34)" fill="url(#fairyWingGrad)" stroke="#6ee7b7" stroke-width="1.5"/>
+
+            <path d="M24 54 Q10 42 14 28 Q17 20 23 25" fill="none" stroke="#ff7aa2" stroke-width="4.2" stroke-linecap="round"/>
+
+            <ellipse cx="52" cy="54" rx="22" ry="15" fill="url(#catBodyGrad)" stroke="#ff7aa2" stroke-width="2.2"/>
+
+            <path d="M58 34 L53 16 L67 26 Q76 24 85 26 L99 16 L94 34 Q103 42 101 53 C98 66 48 66 45 53 C43 42 58 34 58 34 Z" fill="#ffffff" stroke="#ff7aa2" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M58 31 L56 21 L64 27 Z" fill="#ffb8d2"/>
+            <path d="M94 31 L96 21 L88 27 Z" fill="#ffb8d2"/>
+
+            <ellipse cx="67" cy="46" rx="3.4" ry="4.4" fill="#4a3540"/>
+            <ellipse cx="85" cy="46" rx="3.4" ry="4.4" fill="#4a3540"/>
+            <circle cx="65.8" cy="44.5" r="1.4" fill="#ffffff"/>
+            <circle cx="83.8" cy="44.5" r="1.4" fill="#ffffff"/>
+
+            <ellipse cx="59" cy="52" rx="4.5" ry="2.4" fill="#ff85ad" opacity="0.82"/>
+            <ellipse cx="93" cy="52" rx="4.5" ry="2.4" fill="#ff85ad" opacity="0.82"/>
+
+            <path d="M73 54 Q76 57 79 54" fill="none" stroke="#4a3540" stroke-width="2" stroke-linecap="round"/>
+
+            <line x1="101" y1="54" x2="122" y2="44" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
+            <polygon points="124,37 126.8,42.5 132.8,43.3 128.4,47.5 129.5,53.5 124,50.6 118.5,53.5 119.6,47.5 115.2,43.3 121.2,42.5" fill="#fde047" stroke="#ff6b9d" stroke-width="1.3"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function spawnCatFairyFireworkBurst(originX, originY) {
       const layer = document.getElementById("periodicCatFairyLayer");
       if (!layer) return;
 
-      const glyphs = ["✦", "✧", "❀", "♡", "·", "✿"];
-      const palette = ["#ff7aa2", "#fde047", "#6ee7b7", "#d8b4fe", "#ffffff", "#fda4af"];
-      const total = 18;
+      const glyphs = ["✦", "✧", "★", "♡", "✿", "·"];
+      const colors = ["#ff85ad", "#fde047", "#6ee7b7", "#c084fc", "#ffffff", "#ff9ec2"];
+      const sparkCount = 26;
 
-      for (let i = 0; i < total; i++) {
-        const p = document.createElement("span");
-        p.className = "cat-fairy-firework-spark";
-        p.textContent = glyphs[i % glyphs.length];
-        const color = palette[i % palette.length];
-        p.style.color = color;
-        p.style.fontSize = (11 + (i % 4) * 3) + "px";
-        p.style.transform = `translate3d(${centerX}px, ${centerY}px, 0) scale(0.35)`;
-        layer.appendChild(p);
+      for (let i = 0; i < sparkCount; i++) {
+        const spark = document.createElement("span");
+        spark.className = "cat-fairy-firework-spark";
+        spark.textContent = glyphs[i % glyphs.length];
+        spark.style.color = colors[i % colors.length];
+        spark.style.fontSize = (12 + Math.floor(Math.random() * 9)) + "px";
 
-        const angle = (Math.PI * 2 * i) / total + (Math.random() * 0.25 - 0.125);
-        const speedDist = 36 + Math.random() * 46;
-        const dx = Math.cos(angle) * speedDist;
-        const dy = Math.sin(angle) * speedDist - 12;
-        const spin = (Math.random() - 0.5) * 160;
-        const dur = 520 + Math.random() * 200;
-        const start = performance.now();
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.24;
+        const speed = 58 + Math.random() * 92;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed - 12;
+        const rot = (Math.random() - 0.5) * 220;
 
-        function animateSpark(now) {
-          const t = Math.min(1, (now - start) / dur);
-          const easeOut = 1 - Math.pow(1 - t, 3);
-          const curX = centerX + dx * easeOut;
-          const curY = centerY + dy * easeOut + 14 * t * t;
-          const sc = t < 0.25 ? 0.35 + (t / 0.25) * 0.85 : 1.2 * (1 - (t - 0.25) / 0.75);
-          const op = t < 0.7 ? 1 : Math.max(0, 1 - (t - 0.7) / 0.3);
+        layer.appendChild(spark);
 
-          p.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) scale(${Math.max(0.05, sc).toFixed(2)}) rotate(${(spin * easeOut).toFixed(0)}deg)`;
-          p.style.opacity = op.toFixed(2);
-
-          if (t < 1) {
-            requestAnimationFrame(animateSpark);
-          } else {
-            p.remove();
+        spark.animate([
+          {
+            transform: `translate3d(${originX.toFixed(1)}px, ${originY.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.3) rotate(0deg)`,
+            opacity: 1
+          },
+          {
+            transform: `translate3d(${(originX + dx).toFixed(1)}px, ${(originY + dy).toFixed(1)}px, 0) translate(-50%, -50%) scale(1.22) rotate(${rot}deg)`,
+            opacity: 0
           }
-        }
-
-        requestAnimationFrame(animateSpark);
+        ], {
+          duration: 620 + Math.random() * 240,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "forwards"
+        }).onfinish = () => spark.remove();
       }
     }
 
-    function playPeriodicCatFairyCycle() {
+    function runPeriodicCatFairyGlider(isLeftToRight) {
       const layer = document.getElementById("periodicCatFairyLayer");
       if (!layer) return;
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      const vw = window.innerWidth || 390;
+      const vh = window.innerHeight || 844;
       const actorW = 138;
       const actorH = 92;
 
-      const fromLeft = Math.random() < 0.5;
-      const startX = fromLeft ? -actorW - 12 : vw + 12;
-      const endX = fromLeft ? vw + 12 : -actorW - 12;
-      const baseY = Math.max(96, Math.min(vh - 180, vh * (0.28 + Math.random() * 0.36)));
-      const dirSign = fromLeft ? 1 : -1;
+      const startX = isLeftToRight ? -actorW - 20 : vw + 20;
+      const endX = isLeftToRight ? vw + 20 : -actorW - 20;
+
+      const minY = Math.max(84, vh * 0.2);
+      const maxY = Math.max(minY + 90, vh * 0.72);
+      const baseY = minY + Math.random() * (maxY - minY);
+      const waveAmp = Math.min(34, vh * 0.045);
 
       const actor = document.createElement("div");
       actor.className = "cat-fairy-actor";
-      actor.innerHTML = CAT_FAIRY_SVG;
+      actor.innerHTML = createCatFairySvg(isLeftToRight);
       layer.appendChild(actor);
 
-      const duration = 2300;
+      const duration = 3100;
       const startTime = performance.now();
-      let burstDone = false;
+      let burstTriggered = false;
+      const burstTriggerProgress = 0.46 + Math.random() * 0.1;
 
       function animateActor(now) {
-        const t = Math.min(1, (now - startTime) / duration);
-        const x = startX + (endX - startX) * t;
-        const y = baseY - Math.sin(Math.PI * t) * 34 + Math.sin(t * Math.PI * 6) * 8;
-        const tilt = Math.sin(t * Math.PI * 5) * 6 * dirSign;
-        const scaleX = dirSign;
+        const elapsed = now - startTime;
+        const p = Math.min(1, elapsed / duration);
 
-        if (!burstDone && t >= 0.48) {
-          burstDone = true;
-          spawnFireworkBurstAt(x + actorW * 0.5, y + actorH * 0.45);
-        }
+        const curX = startX + (endX - startX) * p;
+        const curY = baseY + Math.sin(p * Math.PI * 2.4) * waveAmp;
+        const tiltDeg = Math.cos(p * Math.PI * 2.4) * (isLeftToRight ? 7 : -7);
 
         let opacity = 1;
-        if (t < 0.12) opacity = t / 0.12;
-        else if (t > 0.85) opacity = Math.max(0, (1 - t) / 0.15);
+        if (p < 0.1) opacity = p / 0.1;
+        else if (p > 0.88) opacity = Math.max(0, (1 - p) / 0.12);
 
-        actor.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scaleX(${scaleX}) rotate(${tilt.toFixed(1)}deg)`;
-        actor.style.opacity = opacity.toFixed(2);
+        actor.style.opacity = opacity.toFixed(3);
+        actor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tiltDeg.toFixed(1)}deg)`;
 
-        if (t < 1) {
+        if (!burstTriggered && p >= burstTriggerProgress) {
+          burstTriggered = true;
+          const wandTipX = curX + (isLeftToRight ? actorW * 0.86 : actorW * 0.14);
+          const wandTipY = curY + actorH * 0.45;
+          spawnCatFairyFireworkBurst(wandTipX, wandTipY);
+        }
+
+        if (p < 1) {
           requestAnimationFrame(animateActor);
         } else {
           actor.remove();
@@ -4768,83 +5405,64 @@
       requestAnimationFrame(animateActor);
     }
 
-    // ==========================================
-    // 8. Soft Pastel Bokeh + Click & Drag Sparkles
-    // ==========================================
-    function initAmbientStardust() {
-      const container = document.getElementById("ambientStardust");
-      if (!container) return;
+    function initPeriodicCatFairyCycle() {
+      let goLeftToRight = true;
+      setTimeout(() => {
+        runPeriodicCatFairyGlider(goLeftToRight);
+        goLeftToRight = !goLeftToRight;
+      }, 1500);
 
-      const isMobile = window.innerWidth <= 600;
-      const dotCount = isMobile ? 16 : 24;
-      const dotColors = ["#ff9ec2", "#6ee7b7", "#d8b4fe", "#fde68a", "#a5f3fc"];
-      const fragment = document.createDocumentFragment();
-
-      for (let i = 0; i < dotCount; i++) {
-        const dot = document.createElement("span");
-        dot.className = "ambient-dot";
-        const size = 4 + Math.floor(Math.random() * 5);
-        dot.style.width = size + "px";
-        dot.style.height = size + "px";
-        dot.style.background = dotColors[i % dotColors.length];
-        dot.style.boxShadow = `0 0 ${size * 2}px ${dotColors[i % dotColors.length]}`;
-        dot.style.left = (4 + Math.random() * 92) + "%";
-        dot.style.top = (6 + Math.random() * 88) + "%";
-        dot.style.setProperty("--dur", (3.6 + Math.random() * 2.8).toFixed(1) + "s");
-        dot.style.setProperty("--delay", (Math.random() * 3).toFixed(1) + "s");
-        fragment.appendChild(dot);
-      }
-
-      container.innerHTML = "";
-      container.appendChild(fragment);
+      setInterval(() => {
+        runPeriodicCatFairyGlider(goLeftToRight);
+        goLeftToRight = !goLeftToRight;
+      }, 10000);
     }
 
-    const SPARKLE_GLYPHS = ["✦", "✧", "⋆", "♡", "❀", "·"];
-    const SPARKLE_COLORS = ["#ff6b9d", "#ffd166", "#34d399", "#c084fc", "#ffffff", "#fda4af"];
+    const SPARKLE_ICONS = ["✨", "💖", "🌸", "⭐", "🎀", "🐱"];
+    const TRAIL_COLORS = ["#ff7aa2", "#c084fc", "#34d399", "#fde047", "#ff9ec2"];
     let lastTrailTime = 0;
 
-    function spawnClickSparkles(x, y) {
-      const ring = document.createElement("div");
-      ring.className = "click-ring";
-      ring.style.transform = `translate3d(${x - 9}px, ${y - 9}px, 0) scale(0.3)`;
-      document.body.appendChild(ring);
-
-      ring.animate([
-        { transform: `translate3d(${x - 9}px, ${y - 9}px, 0) scale(0.3)`, opacity: 0.9 },
-        { transform: `translate3d(${x - 9}px, ${y - 9}px, 0) scale(2.2)`, opacity: 0 }
-      ], {
-        duration: 420,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "forwards"
-      }).onfinish = () => ring.remove();
-
-      const count = 12;
+    function spawnClickSparkles(x, y, count = 7) {
       for (let i = 0; i < count; i++) {
         const el = document.createElement("span");
         el.className = "click-sparkle";
-        el.textContent = SPARKLE_GLYPHS[i % SPARKLE_GLYPHS.length];
-        const color = SPARKLE_COLORS[i % SPARKLE_COLORS.length];
-        el.style.color = color;
-        el.style.fontSize = (13 + (i % 4) * 3) + "px";
-        el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(0.4)`;
+        el.textContent = SPARKLE_ICONS[(i + Math.floor(Math.random() * SPARKLE_ICONS.length)) % SPARKLE_ICONS.length];
+        el.style.fontSize = (13 + Math.floor(Math.random() * 6)) + "px";
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 24 + Math.random() * 34;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 10;
+        const rot = (Math.random() - 0.5) * 140;
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.4) rotate(0deg)`;
         document.body.appendChild(el);
 
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.3 - 0.15);
-        const dist = 34 + Math.random() * 44;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 14;
-        const spin = (Math.random() - 0.5) * 180;
-        const duration = 520 + Math.random() * 180;
-
         el.animate([
-          { transform: `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(0.4) rotate(0deg)`, opacity: 1 },
-          { transform: `translate3d(${x + dx}px, ${y + dy}px, 0) translate(-50%, -50%) scale(1.15) rotate(${spin}deg)`, opacity: 0 }
+          { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.4) rotate(0deg)`, opacity: 1 },
+          { transform: `translate3d(${(x + dx).toFixed(1)}px, ${(y + dy).toFixed(1)}px, 0) translate(-50%, -50%) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
         ], {
-          duration: duration,
+          duration: 520 + Math.random() * 140,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
           fill: "forwards"
         }).onfinish = () => el.remove();
       }
+    }
+
+    function spawnClickRing(x, y) {
+      const ring = document.createElement("span");
+      ring.className = "click-ring";
+      ring.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.35)`;
+      document.body.appendChild(ring);
+
+      ring.animate([
+        { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.35)`, opacity: 0.92 },
+        { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(2.1)`, opacity: 0 }
+      ], {
+        duration: 380,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "forwards"
+      }).onfinish = () => ring.remove();
     }
 
     function spawnDragTrail(x, y) {
@@ -4854,70 +5472,74 @@
 
       const dot = document.createElement("span");
       dot.className = "trail-dot";
-      const color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+      const color = TRAIL_COLORS[Math.floor(Math.random() * TRAIL_COLORS.length)];
       dot.style.background = color;
       dot.style.color = color;
-      dot.style.transform = `translate3d(${x - 3.5}px, ${y - 3.5}px, 0) scale(1)`;
+      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(1)`;
       document.body.appendChild(dot);
 
-      const driftX = (Math.random() - 0.5) * 16;
-      const driftY = -10 - Math.random() * 14;
-
       dot.animate([
-        { transform: `translate3d(${x - 3.5}px, ${y - 3.5}px, 0) scale(1.15)`, opacity: 0.95 },
-        { transform: `translate3d(${x + driftX - 3.5}px, ${y + driftY - 3.5}px, 0) scale(0.15)`, opacity: 0 }
+        { transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(1)`, opacity: 0.95 },
+        { transform: `translate3d(${x.toFixed(1)}px, ${(y - 12).toFixed(1)}px, 0) translate(-50%, -50%) scale(0.2)`, opacity: 0 }
       ], {
-        duration: 420,
+        duration: 360,
         easing: "ease-out",
         fill: "forwards"
       }).onfinish = () => dot.remove();
     }
 
-    document.addEventListener("pointerdown", (e) => {
-      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-      spawnClickSparkles(e.clientX, e.clientY);
-    }, { passive: true });
+    function initPointerSparkles() {
+      let isPointerDown = false;
 
-    document.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "mouse") {
-        if ((e.buttons & 1) === 1) {
-          spawnDragTrail(e.clientX, e.clientY);
-        }
-      } else {
+      document.addEventListener("pointerdown", (e) => {
+        isPointerDown = true;
+        spawnClickRing(e.clientX, e.clientY);
+        spawnClickSparkles(e.clientX, e.clientY, 7);
+        tryAutoplayOnFirstInteraction();
+      }, { passive: true });
+
+      document.addEventListener("pointermove", (e) => {
+        if (!isPointerDown) return;
         spawnDragTrail(e.clientX, e.clientY);
-      }
-    }, { passive: true });
+      }, { passive: true });
 
-    // ==========================================
-    // 9. เริ่มต้นระบบทั้งหมดทันที
-    // ==========================================
-    syncAutoTimeTheme();
-    updateStoreOpenStatus();
-    setInterval(syncAutoTimeTheme, 30000);
-    setInterval(updateStoreOpenStatus, 30000);
+      window.addEventListener("pointerup", () => { isPointerDown = false; }, { passive: true });
+      window.addEventListener("pointercancel", () => { isPointerDown = false; }, { passive: true });
+    }
 
-    initConcertLedBulbs();
-    requestAnimationFrame(tickConcertLedSmooth);
-
-    initAmbientStardust();
-    renderProductsOnce();
-    updateCartUI();
-
-    setTimeout(() => {
-      playPeriodicCatFairyCycle();
-      setInterval(playPeriodicCatFairyCycle, 10000);
-    }, 1600);
-
-    (function hideEntryLoaderFast() {
+    function dismissEntryLoader() {
       const loader = document.getElementById("entryLoader");
-      if (!loader) return;
+      if (!loader || loader.classList.contains("hide")) return;
+      loader.classList.add("hide");
       setTimeout(() => {
-        loader.classList.add("hide");
-        setTimeout(() => {
-          if (loader && loader.parentNode) loader.remove();
-        }, 200);
-      }, 1050);
-    })();
+        if (loader && loader.parentNode) loader.remove();
+      }, 150);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      syncAutoTimeTheme();
+      initBackgroundVideo();
+      updateStoreOpenStatus();
+      renderProductsOnce();
+      populateAddMoreSelect();
+      updateCartUI(false);
+      initPlaylist();
+      createAmbientBokeh();
+      initConcertLedSign();
+      initPointerSparkles();
+      initPeriodicCatFairyCycle();
+
+      setInterval(() => {
+        updateStoreOpenStatus();
+        syncAutoTimeTheme();
+      }, 30000);
+
+      setTimeout(dismissEntryLoader, 750);
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(dismissEntryLoader, 550);
+    });
   </script>
 </body>
 </html>
