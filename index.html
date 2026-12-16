@@ -49,6 +49,14 @@ button,input,select,[role=button],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.ratin
   pointer-events:none;
   overflow:hidden;
   contain:strict;
+  transition:opacity .22s ease;
+}
+.ambient-clouds-layer.gimmick-hidden{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+.ambient-clouds-layer.gimmick-hidden .fluffy-cloud-actor{
+  animation-play-state:paused!important;
 }
 .fluffy-cloud-actor{
   position:fixed;
@@ -90,6 +98,11 @@ button,input,select,[role=button],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.ratin
   pointer-events:none;
   overflow:hidden;
   contain:strict;
+  transition:opacity .22s ease;
+}
+.ambient-snow-layer.gimmick-hidden{
+  opacity:0!important;
+  visibility:hidden!important;
 }
 .snowflake-particle{
   position:fixed;
@@ -272,15 +285,30 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
   .cart-badge{min-width:18px;height:18px;font-size:.72rem;padding:0 4px}
 }
 
-/* Tiny Floating Total Orders Counter Badge + Magic Gimmick Pill */
+/* Tiny Floating Total Orders Counter Badge + Manual ON/OFF Gimmick Toggle Pill */
 .floating-order-stats-wrap{position:fixed;top:72px;right:12px;z-index:44;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto;will-change:transform;transform:translate3d(0,0,0)}
 .floating-order-stats-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,rgba(255,245,249,.95) 0%,rgba(230,252,245,.95) 100%);border:1.5px solid #ff8fb1;box-shadow:0 3px 10px rgba(255,122,162,.28),0 0 14px rgba(255,194,214,.55),0 0 0 1.5px rgba(255,255,255,.82);color:var(--text-main);font-size:.71rem;font-weight:800;line-height:1.15;cursor:pointer;white-space:nowrap;animation:orderBadgeFloat 3.2s ease-in-out infinite;transition:transform .14s ease,box-shadow .16s ease}
 [data-theme=dark] .floating-order-stats-pill{background:linear-gradient(135deg,rgba(48,27,42,.95) 0%,rgba(22,52,44,.95) 100%);border-color:#ff85ad;box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 12px rgba(255,133,173,.28)}
 .floating-order-stats-pill:active{transform:scale(.94)}
 .floating-order-stats-pill.is-counted{animation:orderCountCelebrate .48s cubic-bezier(.34,1.56,.64,1)}
-.floating-gimmick-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,rgba(245,208,254,.95) 0%,rgba(255,228,238,.95) 50%,rgba(186,230,253,.95) 100%);border:1.5px solid #d8b4fe;box-shadow:0 3px 12px rgba(192,132,252,.35),0 0 14px rgba(255,255,255,.85);color:#6b21a8;font-size:.69rem;font-weight:800;line-height:1.15;cursor:pointer;white-space:nowrap;animation:orderBadgeFloat 2.8s ease-in-out .6s infinite;transition:transform .14s ease}
-[data-theme=dark] .floating-gimmick-pill{background:linear-gradient(135deg,rgba(67,35,87,.95) 0%,rgba(49,29,71,.95) 100%);border-color:#e9d5ff;color:#f3e8ff;box-shadow:0 4px 14px rgba(192,132,252,.32)}
+
+.floating-gimmick-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,rgba(245,208,254,.96) 0%,rgba(255,228,238,.96) 50%,rgba(186,230,253,.96) 100%);border:1.5px solid #d8b4fe;box-shadow:0 3px 12px rgba(192,132,252,.38),0 0 14px rgba(255,255,255,.85);color:#6b21a8;font-size:.69rem;font-weight:800;line-height:1.15;cursor:pointer;white-space:nowrap;animation:orderBadgeFloat 2.8s ease-in-out .6s infinite;transition:transform .14s ease,background .18s ease,border-color .18s ease,opacity .18s ease}
+[data-theme=dark] .floating-gimmick-pill{background:linear-gradient(135deg,rgba(67,35,87,.96) 0%,rgba(49,29,71,.96) 100%);border-color:#e9d5ff;color:#f3e8ff;box-shadow:0 4px 14px rgba(192,132,252,.32)}
+.floating-gimmick-pill.is-off{
+  background:rgba(255,255,255,.88);
+  border:1.5px dashed var(--pink-border);
+  color:var(--text-muted);
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  opacity:.82;
+  animation:none;
+}
+[data-theme=dark] .floating-gimmick-pill.is-off{
+  background:rgba(36,21,32,.88);
+  border-color:rgba(255,133,173,.4);
+  color:#dfb9cc;
+}
 .floating-gimmick-pill:active{transform:scale(.92)}
+
 .order-stats-emoji{font-size:.82rem;line-height:1;display:inline-block}
 .order-stats-label{color:var(--pink-dark);font-weight:800;letter-spacing:.1px}
 .order-stats-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ff7aa2 0%,#34d399 100%);color:#fff;font-size:.7rem;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.22);box-shadow:0 1px 4px rgba(232,90,132,.3)}
@@ -294,17 +322,21 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 }
 
 /* =========================================================================
-   MINI 2x2 FLOATING APP ICON PROMO WIDGET (FLUFFY GLOWING BORDER)
+   MINI 2x2 FLOATING APP ICON PROMO WIDGET + MINIMIZE & CLOSE BUTTONS
    ========================================================================= */
 .mini-promo-2x2-dock{
   position:fixed;
   bottom:84px;
   left:16px;
   z-index:44;
-  width:136px;
-  height:136px;
+  width:138px;
+  height:142px;
   pointer-events:auto;
-  will-change:transform;
+  will-change:transform,opacity;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease;
+}
+.mini-promo-2x2-dock.is-hidden{
+  display:none!important;
 }
 .mini-promo-2x2-card{
   position:relative;
@@ -330,7 +362,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .mini-promo-2x2-card:hover{
   box-shadow:0 10px 26px rgba(232,90,132,.44),0 0 24px rgba(52,211,153,.42);
 }
-.mini-promo-2x2-card:active{transform:scale(.95)}
+.mini-promo-2x2-card:active{transform:scale(.96)}
 
 @keyframes miniPromoGentleBounce{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
@@ -344,24 +376,101 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
   align-items:center;
   justify-content:space-between;
   gap:4px;
-  padding:0 3px 3px;
+  padding:0 2px 3px;
   flex-shrink:0;
 }
 .mini-promo-ad-tag{
-  font-size:.58rem;
+  font-size:.57rem;
   font-weight:800;
   color:#fff;
   background:linear-gradient(90deg,#ff6b9d 0%,#c084fc 100%);
-  padding:1px 6px;
+  padding:1.5px 6px;
   border-radius:999px;
-  letter-spacing:.2px;
+  letter-spacing:.15px;
   line-height:1.25;
   white-space:nowrap;
 }
-.mini-promo-step-dots{display:inline-flex;align-items:center;gap:2.5px}
+.mini-promo-ctrl-btns{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+}
+.mini-promo-ctrl-btn{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:1.5px solid #fff;
+  font-size:.74rem;
+  font-weight:800;
+  line-height:1;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 2px 5px rgba(0,0,0,.18);
+  transition:transform .12s ease;
+}
+.mini-promo-ctrl-btn:active{transform:scale(.86)}
+.mini-promo-min-btn{
+  background:linear-gradient(180deg,#6ee7b7 0%,#10b981 100%);
+  color:#064e3b;
+}
+.mini-promo-del-btn{
+  background:linear-gradient(180deg,#ff9ec2 0%,#f43f5e 100%);
+  color:#fff;
+}
+
+.mini-promo-dots-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:2.5px 0 1px;
+  flex-shrink:0;
+}
 .mini-promo-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,122,162,.35);transition:transform .2s ease,background .2s ease}
 .mini-promo-dot.active{background:#ff5c93;transform:scale(1.3)}
 [data-theme=dark] .mini-promo-dot.active{background:#6ee7b7}
+
+/* Minimized Promo Pill (appears when user clicks − on the promo banner) */
+.mini-promo-minimized-pill{
+  position:fixed;
+  bottom:84px;
+  left:16px;
+  z-index:44;
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px 6px 12px;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,245,250,.96) 0%,rgba(232,253,245,.96) 100%);
+  border:2px solid #ff85ad;
+  box-shadow:0 6px 18px rgba(232,90,132,.3),0 0 14px rgba(255,158,194,.45);
+  color:var(--pink-dark);
+  font-size:.76rem;
+  font-weight:800;
+  animation:popIn .16s ease;
+}
+[data-theme=dark] .mini-promo-minimized-pill{
+  background:linear-gradient(135deg,rgba(54,30,47,.96) 0%,rgba(21,50,42,.96) 100%);
+  color:#ffb8d4;
+}
+.mini-promo-minimized-pill.show{display:inline-flex}
+.mini-promo-restore-trigger{
+  background:none;
+  border:none;
+  color:inherit;
+  font-size:.76rem;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.mini-promo-restore-trigger:active{transform:scale(.95)}
 
 .mini-promo-2x2-stage{position:relative;flex:1;width:100%;min-height:0;overflow:hidden}
 .mini-promo-2x2-grid{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;will-change:transform,opacity}
@@ -382,38 +491,39 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .mp2-cell{border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:2px;text-align:center}
 .mp2-cell-icon{background:linear-gradient(135deg,#ffe4ee 0%,#f3e8ff 100%);border:1.5px solid #fff;box-shadow:0 2px 6px rgba(255,122,162,.24)}
 [data-theme=dark] .mp2-cell-icon{background:linear-gradient(135deg,#4b253f 0%,#311d47 100%);border-color:rgba(255,166,201,.45)}
-.mp2-icon-box{width:38px;height:38px;border-radius:10px;overflow:hidden;animation:mp2IconPop 1.8s ease-in-out infinite alternate}
+.mp2-icon-box{width:36px;height:36px;border-radius:10px;overflow:hidden;animation:mp2IconPop 1.8s ease-in-out infinite alternate}
 .mp2-icon-box svg{width:100%;height:100%;display:block}
 @keyframes mp2IconPop{0%{transform:scale(.95) translateY(0)}100%{transform:scale(1.06) translateY(-2px)}}
 
 .mp2-cell-info{background:rgba(255,255,255,.84);border:1px solid rgba(255,194,214,.85);padding:2px 3px}
 [data-theme=dark] .mp2-cell-info{background:rgba(34,20,31,.82);border-color:rgba(255,133,173,.4)}
-.mp2-app-name{font-size:.6rem;font-weight:800;color:var(--pink-dark);line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mp2-app-price{font-size:.6rem;font-weight:800;color:#059669;margin-top:1px;white-space:nowrap}
+.mp2-app-name{font-size:.58rem;font-weight:800;color:var(--pink-dark);line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp2-app-price{font-size:.58rem;font-weight:800;color:#059669;margin-top:1px;white-space:nowrap}
 [data-theme=dark] .mp2-app-price{color:#6ee7b7}
 
 .mp2-cell-badge{background:linear-gradient(135deg,#d1fae5 0%,#ecfdf5 100%);border:1px solid rgba(52,211,153,.7);padding:2px 3px}
 [data-theme=dark] .mp2-cell-badge{background:linear-gradient(135deg,#163a30 0%,#1c4a3d 100%);border-color:rgba(110,231,183,.45)}
-.mp2-badge-txt{font-size:.57rem;font-weight:800;color:#065f46;line-height:1.15}
+.mp2-badge-txt{font-size:.55rem;font-weight:800;color:#065f46;line-height:1.15}
 [data-theme=dark] .mp2-badge-txt{color:#6ee7b7}
-.mp2-days-txt{font-size:.55rem;font-weight:700;color:var(--text-muted);margin-top:1px;white-space:nowrap}
+.mp2-days-txt{font-size:.53rem;font-weight:700;color:var(--text-muted);margin-top:1px;white-space:nowrap}
 
 .mp2-cell-next{background:linear-gradient(135deg,#ff8bb0 0%,#c084fc 100%);color:#fff;border:1px solid rgba(255,255,255,.75);gap:1px}
-.mp2-cta-txt{font-size:.6rem;font-weight:800;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.22)}
-.mp2-next-hint{display:inline-flex;align-items:center;gap:2px;font-size:.52rem;font-weight:700;background:rgba(255,255,255,.24);padding:1px 4px;border-radius:999px;white-space:nowrap}
+.mp2-cta-txt{font-size:.58rem;font-weight:800;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.mp2-next-hint{display:inline-flex;align-items:center;gap:2px;font-size:.51rem;font-weight:700;background:rgba(255,255,255,.24);padding:1px 4px;border-radius:999px;white-space:nowrap}
 .mp2-next-mini-icon{width:11px;height:11px;border-radius:3px;overflow:hidden;display:inline-block;flex-shrink:0}
 .mp2-next-mini-icon svg{width:100%;height:100%;display:block}
 
-.mini-promo-timer-track{width:100%;height:3px;margin-top:3px;border-radius:999px;background:rgba(255,194,214,.45);overflow:hidden;flex-shrink:0}
+.mini-promo-timer-track{width:100%;height:3px;margin-top:2px;border-radius:999px;background:rgba(255,194,214,.45);overflow:hidden;flex-shrink:0}
 .mini-promo-timer-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff6b9d,#34d399)}
 .mini-promo-timer-fill.is-running{animation:promoTimer6s linear 6s forwards}
 @keyframes promoTimer6s{0%{width:0%}100%{width:100%}}
 
 @media(max-width:480px){
-  .mini-promo-2x2-dock{bottom:82px;left:12px;width:124px;height:124px}
-  .mp2-icon-box{width:34px;height:34px}
-  .mp2-app-name{font-size:.56rem}
-  .mp2-app-price{font-size:.56rem}
+  .mini-promo-2x2-dock{bottom:82px;left:12px;width:126px;height:130px}
+  .mini-promo-minimized-pill{bottom:82px;left:12px;padding:5px 9px 5px 11px;font-size:.72rem}
+  .mp2-icon-box{width:32px;height:32px}
+  .mp2-app-name{font-size:.55rem}
+  .mp2-app-price{font-size:.55rem}
 }
 
 /* =========================================================================
@@ -569,7 +679,6 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 .product-card.nudge-gentle{animation:gentleCardPulse .26s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes gentleCardPulse{0%{transform:scale(1)}45%{transform:scale(1.018)}100%{transform:scale(1)}}
 
-/* Clean Inner Card Window with Soft Inner Glow */
 .product-card-surface{
   position:relative;
   z-index:3;
@@ -605,7 +714,7 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 .card-mascot-interactive:hover{transform:scale(1.14) rotate(-5deg)}
 .card-mascot-interactive:active{transform:scale(.92)}
 
-/* STYLE 1 (DEFAULT): CLASSIC FULL PASTEL CAT FRAME (FLUFFY & UNCLIPPED) */
+/* STYLE 1 (DEFAULT): CLASSIC FULL PASTEL CAT FRAME */
 .product-card[data-frame="classic_pastel"]{
   background:linear-gradient(135deg,rgba(255,214,232,.97) 0%,rgba(255,255,255,.98) 50%,rgba(209,250,229,.97) 100%);
   border:2.5px solid #ff85ad;
@@ -629,7 +738,7 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 .card-cloud-mascot{position:absolute;bottom:-15px;right:-4px;width:54px;height:45px;z-index:6;overflow:visible;filter:drop-shadow(0 3px 8px rgba(178,235,242,.65))}
 .card-corner-paw-bl{position:absolute;bottom:-11px;left:12px;width:28px;height:24px;z-index:6;overflow:visible}
 
-/* STYLE 2: FULL SEAMLESS RAINBOW PASTEL CAT FRAME (FLUFFY HALO) */
+/* STYLE 2: FULL SEAMLESS RAINBOW PASTEL CAT FRAME */
 .product-card[data-frame="rainbow_glow"]{
   background:linear-gradient(135deg,#ffb3d1 0%,#fde68a 26%,#a7f3d0 52%,#bae6fd 78%,#e9d5ff 100%);
   border:2.5px solid #ff9ec2;
@@ -658,7 +767,7 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
   width:100%;height:100%;display:block;overflow:visible;
 }
 
-/* STYLE 3: FULL CRYSTAL RIBBON CAT FRAME (FLUFFY HALO) */
+/* STYLE 3: FULL CRYSTAL RIBBON CAT FRAME */
 .product-card[data-frame="crystal_ribbon"]{
   background:linear-gradient(135deg,#f5d0fe 0%,#ffe4ee 50%,#bae6fd 100%);
   border:2.5px solid #d8b4fe;
@@ -1066,7 +1175,7 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
       <path d="M52 38 Q68 28 84 34" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
     </symbol>
 
-    <!-- SLEEK RAINBOW & CRYSTAL ORNAMENTS (FULL & UNCLIPPED) -->
+    <!-- SLEEK RAINBOW & CRYSTAL ORNAMENTS -->
     <symbol id="symRcTopCrown" viewBox="0 0 176 42">
       <path d="M38 35 A50 26 0 0 1 138 35" fill="none" stroke="#ff9ec2" stroke-width="8" stroke-linecap="round"/>
       <path d="M41 35 A47 23 0 0 1 135 35" fill="none" stroke="#fde68a" stroke-width="5.2" stroke-linecap="round"/>
@@ -1228,26 +1337,39 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
     <span class="order-stats-label">ຍອດສັ່ງ</span>
     <span class="order-stats-count" id="totalOrdersCount">0</span>
   </button>
-  <button type="button" class="floating-gimmick-pill" id="floatingGimmickBtn" onclick="triggerStarShowerGimmick(event)" aria-label="ກິມມິກປ່ອຍດາວວິບວັບ">
+  <button type="button" class="floating-gimmick-pill is-on" id="floatingGimmickBtn" onclick="toggleGimmickMode(event)" aria-pressed="true" aria-label="ປຸ່ມເປີດ-ປິດກິມມິກ">
     <span aria-hidden="true">✨</span>
-    <span>ກິມມິກ</span>
+    <span>ກິມມິກ: ເປີດ</span>
   </button>
 </div>
 
-<!-- Mini 2x2 Floating App Promo Widget (Bounces gently & slides left every 6 seconds) -->
+<!-- Mini 2x2 Floating App Promo Widget (with Minimize & Delete/Close buttons) -->
 <div class="mini-promo-2x2-dock" id="miniPromo2x2Dock" aria-label="ປ້າຍໂຄສະນາແອັບ VIP 2x2">
   <div class="mini-promo-2x2-card" id="miniPromo2x2Card" role="button" tabindex="0" onclick="handleMiniPromo2x2Click()" onkeydown="if(event.key==='Enter'||event.key===' ')handleMiniPromo2x2Click()" title="ແຕະເພື່ອເບິ່ງແອັບ VIP ນີ້">
     <div class="mini-promo-top-strip">
-      <span class="mini-promo-ad-tag">✨ ໂຄສະນາ VIP</span>
-      <span class="mini-promo-step-dots" id="miniPromoDots"></span>
+      <span class="mini-promo-ad-tag">✨ ໂຄສະນາ</span>
+      <div class="mini-promo-ctrl-btns">
+        <button type="button" class="mini-promo-ctrl-btn mini-promo-min-btn" onclick="minimizePromo2x2(event)" onpointerdown="event.stopPropagation()" title="ຫຍໍ້ໜ້າປ້າຍໂຄສະນາ" aria-label="ຫຍໍ້ໜ້າປ້າຍໂຄສະນາ">−</button>
+        <button type="button" class="mini-promo-ctrl-btn mini-promo-del-btn" onclick="closePromo2x2(event)" onpointerdown="event.stopPropagation()" title="ລົບ/ປິດປ້າຍໂຄສະນາ" aria-label="ລົບ/ປິດປ້າຍໂຄສະນາ">✕</button>
+      </div>
     </div>
     <div class="mini-promo-2x2-stage" id="miniPromo2x2Stage">
       <div class="mini-promo-2x2-grid" id="miniPromo2x2Grid"></div>
     </div>
+    <div class="mini-promo-dots-row" id="miniPromoDots" aria-hidden="true"></div>
     <div class="mini-promo-timer-track" aria-hidden="true">
       <div class="mini-promo-timer-fill" id="miniPromoTimerFill"></div>
     </div>
   </div>
+</div>
+
+<!-- Minimized Promo Pill (shown when user clicks − on the promo banner) -->
+<div class="mini-promo-minimized-pill" id="miniPromoMinimizedPill" role="region" aria-label="ປ້າຍໂຄສະນາທີ່ຫຍໍ້ຢູ່">
+  <button type="button" class="mini-promo-restore-trigger" onclick="restorePromo2x2(event)" title="ແຕະເພື່ອຂະຫຍາຍປ້າຍໂຄສະນາ">
+    <span>✨ ໂຄສະນາ VIP</span>
+    <span>🔼</span>
+  </button>
+  <button type="button" class="mini-promo-ctrl-btn mini-promo-del-btn" onclick="closePromo2x2(event)" title="ລົບ/ປິດປ້າຍໂຄສະນາ" aria-label="ລົບ/ປິດປ້າຍໂຄສະນາ">✕</button>
 </div>
 
 <main>
@@ -1546,7 +1668,6 @@ let gcIntervalId=null;
 
 function runAutoGarbageCleanup(reason="periodic"){
   try{
-    // 1. Sweep any orphaned or lingering transient animation DOM nodes
     const transientSelectors=".flying-cart-bubble,.top-cart-fire-glow,.star-burst-ring,.gimmick-pop-badge";
     document.querySelectorAll(transientSelectors).forEach(el=>{
       const born=Number(el.dataset.born||0);
@@ -1555,7 +1676,6 @@ function runAutoGarbageCleanup(reason="periodic"){
       }
     });
 
-    // 2. Reclaim any stuck/out-of-bounds particles in sparkle & ring pools
     if(Array.isArray(sparklePool)){
       sparklePool.forEach(sp=>{
         if(sp&&sp.style.visibility==="visible"&&reason==="hidden"){
@@ -1575,7 +1695,6 @@ function runAutoGarbageCleanup(reason="periodic"){
       });
     }
 
-    // 3. Sanitize localStorage entries to prevent corrupted state bloat
     const validKeys=new Set([
       "pmellow_theme_manual",
       "pmellow_shop_ratings_v1",
@@ -1589,7 +1708,6 @@ function runAutoGarbageCleanup(reason="periodic"){
       }
     }
 
-    // 4. Trim empty/invalid entries from cart if any
     if(Array.isArray(cart)){
       const cleaned=cart.filter(item=>item&&typeof item==="object"&&item.qty>0&&item.price>=0);
       if(cleaned.length!==cart.length){
@@ -1716,7 +1834,6 @@ function initFluffyCloudsLayer(){
 
 /* =========================================================================
    CONTINUOUS RANDOM TWINKLING SNOWFLAKES & STARDUST ENGINE
-   (ລະອອງຫິມະ & ສະເກັດດາວສະໂນເຟກຄ່ອຍຕົກລົງມາລະຍິບລະຍັບແບບແຣນດອມຕະຫຼອດເວລາ)
    ========================================================================= */
 const SNOW_POOL_SIZE=window.innerWidth<600?30:42;
 const snowParticles=[];
@@ -1724,14 +1841,11 @@ let snowRafId=null,lastSnowTs=0;
 
 function makeSnowParticleSvg(kind,color){
   if(kind===0){
-    // Detailed 6-point Snowflake Crystal
     return `<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="${color}" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.3" y1="7" x2="20.7" y2="17"/><line x1="20.7" y1="7" x2="3.3" y2="17"/><polyline points="9.5,4.5 12,7 14.5,4.5" fill="none"/><polyline points="9.5,19.5 12,17 14.5,19.5" fill="none"/><polyline points="4.8,9.8 7.8,9.5 6.8,6.6" fill="none"/><polyline points="17.2,17.4 16.2,14.5 19.2,14.2" fill="none"/><polyline points="17.2,6.6 16.2,9.5 19.2,9.8" fill="none"/><polyline points="4.8,14.2 7.8,14.5 6.8,17.4" fill="none"/></g><circle cx="12" cy="12" r="2" fill="#ffffff"/></svg>`;
   }
   if(kind===1){
-    // 4-point Twinkling Stardust Sparkle
     return `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0.5L11.2 6.8L17.5 9L11.2 11.2L9 17.5L6.8 11.2L0.5 9L6.8 6.8Z" fill="${color}"/><circle cx="9" cy="9" r="2.1" fill="#ffffff"/></svg>`;
   }
-  // Luminous Snow Orb
   return `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="${color}" opacity="0.45"/><circle cx="8" cy="8" r="3.4" fill="#ffffff"/></svg>`;
 }
 
@@ -1740,7 +1854,7 @@ function resetSnowParticle(p,initialSpread=false){
   const vh=window.innerHeight||844;
   p.x=Math.random()*vw;
   p.y=initialSpread?(Math.random()*(vh+40)-20):(-18-Math.random()*36);
-  p.vy=18+Math.random()*32; // gentle falling speed px/sec
+  p.vy=18+Math.random()*32;
   p.swayAmp=10+Math.random()*24;
   p.swayFreq=0.7+Math.random()*1.4;
   p.phase=Math.random()*Math.PI*2;
@@ -1763,15 +1877,15 @@ function initContinuousSnowAndStardust(){
   for(let i=0;i<SNOW_POOL_SIZE;i++){
     const el=document.createElement("div");
     el.className="snowflake-particle";
-    const kind=i%3; // 0: snowflake crystal, 1: 4-pt stardust, 2: luminous snow orb
+    const kind=i%3;
     const color=palette[i%palette.length];
-    const baseSize=kind===0?(12+Math.random()*7):(kind===1?(10+Math.random()*6):(7+Math.random()*5));
-    el.style.width=baseSize.toFixed(1)+"px";
-    el.style.height=baseSize.toFixed(1)+"px";
+    const sz=kind===0?15:(kind===1?13:9);
+    el.style.width=sz+"px";
+    el.style.height=sz+"px";
     el.innerHTML=makeSnowParticleSvg(kind,color);
     frag.appendChild(el);
 
-    const p={el,x:0,y:0,vy:25,swayAmp:14,swayFreq:1,phase:0,rot:0,vRot:20,twinklePhase:0,twinkleSpeed:3,baseScale:1,maxOpacity:.85};
+    const p={el,x:0,y:0,vy:25,swayAmp:16,swayFreq:1,phase:0,rot:0,vRot:20,twinklePhase:0,twinkleSpeed:3,baseScale:1,maxOpacity:0.85};
     resetSnowParticle(p,true);
     snowParticles.push(p);
   }
@@ -1779,8 +1893,8 @@ function initContinuousSnowAndStardust(){
   startSnowLoop();
 }
 
-function stepSnowAndStardust(now){
-  if(document.hidden){
+function tickSnowLoop(now){
+  if(document.hidden||!isGimmickEnabled){
     snowRafId=null;
     return;
   }
@@ -1795,550 +1909,785 @@ function stepSnowAndStardust(now){
   for(let i=0;i<snowParticles.length;i++){
     const p=snowParticles[i];
     p.y+=p.vy*dt;
-    p.rot=(p.rot+p.vRot*dt)%360;
+    p.rot+=p.vRot*dt;
     const curX=p.x+Math.sin(tSec*p.swayFreq+p.phase)*p.swayAmp;
+    const twinkle=0.35+0.65*(0.5+0.5*Math.sin(tSec*p.twinkleSpeed+p.twinklePhase));
+    const op=(p.maxOpacity*twinkle).toFixed(3);
+    const sc=(p.baseScale*(0.86+0.24*twinkle)).toFixed(3);
 
-    // Shimmering twinkle ("ລະຍິບລະຍັບ")
-    const twinkle=0.45+0.55*(0.5+0.5*Math.sin(tSec*p.twinkleSpeed+p.twinklePhase));
-    const op=p.maxOpacity*twinkle;
-    const sc=p.baseScale*(0.84+0.26*twinkle);
+    p.el.style.transform=`translate3d(${curX.toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${p.rot.toFixed(1)}deg) scale(${sc})`;
+    p.el.style.opacity=op;
 
-    p.el.style.transform=`translate3d(${curX.toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${p.rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-    p.el.style.opacity=op.toFixed(3);
-
-    if(p.y>vh+26||curX<-60||curX>vw+60){
+    if(p.y>vh+24||curX<-45||curX>vw+45){
       resetSnowParticle(p,false);
     }
   }
-  snowRafId=requestAnimationFrame(stepSnowAndStardust);
+  snowRafId=requestAnimationFrame(tickSnowLoop);
 }
 
 function startSnowLoop(){
-  if(!snowRafId&&!document.hidden){
-    lastSnowTs=performance.now();
-    snowRafId=requestAnimationFrame(stepSnowAndStardust);
+  if(!snowRafId&&!document.hidden&&isGimmickEnabled){
+    lastSnowTs=0;
+    snowRafId=requestAnimationFrame(tickSnowLoop);
   }
 }
 
 /* =========================================================================
-   EXTRA INTERACTIVE GIMMICKS (ກິມມິກໜ້າຮັກ & ປ່ອຍຝົນດາວ)
+   GIMMICK ON/OFF TOGGLE & INTERACTIONS (Auto-ON on load, Manual ON/OFF toggle)
    ========================================================================= */
+let isGimmickEnabled=true;
+
+function updateGimmickButtonUI(){
+  const btn=$("floatingGimmickBtn");
+  if(!btn)return;
+  btn.classList.toggle("is-on",isGimmickEnabled);
+  btn.classList.toggle("is-off",!isGimmickEnabled);
+  btn.setAttribute("aria-pressed",isGimmickEnabled?"true":"false");
+  btn.innerHTML=isGimmickEnabled
+    ?'<span aria-hidden="true">✨</span><span>ກິມມິກ: ເປີດ</span>'
+    :'<span aria-hidden="true">💤</span><span>ກິມມິກ: ປິດ</span>';
+}
+
+function toggleGimmickMode(e){
+  if(e)e.stopPropagation();
+  playClickSound();
+  isGimmickEnabled=!isGimmickEnabled;
+  updateGimmickButtonUI();
+
+  const cloudsLayer=$("ambientCloudsLayer");
+  const snowLayer=$("ambientSnowLayer");
+
+  if(isGimmickEnabled){
+    if(cloudsLayer)cloudsLayer.classList.remove("gimmick-hidden");
+    if(snowLayer)snowLayer.classList.remove("gimmick-hidden");
+    startSnowLoop();
+    triggerStarShowerGimmick(e,true);
+    showToast("✨ ເປີດກິມມິກແລ້ວ! ປ່ອຍດາວວິບວັບ & ນາງຟ້າແມວ 🎀🐱");
+  }else{
+    if(cloudsLayer)cloudsLayer.classList.add("gimmick-hidden");
+    if(snowLayer)snowLayer.classList.add("gimmick-hidden");
+    if(snowRafId){cancelAnimationFrame(snowRafId);snowRafId=null;}
+    stopAndHideCatFairy();
+    runAutoGarbageCleanup("hidden");
+    showToast("💤 ປິດກິມມິກແລ້ວ (ກົດປຸ່ມກິມມິກອີກຄັ້ງເພື່ອເປີດ)");
+  }
+}
+
+function spawnGimmickPopBadge(x,y,text){
+  if(document.hidden||!isGimmickEnabled)return;
+  const el=document.createElement("div");
+  el.className="gimmick-pop-badge";
+  el.dataset.born=String(performance.now());
+  el.textContent=text;
+  const safeX=Math.max(70,Math.min((window.innerWidth||390)-70,x));
+  const safeY=Math.max(60,Math.min((window.innerHeight||844)-60,y));
+  el.style.left=safeX+"px";
+  el.style.top=safeY+"px";
+  document.body.appendChild(el);
+  if(el.animate){
+    const a=el.animate([
+      {transform:"translate3d(-50%,0,0) scale(.65)",opacity:0},
+      {transform:"translate3d(-50%,-18px,0) scale(1.06)",opacity:1,offset:0.25},
+      {transform:"translate3d(-50%,-44px,0) scale(.96)",opacity:0}
+    ],{duration:950,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"});
+    a.onfinish=()=>el.remove();
+  }else{
+    setTimeout(()=>el.remove(),950);
+  }
+}
+
 function popMascotBubble(targetEl,text){
   playClickSound();
+  if(!isGimmickEnabled){
+    showToast("💤 ໂໝດກິມມິກປິດຢູ່ (ກົດປຸ່ມກິມມິກເພື່ອເປີດ ✨)");
+    return;
+  }
   if(!targetEl)return;
   const rect=targetEl.getBoundingClientRect();
   const cx=rect.left+rect.width/2;
   const cy=rect.top;
   spawnClickSparkles(cx,cy+8);
-
-  const badge=document.createElement("div");
-  badge.className="gimmick-pop-badge";
-  badge.dataset.born=String(performance.now());
-  badge.textContent=text||"ເມີ້ຍວ~ 💖";
-  document.body.appendChild(badge);
-
-  const bw=badge.offsetWidth||110;
-  const startX=Math.max(10,Math.min(window.innerWidth-bw-10,cx-bw/2));
-  const startY=Math.max(54,cy-14);
-  badge.style.transform=`translate3d(${startX}px,${startY}px,0) scale(0.7)`;
-
-  const anim=badge.animate([
-    {transform:`translate3d(${startX}px,${startY}px,0) scale(0.7)`,opacity:0},
-    {transform:`translate3d(${startX}px,${startY-18}px,0) scale(1.06)`,opacity:1,offset:0.25},
-    {transform:`translate3d(${startX}px,${startY-38}px,0) scale(1)`,opacity:0}
-  ],{duration:950,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"});
-  anim.onfinish=()=>badge.remove();
+  spawnGimmickPopBadge(cx,cy,text);
 }
+
+const brandGimmickQuotes=[
+  "✨ Pmellow.apps 🎀🐱",
+  "💖 ແອັບ VIP ພ້ອມສົ່ງ!",
+  "🌸 ເມີ້ຍວ~ ຂອບໃຈທີ່ແຕະ!",
+  "⭐ ຄຸນນະພາບເຕັມ 100%",
+  "🧚‍♀️ ນາງຟ້າແມວມາແລ້ວ!"
+];
+let brandQuoteIdx=0;
 
 function handleBrandLogoGimmick(e){
   if(e)e.stopPropagation();
   playClickSound();
-  const logo=$("brandAvatar");
-  if(logo){
-    const r=logo.getBoundingClientRect();
-    spawnClickSparkles(r.left+r.width/2,r.top+r.height/2);
-    popMascotBubble(logo,"ນາງຟ້າແມວມາແລ້ວ! 🧚‍♀️🐱✨");
+  if(!isGimmickEnabled){
+    showToast("💤 ໂໝດກິມມິກປິດຢູ່ (ກົດປຸ່ມກິມມິກເພື່ອເປີດ ✨)");
+    return;
   }
-  triggerCatFairyNow();
+  const rect=(e&&e.currentTarget)?e.currentTarget.getBoundingClientRect():{left:60,top:30,width:44,height:44};
+  const cx=rect.left+rect.width/2;
+  const cy=rect.top+rect.height/2;
+  spawnClickSparkles(cx,cy);
+  const q=brandGimmickQuotes[brandQuoteIdx%brandGimmickQuotes.length];
+  brandQuoteIdx++;
+  spawnGimmickPopBadge(cx+36,cy+18,q);
+  if(!isCatFairyFlying)triggerCatFairyNow();
 }
 
-function triggerStarShowerGimmick(e){
+function triggerStarShowerGimmick(e,silentToast=false){
   if(e)e.stopPropagation();
-  playClickSound();
+  if(!silentToast)playClickSound();
+  if(!isGimmickEnabled)return;
   const vw=window.innerWidth||390;
   const vh=window.innerHeight||844;
-  // Trigger 6 sparkling bursts across the viewport + summon Cat-Fairy
-  for(let i=0;i<6;i++){
+  for(let i=0;i<5;i++){
     setTimeout(()=>{
-      const rx=vw*(0.15+Math.random()*0.7);
-      const ry=vh*(0.16+Math.random()*0.55);
-      spawnClickSparkles(rx,ry);
+      if(!document.hidden&&isGimmickEnabled){
+        spawnClickSparkles(vw*(0.2+Math.random()*0.6),vh*(0.2+Math.random()*0.55));
+      }
     },i*90);
   }
-  triggerCatFairyNow();
-  showToast("✨ ປ່ອຍລະອອງດາວເວດມົນ & ນາງຟ້າແມວວິບວັບ 🎀🐱");
-}
-
-function attachCardInteractiveTilt(){
-  document.querySelectorAll(".product-card").forEach(card=>{
-    card.addEventListener("pointermove",e=>{
-      if(e.pointerType!=="mouse")return;
-      const r=card.getBoundingClientRect();
-      const nx=(e.clientX-r.left)/r.width-0.5;
-      const ny=(e.clientY-r.top)/r.height-0.5;
-      card.style.transform=`perspective(760px) rotateY(${(nx*5).toFixed(2)}deg) rotateX(${(-ny*5).toFixed(2)}deg) translate3d(0,-3px,0)`;
-    },{passive:true});
-    card.addEventListener("pointerleave",()=>{
-      card.style.transform="";
-    },{passive:true});
-  });
+  if(!isCatFairyFlying){
+    triggerCatFairyNow();
+  }
+  if(!silentToast){
+    showToast("✨ ປ່ອຍດາວວິບວັບ & ນາງຟ້າແມວນ້ອຍແລ້ວ 🎀🐱");
+  }
 }
 
 /* =========================================================================
-   ULTRA-SMOOTH 90-120fps CAT + FAIRY FLYBY ENGINE
+   5-STAR SHOP CREDIT RATING SYSTEM (1 ORDER = 1 VOTE CREDIT)
    ========================================================================= */
-let catFairyTimerId=null,catFairyAnimRafId=null,isCatFairyFlying=false,catFairyActorEl=null;
-const CF_TRAIL_POOL_SIZE=14;
-const cfTrailPool=[];
-const cfActiveTrail=[];
-let cfTrailIdx=0;
+const RATING_STORAGE_KEY="pmellow_shop_ratings_v1";
+const ORDERS_COUNT_STORAGE_KEY="pmellow_total_orders_count_v1";
+let shopRatingState={totalStars:0,voterCount:0,credits:0};
+let totalOrdersCount=0;
+let isRatingAnimating=false;
 
-function ensureCatFairyActor(){
-  if(catFairyActorEl)return catFairyActorEl;
-  const layer=$("periodicCatFairyLayer");
-  if(!layer)return null;
-
-  const trailFrag=document.createDocumentFragment();
-  const colors=["#ff85ad","#fde047","#6ee7b7","#e9d5ff","#ffffff"];
-  for(let i=0;i<CF_TRAIL_POOL_SIZE;i++){
-    const sp=document.createElement("div");
-    sp.className="cf-pool-spark";
-    const col=colors[i%colors.length];
-    sp.innerHTML=`<svg viewBox="0 0 16 16"><path d="M8 0.5L9.8 6.2L15.5 8L9.8 9.8L8 15.5L6.2 9.8L0.5 8L6.2 6.2Z" fill="${col}"/></svg>`;
-    trailFrag.appendChild(sp);
-    cfTrailPool.push(sp);
-  }
-  layer.appendChild(trailFrag);
-
-  const actor=document.createElement("div");
-  actor.className="cat-fairy-actor";
-  actor.innerHTML=`
-    <svg viewBox="0 0 210 142" width="210" height="142" aria-hidden="true">
-      <defs>
-        <linearGradient id="cfWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-          <stop offset="50%" stop-color="#ffe4f0" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
-        </linearGradient>
-        <linearGradient id="cfFairyDress" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff9ec2"/>
-          <stop offset="100%" stop-color="#c084fc"/>
-        </linearGradient>
-      </defs>
-
-      <g class="cf-wings-flutter">
-        <path d="M71 62 C36 22 10 34 26 62 C12 76 34 94 68 74 Z" fill="url(#cfWingGrad)" stroke="#ff85ad" stroke-width="1.8"/>
-        <path d="M77 60 C56 14 34 22 46 56 Z" fill="url(#cfWingGrad)" stroke="#c084fc" stroke-width="1.5"/>
-      </g>
-
-      <path d="M44 82 Q24 68 30 56 Q36 48 42 58 Q46 66 52 76" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M44 82 Q24 68 30 56 Q36 48 42 58 Q46 66 52 76" fill="none" stroke="#ff85ad" stroke-width="2" stroke-linecap="round"/>
-
-      <ellipse cx="82" cy="82" rx="31" ry="23" fill="#ffffff" stroke="#ff7aa2" stroke-width="2.3"/>
-      <ellipse cx="86" cy="86" rx="18" ry="12" fill="#fff0f6"/>
-
-      <path d="M62 98 Q54 112 63 114 Q70 115 73 101" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
-      <path d="M98 98 Q108 112 116 108 Q121 103 109 93" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
-      <path d="M107 79 Q124 74 126 82 Q127 89 109 88" fill="#ffffff" stroke="#ff7aa2" stroke-width="2"/>
-
-      <g transform="translate(105,54)">
-        <path d="M-24 6 L-27 -16 L-10 -6 Q0 -9 10 -6 L27 -16 L24 6 Q30 15 26 25 C20 35 -20 35 -26 25 Q-30 15 -24 6 Z" fill="#ffffff" stroke="#ff6b9d" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M-21 2 L-22 -10 L-12 -4 Z M21 2 L22 -10 L12 -4 Z" fill="#ffb8d2"/>
-        <ellipse cx="-10" cy="11" rx="3.4" ry="4.4" fill="#4a3540"/>
-        <ellipse cx="10" cy="11" rx="3.4" ry="4.4" fill="#4a3540"/>
-        <circle cx="-11" cy="9.4" r="1.4" fill="#ffffff"/>
-        <circle cx="9" cy="9.4" r="1.4" fill="#ffffff"/>
-        <ellipse cx="-17" cy="17" rx="4.8" ry="2.5" fill="#ff9ec2" opacity="0.88"/>
-        <ellipse cx="17" cy="17" rx="4.8" ry="2.5" fill="#ff9ec2" opacity="0.88"/>
-        <path d="M-2.2 16.5 Q0 14.5 2.2 16.5 Q0 19.2 -2.2 16.5 Z" fill="#ff5c93"/>
-        <path d="M-5.5 20 Q-2.7 23 0 20 Q2.7 23 5.5 20" fill="none" stroke="#4a3540" stroke-width="2" stroke-linecap="round"/>
-        <g transform="translate(18,-10) rotate(22)">
-          <path d="M0 0 L-8 -4.5 Q-10.5 0 -8 4.5 Z M0 0 L8 -4.5 Q10.5 0 8 4.5 Z" fill="#ff5c93"/>
-          <circle r="2.8" fill="#ffe0ec" stroke="#ff5c93" stroke-width="1.3"/>
-        </g>
-      </g>
-
-      <g transform="translate(138,20)">
-        <g class="cf-fairy-mini-wings">
-          <path d="M17 22 C4 8 0 18 11 26 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
-          <path d="M23 22 C36 8 40 18 29 26 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
-        </g>
-        <path d="M20 23 L12 39 L28 39 Z" fill="url(#cfFairyDress)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
-        <circle cx="20" cy="14" r="7.5" fill="#fff5f7" stroke="#ff7aa2" stroke-width="1.4"/>
-        <path d="M12.5 13 Q20 4 27.5 13 Q25 8 20 8 Q15 8 12.5 13 Z" fill="#fde047"/>
-        <circle cx="17.5" cy="14.5" r="1.2" fill="#4a3540"/>
-        <circle cx="22.5" cy="14.5" r="1.2" fill="#4a3540"/>
-        <circle cx="15.2" cy="16.5" r="1.4" fill="#ff9ec2"/>
-        <circle cx="24.8" cy="16.5" r="1.4" fill="#ff9ec2"/>
-        <line x1="27" y1="28" x2="43" y2="17" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-        <polygon points="45,11 46.8,15.2 51.4,15.6 47.9,18.6 49,23 45,20.6 41,23 42.1,18.6 38.6,15.6 43.2,15.2" fill="#fde047" stroke="#ff85ad" stroke-width="1"/>
-      </g>
-    </svg>
-  `;
-  layer.appendChild(actor);
-  catFairyActorEl=actor;
-  return actor;
+function loadShopRatingState(){
+  try{
+    const raw=localStorage.getItem(RATING_STORAGE_KEY);
+    if(raw){
+      const p=JSON.parse(raw);
+      if(p&&typeof p==="object"){
+        shopRatingState.totalStars=Math.max(0,Number(p.totalStars)||0);
+        shopRatingState.voterCount=Math.max(0,Math.floor(Number(p.voterCount)||0));
+        shopRatingState.credits=Math.max(0,Math.floor(Number(p.credits)||0));
+      }
+    }
+  }catch(e){}
+  try{
+    const rawOrders=localStorage.getItem(ORDERS_COUNT_STORAGE_KEY);
+    if(rawOrders!==null){
+      totalOrdersCount=Math.max(0,Math.floor(Number(rawOrders)||0));
+    }
+  }catch(e){}
+  renderTotalOrdersBadge();
+  renderShopRatingUI();
 }
 
-function spawnPooledWandSpark(x,y){
-  if(!cfTrailPool.length)return;
-  const sp=cfTrailPool[cfTrailIdx];
-  cfTrailIdx=(cfTrailIdx+1)%CF_TRAIL_POOL_SIZE;
-  const sx=x+(Math.random()-0.5)*14;
-  const sy=y+(Math.random()-0.5)*14;
-  sp.style.visibility="visible";
-  sp.style.opacity="1";
-  sp.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) scale(1) rotate(0deg)`;
-  cfActiveTrail.push({
-    el:sp,
-    x:sx,
-    y:sy,
-    vx:(Math.random()-0.5)*22,
-    vy:16+Math.random()*22,
-    rot:(Math.random()-0.5)*200,
-    born:performance.now(),
-    life:620
+function saveShopRatingState(){
+  try{localStorage.setItem(RATING_STORAGE_KEY,JSON.stringify(shopRatingState))}catch(e){}
+}
+
+function saveTotalOrdersCount(){
+  try{localStorage.setItem(ORDERS_COUNT_STORAGE_KEY,String(totalOrdersCount))}catch(e){}
+}
+
+function renderTotalOrdersBadge(animatePop=false){
+  const countEl=$("totalOrdersCount");
+  const pillEl=$("floatingOrderStatsBtn");
+  if(countEl)countEl.textContent=totalOrdersCount.toLocaleString("en-US");
+  if(pillEl&&animatePop){
+    pillEl.classList.remove("is-counted");
+    void pillEl.offsetWidth;
+    pillEl.classList.add("is-counted");
+  }
+}
+
+function incrementTotalOrdersCount(){
+  totalOrdersCount+=1;
+  saveTotalOrdersCount();
+  renderTotalOrdersBadge(true);
+}
+
+function showTotalOrdersToast(e){
+  if(e)e.stopPropagation();
+  playClickSound();
+  showToast(`🧾 ຍອດສັ່ງຊື້ສະສົມທັງໝົດ: ${totalOrdersCount.toLocaleString("en-US")} ອໍເດີ 💖`);
+}
+
+function grantOrderRatingCredit(){
+  shopRatingState.credits=(shopRatingState.credits||0)+1;
+  saveShopRatingState();
+  renderShopRatingUI();
+}
+
+function renderShopRatingUI(){
+  const avgEl=$("ratingAvgScore");
+  const parenEl=$("ratingVoterParen");
+  const creditEl=$("ratingCreditPill");
+  const starBtns=document.querySelectorAll("#floatingStarsRow .rating-star-btn");
+
+  const count=shopRatingState.voterCount;
+  const avg=count>0?(shopRatingState.totalStars/count):0;
+  const roundedLit=count>0?Math.round(avg):0;
+
+  if(avgEl)avgEl.textContent=avg.toFixed(1);
+  if(parenEl)parenEl.textContent=`(ຈຳນວນຄົນໃຫ້ດາວ: ${count} ຄົນ • Reviews)`;
+
+  starBtns.forEach(btn=>{
+    const val=Number(btn.dataset.star);
+    btn.classList.toggle("is-lit",val<=roundedLit);
+  });
+
+  if(creditEl){
+    const c=shopRatingState.credits;
+    creditEl.classList.toggle("has-credits",c>0);
+    if(c>0){
+      creditEl.innerHTML=`🎟️ ເຈົ້າມີສິດໃຫ້ດາວ: <strong>${c}</strong> ສິດ (ແຕະເລືອກດາວ 1–5 ໄດ້ເລີຍ ✨)`;
+    }else{
+      creditEl.innerHTML=`🔒 ສິດໃຫ້ດາວ: <strong>0</strong> ສິດ (ກົດຢືນຢັນສັ່ງຊື້ 1 ຄັ້ງ = ຮັບ 1 ສິດໃຫ້ດາວ 🐱)`;
+    }
+  }
+}
+
+function previewRatingStars(hoverCount){
+  if(isRatingAnimating||shopRatingState.credits<=0)return;
+  document.querySelectorAll("#floatingStarsRow .rating-star-btn").forEach(btn=>{
+    const v=Number(btn.dataset.star);
+    btn.classList.toggle("is-preview",v<=hoverCount);
   });
 }
 
-function updatePooledTrail(now){
-  for(let i=cfActiveTrail.length-1;i>=0;i--){
-    const p=cfActiveTrail[i];
-    const age=now-p.born;
-    if(age>=p.life){
-      p.el.style.visibility="hidden";
-      p.el.style.opacity="0";
-      p.el.style.transform="translate3d(-9999px,-9999px,0)";
-      cfActiveTrail.splice(i,1);
-      continue;
+function clearPreviewRatingStars(){
+  if(isRatingAnimating)return;
+  document.querySelectorAll("#floatingStarsRow .rating-star-btn").forEach(btn=>{
+    btn.classList.remove("is-preview");
+  });
+}
+
+function spawnStarPopBurst(btn){
+  if(!btn)return;
+  const ring=document.createElement("span");
+  ring.className="star-burst-ring";
+  ring.dataset.born=String(performance.now());
+  btn.appendChild(ring);
+  setTimeout(()=>ring.remove(),480);
+  if(isGimmickEnabled){
+    const r=btn.getBoundingClientRect();
+    spawnClickSparkles(r.left+r.width/2,r.top+r.height/2);
+  }
+}
+
+function rateShopStar(stars,clickedBtn){
+  playClickSound();
+  if(isRatingAnimating)return;
+
+  if(shopRatingState.credits<=0){
+    const row=$("floatingStarsRow");
+    if(row){
+      row.classList.remove("no-credit-shake");
+      void row.offsetWidth;
+      row.classList.add("no-credit-shake");
     }
-    const t=age/p.life;
-    const inv=1-t;
-    const cx=p.x+p.vx*t;
-    const cy=p.y+p.vy*t;
-    const sc=0.35+inv*0.85;
-    const rt=p.rot*t;
-    p.el.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) scale(${sc.toFixed(3)}) rotate(${rt.toFixed(1)}deg)`;
-    p.el.style.opacity=inv.toFixed(3);
+    showToast("🔒 ຕ້ອງສັ່ງຊື້ ແລະ ກົດຢືນຢັນສັ່ງຊື້ກ່ອນ ຈຶ່ງຈະໄດ້ຮັບສິດໃຫ້ດາວ 1 ຄັ້ງ 🐱💖");
+    return;
+  }
+
+  isRatingAnimating=true;
+  shopRatingState.credits=Math.max(0,shopRatingState.credits-1);
+  shopRatingState.totalStars+=stars;
+  shopRatingState.voterCount+=1;
+  saveShopRatingState();
+
+  const starBtns=Array.from(document.querySelectorAll("#floatingStarsRow .rating-star-btn"));
+  starBtns.forEach(b=>{b.classList.remove("is-lit","is-preview","is-wave-pop")});
+
+  for(let i=0;i<stars;i++){
+    const targetBtn=starBtns[i];
+    if(!targetBtn)continue;
+    setTimeout(()=>{
+      targetBtn.classList.add("is-lit","is-wave-pop");
+      spawnStarPopBurst(targetBtn);
+      setTimeout(()=>targetBtn.classList.remove("is-wave-pop"),480);
+    },i*105);
+  }
+
+  const totalAnimMs=stars*105+460;
+  setTimeout(()=>{
+    isRatingAnimating=false;
+    renderShopRatingUI();
+    showToast(`⭐ ຂອບໃຈທີ່ໃຫ້ ${stars} ດາວ! ຄະແນນເຄຣດິດຮ້ານອັບເດດແລ້ວ 🎀🐱`);
+  },totalAnimMs);
+}
+
+/* =========================================================================
+   THEME, MEDIA & MUSIC
+   ========================================================================= */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  const m=$("themeColorMeta");
+  if(m)m.setAttribute("content",t==="dark"?"#241620":"#ff9ec2");
+}
+function toggleThemeMode(e){
+  if(e)e.stopPropagation();
+  const next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  try{localStorage.setItem("pmellow_theme_manual",next)}catch(e){}
+  applyTheme(next);
+  showToast(next==="dark"?"🌙 ປ່ຽນເປັນໂໝດກາງຄືນ (Dark Mode)":"☀️ ປ່ຽນເປັນໂໝດກາງເວັນ (Light Mode)");
+}
+setInterval(()=>{
+  if(document.hidden)return;
+  try{if(localStorage.getItem("pmellow_theme_manual"))return}catch(e){}
+  const desired=computeSmartPastelTheme();
+  if(document.documentElement.getAttribute("data-theme")!==desired)applyTheme(desired);
+},60000);
+
+function ensurePromoVideoAutoplay(){
+  const v=$("promoVideo");
+  if(!v)return;
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
+  if(v.paused&&!document.hidden)v.play().catch(()=>{});
+}
+
+const playlist=[{src:"NintendoChristmasmusic.mp3",label:"ເພງ 1"},{src:"song2.mp3",label:"ເພງ 2"}];
+let currentTrackIndex=0,isMusicPlaying=false,hasTriedAutoMusic=false;
+const bgMusic=$("bgMusic"),musicBtn=$("musicBtn");
+
+function updateMusicBtn(){
+  if(!musicBtn)return;
+  if(isMusicPlaying){
+    musicBtn.textContent=`🔊 ${playlist[currentTrackIndex].label}`;
+    musicBtn.classList.add("is-playing");
+  }else{
+    musicBtn.textContent="🔇 ເພງ";
+    musicBtn.classList.remove("is-playing");
+  }
+}
+
+function playTrack(idx,silent=false){
+  if(!bgMusic)return;
+  currentTrackIndex=(idx+playlist.length)%playlist.length;
+  bgMusic.src=playlist[currentTrackIndex].src;
+  bgMusic.volume=0.25;
+  bgMusic.play().then(()=>{
+    isMusicPlaying=true;
+    updateMusicBtn();
+    if(!silent)showToast(`🎵 ກຳລັງຫຼິ້ນ ${playlist[currentTrackIndex].label}`);
+  }).catch(()=>{
+    isMusicPlaying=false;
+    updateMusicBtn();
+    if(!silent)showToast("🔇 ກົດປຸ່ມເພງອີກຄັ້ງເພື່ອເປີດສຽງ");
+  });
+}
+
+if(bgMusic)bgMusic.addEventListener("ended",()=>playTrack(currentTrackIndex+1,true));
+
+function toggleMusic(e){
+  if(e)e.stopPropagation();
+  hasTriedAutoMusic=true;
+  if(!isMusicPlaying)playTrack(currentTrackIndex,false);
+  else if(currentTrackIndex===0)playTrack(1,false);
+  else{
+    bgMusic.pause();
+    isMusicPlaying=false;
+    currentTrackIndex=0;
+    updateMusicBtn();
+    showToast("🔇 ປິດເພງແລ້ວ");
+  }
+}
+
+function attemptAutoStartMusicOnFirstGesture(){
+  if(hasTriedAutoMusic||isMusicPlaying||!bgMusic)return;
+  hasTriedAutoMusic=true;
+  playTrack(0,true);
+}
+
+/* =========================================================================
+   SPARKLES + SMOOTH 90-120FPS CAT-FAIRY FLYBY ENGINE
+   ========================================================================= */
+const SPARKLE_POOL_SIZE=18,RING_POOL_SIZE=4,sparklePool=[],ringPool=[];
+let sparklePoolIdx=0,ringPoolIdx=0;
+
+function initClickSparklePools(){
+  const frag=document.createDocumentFragment(),colors=["#ff6b9d","#34d399","#ffd166","#c084fc","#38bdf8","#ff9ec2"];
+  for(let i=0;i<SPARKLE_POOL_SIZE;i++){
+    const s=document.createElement("span");
+    s.className="click-sparkle";
+    s.style.color=colors[i%colors.length];
+    s.innerHTML='<svg><use href="#symMiniStar"/></svg>';
+    frag.appendChild(s);sparklePool.push(s);
+  }
+  for(let i=0;i<RING_POOL_SIZE;i++){
+    const r=document.createElement("span");
+    r.className="click-ring";
+    frag.appendChild(r);ringPool.push(r);
+  }
+  document.body.appendChild(frag);
+}
+
+function spawnClickSparkles(x,y){
+  if(document.hidden||!sparklePool.length||!isGimmickEnabled)return;
+  const rg=ringPool[ringPoolIdx];ringPoolIdx=(ringPoolIdx+1)%RING_POOL_SIZE;
+  rg.style.left=x+"px";rg.style.top=y+"px";rg.style.visibility="visible";
+  const ra=rg.animate([{transform:"translate3d(-50%,-50%,0) scale(.2)",opacity:.85},{transform:"translate3d(-50%,-50%,0) scale(2)",opacity:0}],{duration:260,easing:"ease-out"});
+  ra.onfinish=()=>{rg.style.visibility="hidden";rg.style.opacity="0";rg.style.transform="translate3d(-9999px,-9999px,0)"};
+  for(let i=0;i<4;i++){
+    const sp=sparklePool[sparklePoolIdx];sparklePoolIdx=(sparklePoolIdx+1)%SPARKLE_POOL_SIZE;
+    const angle=Math.PI*2/4*i+(Math.random()-.5)*.45,dist=16+Math.random()*14,dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist-4;
+    sp.style.left=x+"px";sp.style.top=y+"px";sp.style.visibility="visible";
+    const sa=sp.animate([{transform:"translate3d(-50%,-50%,0) scale(.4) rotate(0deg)",opacity:1},{transform:`translate3d(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px),0) scale(.9) rotate(120deg)`,opacity:0}],{duration:280,easing:"cubic-bezier(.22,1,.36,1)"});
+    sa.onfinish=()=>{sp.style.visibility="hidden";sp.style.opacity="0";sp.style.transform="translate3d(-9999px,-9999px,0)"};
+  }
+}
+
+document.addEventListener("pointerdown",e=>{
+  ensurePromoVideoAutoplay();
+  ensureAudioContextAndBuffer();
+  attemptAutoStartMusicOnFirstGesture();
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  if(e.target&&e.target.closest("button,a,input,select,[role=button],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.rating-star-btn,.frame-sw-btn,.mini-promo-2x2-card,.mini-promo-ctrl-btn,.mini-promo-restore-trigger,.brand-avatar,.hero-cling-cat-left,.hero-cling-cat-right,.hero-cling-cat-bottom,.card-mascot-interactive")){
+    playClickSound();
+  }
+  if(typeof e.clientX==="number"&&isGimmickEnabled)spawnClickSparkles(e.clientX,e.clientY);
+},{passive:true});
+
+function buildCatFairyActorHtml(){
+  return `<div class="cat-fairy-actor" id="catFairyActor">
+    <svg viewBox="0 0 210 142">
+      <defs>
+        <linearGradient id="cfWingL" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff0f6" stop-opacity="0.96"/>
+          <stop offset="50%" stop-color="#f3e8ff" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.82"/>
+        </linearGradient>
+        <linearGradient id="cfWandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff85ad"/>
+          <stop offset="100%" stop-color="#fde047"/>
+        </linearGradient>
+      </defs>
+      <g class="cf-wings-flutter">
+        <path d="M71 62 C44 26 12 32 16 58 C18 72 44 74 68 68 Z" fill="url(#cfWingL)" stroke="#ff85ad" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M68 68 C46 72 26 86 34 98 C42 108 62 94 72 74 Z" fill="url(#cfWingL)" stroke="#c084fc" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="34" cy="54" r="3" fill="#ffffff" opacity="0.9"/>
+        <circle cx="48" cy="84" r="2.4" fill="#fde047" opacity="0.9"/>
+      </g>
+      <path d="M52 84 C32 82 22 68 28 58 C32 51 40 55 37 62 C34 68 42 74 56 76" fill="none" stroke="#ff9ec2" stroke-width="7" stroke-linecap="round"/>
+      <path d="M52 84 C32 82 22 68 28 58 C32 51 40 55 37 62 C34 68 42 74 56 76" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="78" cy="82" rx="26" ry="20" fill="#ffffff" stroke="#ff7aa2" stroke-width="2.2"/>
+      <path d="M54 78 Q78 86 102 78 L98 92 Q78 98 58 92 Z" fill="#ffe4ee"/>
+      <g transform="translate(88,83)">
+        <path d="M0 0 L-7 -4 Q-9 0 -7 4 Z M0 0 L7 -4 Q9 0 7 4 Z" fill="#ff5c93"/>
+        <circle r="2.4" fill="#fde047"/>
+      </g>
+      <ellipse cx="64" cy="99" rx="6" ry="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="1.8"/>
+      <ellipse cx="90" cy="99" rx="6" ry="4.5" fill="#ffffff" stroke="#ff7aa2" stroke-width="1.8"/>
+      <g transform="translate(96,54)">
+        <path d="M-22 6 L-24 -16 L-9 -7 Q0 -10 9 -7 L24 -16 L22 6 Q27 15 23 23 C17 31 -17 31 -23 23 Q-27 15 -22 6 Z" fill="#ffffff" stroke="#ff7aa2" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M-19 2 L-20 -10 L-11 -4 Z M19 2 L20 -10 L11 -4 Z" fill="#ffb8d2"/>
+        <g transform="translate(0,-11)">
+          <path d="M-9 3 L-6 -6 L0 -1 L6 -6 L9 3 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="0" cy="-2" r="1.4" fill="#ff5c93"/>
+        </g>
+        <ellipse cx="-9" cy="10" rx="2.6" ry="3.4" fill="#4a3540"/>
+        <ellipse cx="9" cy="10" rx="2.6" ry="3.4" fill="#4a3540"/>
+        <circle cx="-9.9" cy="8.8" r="1.1" fill="#ffffff"/>
+        <circle cx="8.1" cy="8.8" r="1.1" fill="#ffffff"/>
+        <ellipse cx="-15" cy="15" rx="3.8" ry="2" fill="#ff9ec2" opacity="0.88"/>
+        <ellipse cx="15" cy="15" rx="3.8" ry="2" fill="#ff9ec2" opacity="0.88"/>
+        <path d="M-3.2 15.5 Q0 18.5 3.2 15.5" fill="none" stroke="#4a3540" stroke-width="1.9" stroke-linecap="round"/>
+      </g>
+      <line x1="102" y1="82" x2="128" y2="66" stroke="url(#cfWandGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <polygon points="131,58 133.2,63.2 138.8,63.8 134.5,67.5 135.8,73 131,70 126.2,73 127.5,67.5 123.2,63.8 128.8,63.2" fill="#fde047" stroke="#ff6b9d" stroke-width="1.2" stroke-linejoin="round"/>
+      <g transform="translate(152,32)">
+        <g class="cf-fairy-mini-wings">
+          <path d="M17 22 C4 8 -4 14 2 24 C6 30 13 27 17 22 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+          <path d="M17 22 C30 8 38 14 32 24 C28 30 21 27 17 22 Z" fill="#fce7f3" stroke="#ff7aa2" stroke-width="1.2"/>
+        </g>
+        <path d="M11 26 L17 17 L23 26 Z" fill="#a7f3d0" stroke="#10b981" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="17" cy="13" r="6.5" fill="#fff5f8" stroke="#ff7aa2" stroke-width="1.4"/>
+        <path d="M11 11 Q17 4 23 11" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="14.8" cy="13" r="1.1" fill="#4a3540"/>
+        <circle cx="19.2" cy="13" r="1.1" fill="#4a3540"/>
+        <circle cx="17" cy="15.2" r="0.9" fill="#ff6b9d"/>
+        <line x1="22" y1="21" x2="32" y2="14" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="33" cy="13" r="2.2" fill="#fde047"/>
+      </g>
+    </svg>
+  </div>`;
+}
+
+const CF_SPARK_POOL_SIZE=36,cfSparkPool=[];
+let cfSparkIdx=0,cfSparkLastSpawn=0,cfFlyRafId=null,isCatFairyFlying=false,cfFlyTimer=null,cfActorEl=null,cfWingsEl=null,cfMiniWingsEl=null;
+
+function initCatFairyPool(){
+  const layer=$("periodicCatFairyLayer");
+  if(!layer)return;
+  layer.innerHTML=buildCatFairyActorHtml();
+  cfActorEl=$("catFairyActor");
+  cfWingsEl=cfActorEl?cfActorEl.querySelector(".cf-wings-flutter"):null;
+  cfMiniWingsEl=cfActorEl?cfActorEl.querySelector(".cf-fairy-mini-wings"):null;
+
+  const frag=document.createDocumentFragment();
+  const colors=["#fde047","#ff7aa2","#6ee7b7","#c084fc","#38bdf8","#ffffff"];
+  for(let i=0;i<CF_SPARK_POOL_SIZE;i++){
+    const sp=document.createElement("span");
+    sp.className="cf-pool-spark";
+    sp.style.color=colors[i%colors.length];
+    sp.innerHTML='<svg><use href="#symMiniStar"/></svg>';
+    frag.appendChild(sp);
+    cfSparkPool.push(sp);
+  }
+  layer.appendChild(frag);
+}
+
+function spawnCfPoolSparkle(x,y){
+  if(document.hidden||!cfSparkPool.length||!isGimmickEnabled)return;
+  const sp=cfSparkPool[cfSparkIdx];
+  cfSparkIdx=(cfSparkIdx+1)%CF_SPARK_POOL_SIZE;
+  const dx=(Math.random()-.5)*46,dy=16+Math.random()*28,rot=(Math.random()-.5)*220;
+  sp.style.left=x.toFixed(1)+"px";
+  sp.style.top=y.toFixed(1)+"px";
+  sp.style.visibility="visible";
+  const a=sp.animate([
+    {transform:"translate3d(-50%,-50%,0) scale(.35) rotate(0deg)",opacity:1},
+    {transform:`translate3d(calc(-50% + ${dx.toFixed(1)}px),calc(-50% + ${dy.toFixed(1)}px),0) scale(1.05) rotate(${rot.toFixed(0)}deg)`,opacity:0}
+  ],{duration:640,easing:"cubic-bezier(.22,1,.36,1)"});
+  a.onfinish=()=>{
+    sp.style.visibility="hidden";
+    sp.style.opacity="0";
+    sp.style.transform="translate3d(-9999px,-9999px,0)";
+  };
+}
+
+function stopAndHideCatFairy(){
+  isCatFairyFlying=false;
+  if(cfFlyRafId){cancelAnimationFrame(cfFlyRafId);cfFlyRafId=null}
+  if(cfActorEl){
+    cfActorEl.style.visibility="hidden";
+    cfActorEl.style.opacity="0";
+    cfActorEl.style.transform="translate3d(-9999px,-9999px,0)";
   }
 }
 
 function triggerCatFairyNow(){
-  if(document.hidden||isCatFairyFlying)return;
-  const actor=ensureCatFairyActor();
-  if(!actor)return;
+  if(document.hidden||isCatFairyFlying||!isGimmickEnabled)return;
+  if(!cfActorEl)initCatFairyPool();
+  if(!cfActorEl)return;
 
   isCatFairyFlying=true;
-  const wingEl=actor.querySelector(".cf-wings-flutter");
-  const fairyWingEl=actor.querySelector(".cf-fairy-mini-wings");
-
-  const vw=window.innerWidth||390;
-  const vh=window.innerHeight||844;
+  const vw=window.innerWidth||390,vh=window.innerHeight||844;
   const actorW=210,actorH=142;
+  const dir=Math.random()>.45?1:-1;
+  const baseY=Math.max(76,Math.min(vh-210,vh*(0.16+Math.random()*0.48)));
+  const waveAmp=18+Math.random()*14;
+  const waveCycles=2.2;
+  const duration=6200;
+  const startX=dir===1?(-actorW-30):(vw+30);
+  const endX=dir===1?(vw+30):(-actorW-30);
+  let startTs=null;
 
-  const isMobile=vw<600;
-  const sc=isMobile?0.68:0.86;
-  const dir=Math.random()>0.32?1:-1;
-  const baseY=Math.max(76,Math.min(vh-185,vh*(0.16+Math.random()*0.52)));
-  const waveAmp=isMobile?14:22;
-  const waveCycles=2.1;
+  cfActorEl.style.visibility="visible";
+  cfActorEl.style.opacity="0";
+  cfSparkLastSpawn=0;
 
-  const startX=dir===1?-(actorW+24):(vw+24);
-  const endX=dir===1?(vw+24):-(actorW+24);
-  const totalDist=endX-startX;
+  function step(now){
+    if(document.hidden||!isCatFairyFlying||!isGimmickEnabled){stopAndHideCatFairy();return}
+    if(!startTs)startTs=now;
+    const elapsed=now-startTs;
+    const t=Math.min(1,elapsed/duration);
+    const easeT=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 
-  const durationMs=isMobile?7400:8800;
-  let startTime=null,lastSparkTime=0;
+    const x=startX+(endX-startX)*easeT;
+    const phase=t*Math.PI*2*waveCycles;
+    const y=baseY+Math.sin(phase)*waveAmp;
+    const dyDt=Math.cos(phase)*waveAmp*waveCycles*Math.PI*2;
+    const tiltDeg=Math.max(-14,Math.min(14,(dyDt/(Math.abs(endX-startX)||400))*36));
 
-  actor.style.visibility="visible";
-  actor.style.opacity="1";
+    let op=1;
+    if(t<0.08)op=t/0.08;
+    else if(t>0.9)op=(1-t)/0.1;
 
-  function stepFlight(now){
-    if(document.hidden){
-      stopAndHideCatFairy();
-      return;
+    cfActorEl.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scaleX(${dir}) rotate(${tiltDeg.toFixed(2)}deg)`;
+    cfActorEl.style.opacity=op.toFixed(3);
+
+    if(cfWingsEl){
+      const wingScaleY=0.72+0.28*Math.sin(elapsed*0.026);
+      const wingRot=-10+12*Math.sin(elapsed*0.026);
+      cfWingsEl.style.transform=`scaleY(${wingScaleY.toFixed(3)}) rotate(${wingRot.toFixed(2)}deg)`;
     }
-    if(!startTime)startTime=now;
-    const elapsed=now-startTime;
-    const p=Math.min(1,elapsed/durationMs);
-
-    const x=startX+totalDist*p;
-    const angleRad=p*Math.PI*2*waveCycles;
-    const y=baseY+Math.sin(angleRad)*waveAmp;
-    const tiltDeg=Math.cos(angleRad)*5.5*dir;
-
-    const fadeOp=p<0.07?(p/0.07):(p>0.93?((1-p)/0.07):1);
-
-    actor.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(dir*sc).toFixed(4)},${sc.toFixed(4)}) rotate(${tiltDeg.toFixed(2)}deg)`;
-    actor.style.opacity=fadeOp.toFixed(3);
-
-    const flap=1+Math.sin(now*0.022)*0.11;
-    if(wingEl)wingEl.style.transform=`scaleY(${flap.toFixed(3)})`;
-    if(fairyWingEl)fairyWingEl.style.transform=`scaleY(${(1+Math.cos(now*0.028)*0.14).toFixed(3)})`;
-
-    if(now-lastSparkTime>85&&fadeOp>0.35){
-      lastSparkTime=now;
-      const wandX=dir===1?(x+actorW*0.86*sc):(x+actorW*0.14*sc);
-      const wandY=y+actorH*0.24*sc;
-      spawnPooledWandSpark(wandX,wandY);
+    if(cfMiniWingsEl){
+      const miniScaleX=0.68+0.32*Math.cos(elapsed*0.034);
+      cfMiniWingsEl.style.transform=`scaleX(${miniScaleX.toFixed(3)})`;
     }
 
-    updatePooledTrail(now);
+    if(now-cfSparkLastSpawn>=95&&op>0.45){
+      cfSparkLastSpawn=now;
+      const wandTipX=dir===1?(x+132):(x+actorW-132);
+      const wandTipY=y+64;
+      spawnCfPoolSparkle(wandTipX,wandTipY);
+    }
 
-    if(p<1){
-      catFairyAnimRafId=requestAnimationFrame(stepFlight);
+    if(t<1){
+      cfFlyRafId=requestAnimationFrame(step);
     }else{
       stopAndHideCatFairy();
     }
   }
-
-  catFairyAnimRafId=requestAnimationFrame(stepFlight);
-}
-
-function stopAndHideCatFairy(){
-  if(catFairyAnimRafId){
-    cancelAnimationFrame(catFairyAnimRafId);
-    catFairyAnimRafId=null;
-  }
-  isCatFairyFlying=false;
-  if(catFairyActorEl){
-    catFairyActorEl.style.visibility="hidden";
-    catFairyActorEl.style.opacity="0";
-    catFairyActorEl.style.transform="translate3d(-9999px,-9999px,0)";
-  }
-  while(cfActiveTrail.length){
-    const item=cfActiveTrail.pop();
-    if(item&&item.el){
-      item.el.style.visibility="hidden";
-      item.el.style.opacity="0";
-      item.el.style.transform="translate3d(-9999px,-9999px,0)";
-    }
-  }
+  cfFlyRafId=requestAnimationFrame(step);
 }
 
 function initPeriodicCatFairyFlyby(){
-  ensureCatFairyActor();
-  setTimeout(()=>{if(!document.hidden)triggerCatFairyNow()},2600);
-  if(catFairyTimerId)clearInterval(catFairyTimerId);
-  catFairyTimerId=setInterval(()=>{
-    if(!document.hidden&&!isCatFairyFlying)triggerCatFairyNow();
-  },18000);
+  initCatFairyPool();
+  if(cfFlyTimer)clearInterval(cfFlyTimer);
+  cfFlyTimer=setInterval(()=>{
+    if(!document.hidden&&!isCatFairyFlying&&isGimmickEnabled)triggerCatFairyNow();
+  },14000);
+  setTimeout(()=>{
+    if(!document.hidden&&!isCatFairyFlying&&isGimmickEnabled)triggerCatFairyNow();
+  },2600);
 }
 
 /* =========================================================================
-   THEME, MUSIC, LED MARQUEE & STORE STATUS
+   LED MARQUEE & STORE HOURS
    ========================================================================= */
-function applyTheme(t,p=false){
-  document.documentElement.setAttribute("data-theme",t);
-  const m=$("themeColorMeta");
-  if(m)m.setAttribute("content",t==="dark"?"#241620":"#ff9ec2");
-  if(p){try{localStorage.setItem("pmellow_theme_manual",t)}catch(e){}}
+function initLedBulbs(){
+  const t=$("ledTopBulbs"),b=$("ledBottomBulbs");
+  if(!t||!b)return;
+  const c=window.innerWidth<480?18:30;
+  let h="";
+  for(let i=0;i<c;i++)h+=`<span class="led-bulb" style="animation-delay:${(i%5)*.18}s"></span>`;
+  t.innerHTML=h;b.innerHTML=h;
 }
-function toggleThemeMode(e){
-  if(e)e.stopPropagation();
-  const c=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";
-  const n=c==="dark"?"light":"dark";
-  applyTheme(n,true);
-  showToast(n==="dark"?"🌙 ປ່ຽນເປັນໂໝດກາງຄືນ (Dark Pastel) ແລ້ວ":"☀️ ປ່ຽນເປັນໂໝດກາງເວັນ (Light Pastel) ແລ້ວ");
-}
-setInterval(()=>{
-  try{if(!localStorage.getItem("pmellow_theme_manual"))applyTheme(computeSmartPastelTheme(),false)}catch(e){}
-},60000);
 
-function updateStoreStatus(){
+let ledRafId=null,ledOffsetX=0,ledLoopWidth=0,ledLastTs=0;
+function measureLedLoopWidth(){
+  const tr=$("concertLedTrack");
+  if(!tr)return;
+  const fi=tr.querySelector(".concert-led-item");
+  if(fi)ledLoopWidth=fi.offsetWidth;
+}
+function stepLedMarquee(ts){
+  if(document.hidden){ledRafId=null;return}
+  if(!ledLastTs)ledLastTs=ts;
+  const dt=Math.min(.05,(ts-ledLastTs)/1000);
+  ledLastTs=ts;
+  const tr=$("concertLedTrack");
+  if(tr){
+    if(ledLoopWidth<=0)measureLedLoopWidth();
+    if(ledLoopWidth>0){
+      ledOffsetX-=58*dt;
+      if(ledOffsetX<=-ledLoopWidth)ledOffsetX+=ledLoopWidth;
+      tr.style.transform=`translate3d(${ledOffsetX.toFixed(2)}px,0,0)`;
+    }
+  }
+  ledRafId=requestAnimationFrame(stepLedMarquee);
+}
+function startLedMarquee(){
+  measureLedLoopWidth();
+  if(!ledRafId&&!document.hidden){
+    ledLastTs=0;
+    ledRafId=requestAnimationFrame(stepLedMarquee);
+  }
+}
+window.addEventListener("resize",()=>measureLedLoopWidth(),{passive:true});
+
+function updateStoreOpenStatus(){
   const p=$("storeStatusPill");
   if(!p)return;
-  const n=new Date(),h=n.getHours(),o=h>=8;
-  p.textContent=o?"🟢 ເປີດໃຫ້ບໍລິການ (08:00 - 00:00)":"🔴 ປິດຮ້ານແລ້ວ (ເປີດ 08:00 ໂມງເຊົ້າ)";
-  p.classList.toggle("is-closed",!o);
-}
-updateStoreStatus();
-setInterval(updateStoreStatus,30000);
-
-function initConcertLedMarquee(){
-  const t=$("ledTopBulbs"),b=$("ledBottomBulbs");
-  if(t&&b){
-    let h="";
-    for(let i=0;i<16;i++)h+=`<span class="led-bulb" style="animation-delay:${(i%5)*0.16}s"></span>`;
-    t.innerHTML=h;b.innerHTML=h;
+  const m=(new Date).getHours()*60+(new Date).getMinutes();
+  if(m>=480){
+    p.textContent="🟢 ເປີດໃຫ້ບໍລິການ (08:00–00:00)";
+    p.classList.remove("is-closed");
+  }else{
+    p.textContent="🔴 ປິດຮ້ານຊົ່ວຄາວ (ເປີດ 08:00 ເຊົ້າ)";
+    p.classList.add("is-closed");
   }
-  const tk=$("concertLedTrack"),vp=$("concertLedViewport");
-  if(!tk||!vp)return;
-  let pos=0,lt=null;
-  function step(ts){
-    if(document.hidden){lt=null;requestAnimationFrame(step);return}
-    if(lt!==null){
-      const dt=Math.min((ts-lt)/1000,.05);
-      const fi=tk.firstElementChild;
-      const w=fi?fi.offsetWidth:0;
-      if(w>0){
-        pos-=54*dt;
-        if(Math.abs(pos)>=w)pos+=w;
-        tk.style.transform=`translate3d(${pos.toFixed(2)}px,0,0)`;
-      }
-    }
-    lt=ts;
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
 }
 
 /* =========================================================================
-   UPDATED PRODUCTS & PRICES (Meitu VIP, BeautyCam VIP, Wink VIP,
-   Duolingo Super, Duolingo Max, Netflix)
+   PRODUCTS, DUAL-SELECT (PLAN + OS), & FULL-UNCLIPPED FRAME SWITCHER
    ========================================================================= */
-const APP_ICONS={
-  meitu:`<svg viewBox="0 0 64 64"><defs><linearGradient id="gMeitu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b9d"/><stop offset="100%" stop-color="#ff9ec2"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gMeitu)"/><circle cx="48" cy="16" r="4" fill="#fff" opacity=".85"/><path d="M16 44V22l10 13 6-8 6 8 10-13v22" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  beautycam:`<svg viewBox="0 0 64 64"><defs><linearGradient id="gBcam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff8fb1"/><stop offset="55%" stop-color="#f472b6"/><stop offset="100%" stop-color="#c084fc"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gBcam)"/><circle cx="32" cy="34" r="14" fill="none" stroke="#fff" stroke-width="4.2"/><circle cx="32" cy="34" r="6.5" fill="#fff"/><path d="M22 18h20l3 5H19z" fill="#fff"/><circle cx="47" cy="24" r="2.6" fill="#fde047"/></svg>`,
-  wink:`<svg viewBox="0 0 64 64"><defs><linearGradient id="gWink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#818cf8"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gWink)"/><path d="M16 24l6 18 10-13 10 13 6-18" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fde047"/></svg>`,
-  duolingo_super:`<svg viewBox="0 0 64 64"><defs><linearGradient id="gDuoSuper" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#58cc02"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gDuoSuper)"/><path d="M17 20L14 11 24 16Q32 13 40 16L50 11 47 20Q53 26 51 37C49 48 15 48 13 37 11 26 17 20 17 20Z" fill="#89e219" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="28" r="6.5" fill="#fff"/><circle cx="40" cy="28" r="6.5" fill="#fff"/><circle cx="25" cy="28" r="3" fill="#1e293b"/><circle cx="41" cy="28" r="3" fill="#1e293b"/><polygon points="32,33 28,38 36,38" fill="#fbbf24"/><polygon points="49,10 50.8,14 55,14.5 51.8,17.3 52.6,21.5 49,19.4 45.4,21.5 46.2,17.3 43,14.5 47.2,14" fill="#fde047"/></svg>`,
-  duolingo_max:`<svg viewBox="0 0 64 64"><defs><linearGradient id="gDuoMax" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="52%" stop-color="#ec4899"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gDuoMax)"/><path d="M21 15L26 9 32 14 38 9 43 15Z" fill="#fde047" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M17 22L15 15 24 19Q32 16 40 19L49 15 47 22Q53 28 51 39C49 49 15 49 13 39 11 28 17 22 17 22Z" fill="#a855f7" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="30" r="6.2" fill="#fff"/><circle cx="40" cy="30" r="6.2" fill="#fff"/><circle cx="25" cy="30" r="2.8" fill="#1e1b4b"/><circle cx="41" cy="30" r="2.8" fill="#1e1b4b"/><polygon points="32,35 28,40 36,40" fill="#fde047"/><text x="32" y="57" text-anchor="middle" fill="#fde047" font-size="10" font-weight="900">MAX</text></svg>`,
-  netflix:`<svg viewBox="0 0 64 64"><defs><linearGradient id="gNetflix" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="100%" stop-color="#3f1018"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#gNetflix)" stroke="#fb7185" stroke-width="2"/><path d="M20 49V15h7.5l9 21.5V15H44v34h-7.5l-9-21.5V49z" fill="#e50914"/><path d="M20 15h7.5l16.5 34h-7.5z" fill="#ff2a3c" opacity=".9"/></svg>`
+const appLogos={
+  meitu:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b9d"/><stop offset="50%" stop-color="#ff477e"/><stop offset="100%" stop-color="#ff85a1"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#mtG)"/><circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5"/><path d="M25 66V37c0-4 5-6 8-2l17 21 17-21c3-4 8-2 8 2v29" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="77" cy="24" r="4.5" fill="#fff"/></svg>`,
+  beautycam:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bcG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff8fab"/><stop offset="100%" stop-color="#fb6f92"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#bcG)"/><rect x="20" y="31" width="60" height="42" rx="13" fill="#fff"/><path d="M36 31l5-8h18l5 8z" fill="#fff"/><circle cx="50" cy="52" r="13" fill="#fb6f92"/><circle cx="50" cy="52" r="6.5" fill="#fff"/><circle cx="69" cy="40" r="3" fill="#fb6f92"/></svg>`,
+  wink:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="55%" stop-color="#ec4899"/><stop offset="100%" stop-color="#fb7185"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#wkG)"/><path d="M22 36l11 30 17-21 17 21 11-30" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 15l2.5 6.5L59 24l-6.5 2.5L50 33l-2.5-6.5L41 24l6.5-2.5z" fill="#fde047"/></svg>`,
+  duolingo:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="24" fill="#58cc02"/><ellipse cx="50" cy="56" rx="31" ry="27" fill="#78e024"/><path d="M24 38l9-12 11 10zm52 0l-9-12-11 10z" fill="#58cc02"/><circle cx="38" cy="52" r="11" fill="#fff"/><circle cx="62" cy="52" r="11" fill="#fff"/><circle cx="40" cy="52" r="5.5" fill="#2b2b2b"/><circle cx="60" cy="52" r="5.5" fill="#2b2b2b"/><circle cx="42" cy="50" r="2" fill="#fff"/><circle cx="62" cy="50" r="2" fill="#fff"/><path d="M44 62q6 8 12 0z" fill="#ff9600"/></svg>`,
+  duolingomax:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1cb0f6"/><stop offset="50%" stop-color="#8549ba"/><stop offset="100%" stop-color="#ff4b8b"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#dmG)"/><ellipse cx="50" cy="58" rx="29" ry="25" fill="#58cc02"/><path d="M35 28l6-10 9 7 9-7 6 10z" fill="#ffd900"/><circle cx="39" cy="54" r="10" fill="#fff"/><circle cx="61" cy="54" r="10" fill="#fff"/><circle cx="41" cy="54" r="5" fill="#222"/><circle cx="59" cy="54" r="5" fill="#222"/><path d="M44 64q6 7 12 0z" fill="#ff9600"/></svg>`,
+  netflix:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="24" fill="#141414"/><rect x="27" y="20" width="13" height="60" rx="2" fill="#b1060f"/><rect x="60" y="20" width="13" height="60" rx="2" fill="#b1060f"/><path d="M27 20h13l33 60H60z" fill="#e50914"/></svg>`
 };
 
-const PRODUCTS=[
-  {
-    id:"meitu",
-    name:"Meitu VIP (ເໝີຍຕູ)",
-    badge:"ຍອດນິຍົມ 💖",
-    desc:"ແຕ່ງໜ້າ ປັບໂຄງໜ້າ ລົບຄົນ ລົບສິວ ຟິວເຕີ້ VIP ຄົບທຸກຟັງຊັນ ພ້ອມໃຊ້ງານທັນທີ",
-    packages:[
-      {days:1,price:15000},
-      {days:5,price:19000},
-      {days:7,price:25000},
-      {days:30,price:65000}
-    ]
-  },
-  {
-    id:"beautycam",
-    name:"BeautyCam VIP",
-    badge:"ກ້ອງຟິ້ງ 🌸",
-    desc:"ກ້ອງຖ່າຍຮູບໜ້າໃສ ຜິວນຽນ ຟິວເຕີ້ລະມຸນ ປັບແສງທຳມະຊາດ ປົດລັອກ VIP ທັງໝົດ",
-    packages:[
-      {days:1,price:29000},
-      {days:7,price:55000}
-    ]
-  },
-  {
-    id:"wink",
-    name:"Wink VIP",
-    badge:"ແຕ່ງວິດີໂອ ✨",
-    desc:"ປັບວິດີໂອຄົມຊັດ 4K ໜ້າຮຽວ ຜິວໃສໃນຄລິບ ຟິວເຕີ້ວິດີໂອ VIP ບໍ່ຕິດລາຍນ້ຳ",
-    packages:[
-      {days:1,price:29000},
-      {days:7,price:55000}
-    ]
-  },
-  {
-    id:"duolingo_super",
-    name:"Duolingo Super",
-    badge:"ຮຽນພາສາ 🦉💚",
-    desc:"ຮຽນພາສາບໍ່ຈຳກັດຫົວໃຈ ບໍ່ມີໂຄສະນາລົບກວນ ຝຶກທົບທວນບົດຮຽນຜິດພາດໄດ້ຕະຫຼອດ",
-    packages:[
-      {days:30,price:45000},
-      {days:60,price:80000},
-      {days:90,price:120000},
-      {days:365,label:"1 ປີ",price:289000}
-    ]
-  },
-  {
-    id:"duolingo_max",
-    name:"Duolingo Max",
-    badge:"AI ຂັ້ນສູງ 🦉👑",
-    desc:"ຄົບທຸກສິດ Super + AI ອະທິບາຍຄຳຕອບລະອຽດ & ຝຶກສົນທະນາ Roleplay ກັບ AI ແບບມືອາຊີບ",
-    packages:[
-      {days:30,price:85000},
-      {days:60,price:165000},
-      {days:90,price:249000}
-    ]
-  },
-  {
-    id:"netflix",
-    name:"Netflix",
-    badge:"ເບິ່ງໜັງ 4K 🎬",
-    desc:"ເບິ່ງໜັງ ຊີຣີ່ ກາຕູນຄົມຊັດ Ultra HD 4K ຈໍສ່ວນຕົວ ພາກໄທ-ຊັບໄທຄົບ ເບິ່ງລື່ນບໍ່ສະດຸດ",
-    packages:[
-      {days:1,price:10000},
-      {days:7,price:35000},
-      {days:30,price:85000}
-    ]
-  }
+const products=[
+  {id:"meitu",name:"Meitu VIP",badge:"ແຕ່ງຮູບ AI ສຸດຮິດ",logo:appLogos.meitu,desc:"ປົດລັອກຟິວເຕີ້ VIP ທັງໝົດ ລົບຄົນ-ວັດຖຸ AI ແຕ່ງໜ້າເນຽນ ປັບຫຸ່ນ ແລະ ບັນທຶກຮູບຄົມຊັດບໍ່ຕິດລາຍນ້ຳ",packages:[{days:7,price:13000},{days:14,price:25000},{days:30,price:50000},{days:365,price:235000}]},
+  {id:"beautycam",name:"BeautyCam VIP",badge:"ກ້ອງຟຸ້ງໜ້າໃສ",logo:appLogos.beautycam,desc:"ກ້ອງຖ່າຍຮູບໜ້າໃສທຳມະຊາດ ໂໝດກ້ອງຟິມ iPhone CCD ປັບແສງສະຕູດິໂອ ແລະ ລົບສິວອັດຕະໂນມັດ",packages:[{days:7,price:13000},{days:14,price:25000},{days:30,price:50000},{days:365,price:240000}]},
+  {id:"wink",name:"Wink VIP",badge:"ແຕ່ງວິດີໂອ 4K",logo:appLogos.wink,desc:"ປັບວິດີໂອໃຫ້ຊັດລະດັບ 4K Ultra HD ແຕ່ງໜ້າໃນວິດີໂອ ລົບພື້ນຫຼັງ ແລະ ໃສ່ເອັບເຟັກ VIP ຄົບຊຸດ",packages:[{days:7,price:13000},{days:14,price:25000},{days:30,price:50000},{days:365,price:225000}]},
+  {id:"duolingo",name:"Duolingo Super",badge:"ຮຽນພາສາບໍ່ມີໂຄສະນາ",logo:appLogos.duolingo,desc:"ຮຽນພາສາອັງກິດ ຈີນ ເກົາຫຼີ ຍີ່ປຸ່ນ ຫົວໃຈບໍ່ຈຳກັດ ບໍ່ມີໂຄສະນາຂັ້ນ ທົບທວນບົດຮຽນຜິດພາດໄດ້ຕະຫຼອດ",packages:[{days:7,price:15000},{days:14,price:23000},{days:30,price:38000},{days:365,price:230000}]},
+  {id:"duolingomax",name:"Duolingo Max",badge:"AI ຝຶກເວົ້າສຸດລ້ຳ",logo:appLogos.duolingomax,desc:"ຄົບທຸກສິດ Super ບວກ AI ອະທິບາຍຄຳຕອບລະອຽດ ແລະ ໂທລົມ Roleplay ຝຶກເວົ້າພາສາກັບ AI ຄືຄົນແທ້",packages:[{days:7,price:22000},{days:14,price:35000},{days:30,price:55000}]},
+  {id:"netflix",name:"Netflix 4K Ultra HD",badge:"ເບິ່ງໜັງ-ຊີຣີ່ 4K",logo:appLogos.netflix,desc:"ເບິ່ງໜັງ ຊີຣີ່ເກົາຫຼີ ອະນິເມະ ຄົມຊັດ 4K HDR ພາກໄທ-ຊັບໄທຄົບ ບັນຊີສ່ວນຕົວ ມີປະກັນຕະຫຼອດການໃຊ້ງານ",packages:[{days:7,price:25000},{days:14,price:38000},{days:30,price:55000}]}
 ];
 
-function getPkgText(pkg){
-  if(!pkg)return"";
-  return pkg.label?pkg.label:`${pkg.days} ມື້`;
-}
-
-const WHATSAPP_NUMBER="8562056581224",FACEBOOK_PAGE_URL="https://www.facebook.com/Pmellow.apps",FACEBOOK_APP_DEEPLINK="fb://facewebmodal/f?href="+encodeURIComponent(FACEBOOK_PAGE_URL);
-const selectedPkg={},selectedOS={};
-PRODUCTS.forEach(p=>{selectedPkg[p.id]=0;selectedOS[p.id]=null});
-let cart=[],toastTimer=null,pendingFirstOrderAction=null,firstOrderInterval=null,pendingQuickBuyItem=null,pendingRepeatQuickBuy=null,isMinimizedQuickBuy=false,addMoreSelectedOS=null,cancelConfirmInterval=null,quickBuyInterval=null,currentBillData=null;
-const formatKip=n=>Number(n||0).toLocaleString("en-US")+" ກີບ";
-
-function renderOsMiniBadge(os){
-  if(!os)return"";
-  const sym=os==="iOS"?"#symAppleIcon":"#symAndroidIcon";
-  return`<span style="display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;background:var(--pink-soft);color:var(--pink-dark);font-size:.74rem;font-weight:800"><svg class="os-mini-svg" aria-hidden="true"><use href="${sym}"/></svg>${os}</span>`;
-}
-
 /* =========================================================================
-   MINI 2x2 FLOATING PROMO CAROUSEL (BOUNCES & SLIDES LEFT EVERY 6 SECONDS)
+   MINI 2x2 FLOATING PROMO WIDGET (6s Auto-Slide + Minimize & Delete/Close)
    ========================================================================= */
-let miniPromoIdx=0,miniPromoTimer=null,isMiniPromoSliding=false;
+const miniPromoSlides=[
+  {productId:"meitu",pkgIdx:2,tag:"✨ ຂາຍດີ #1"},
+  {productId:"wink",pkgIdx:2,tag:"🎬 4K ຍອດຮິດ"},
+  {productId:"beautycam",pkgIdx:2,tag:"📸 ກ້ອງຟຸ້ງ"},
+  {productId:"duolingomax",pkgIdx:2,tag:"🤖 AI ຝຶກເວົ້າ"},
+  {productId:"netflix",pkgIdx:2,tag:"🍿 4K HDR"},
+  {productId:"duolingo",pkgIdx:3,tag:"🦉 ຄຸ້ມສຸດໆ"}
+];
+let miniPromoCurIdx=0,miniPromoTimer=null,isMiniPromoSliding=false;
+let isPromoMinimized=false,isPromoClosed=false;
 
-function renderMiniPromoDots(){
-  const dotsWrap=$("miniPromoDots");
-  if(!dotsWrap)return;
-  dotsWrap.innerHTML=PRODUCTS.map((_,i)=>`<span class="mini-promo-dot ${i===miniPromoIdx?"active":""}"></span>`).join("");
-}
+function buildMiniPromo2x2CellHtml(slideIdx){
+  const curSlide=miniPromoSlides[slideIdx];
+  const nextSlide=miniPromoSlides[(slideIdx+1)%miniPromoSlides.length];
+  const prod=products.find(p=>p.id===curSlide.productId)||products[0];
+  const nextProd=products.find(p=>p.id===nextSlide.productId)||products[1];
+  const pkg=prod.packages[curSlide.pkgIdx]||prod.packages[0];
 
-function restartMiniPromoProgressBar(){
-  const bar=$("miniPromoTimerFill");
-  if(!bar)return;
-  bar.classList.remove("is-running");
-  void bar.offsetWidth;
-  bar.classList.add("is-running");
-}
-
-function renderMiniPromoGridContent(gridEl,p){
-  if(!gridEl||!p)return;
-  const startPkg=p.packages[0];
-  const nextP=PRODUCTS[(miniPromoIdx+1)%PRODUCTS.length];
-  gridEl.innerHTML=`
+  return `
     <div class="mp2-cell mp2-cell-icon">
-      <div class="mp2-icon-box">${APP_ICONS[p.id]||""}</div>
+      <div class="mp2-icon-box">${prod.logo}</div>
     </div>
     <div class="mp2-cell mp2-cell-info">
-      <div class="mp2-app-name">${escapeHtml(p.name)}</div>
-      <div class="mp2-app-price">${formatKip(startPkg.price)}</div>
+      <div class="mp2-app-name">${escapeHtml(prod.name)}</div>
+      <div class="mp2-app-price">${formatKip(pkg.price)}</div>
     </div>
     <div class="mp2-cell mp2-cell-badge">
-      <div class="mp2-badge-txt">${escapeHtml(p.badge)}</div>
-      <div class="mp2-days-txt">ເລີ່ມ ${escapeHtml(getPkgText(startPkg))}</div>
+      <div class="mp2-badge-txt">${curSlide.tag}</div>
+      <div class="mp2-days-txt">${pkg.days} ມື້ VIP</div>
     </div>
     <div class="mp2-cell mp2-cell-next">
       <div class="mp2-cta-txt">ກົດເບິ່ງ ➔</div>
       <div class="mp2-next-hint">
-        <span class="mp2-next-mini-icon">${APP_ICONS[nextP.id]||""}</span>
         <span>ຖັດໄປ</span>
+        <span class="mp2-next-mini-icon">${nextProd.logo}</span>
       </div>
     </div>
   `;
 }
 
-function advanceMiniPromoSlide(){
-  if(document.hidden||isMiniPromoSliding)return;
+function renderMiniPromoDots(){
+  const dotsWrap=$("miniPromoDots");
+  if(!dotsWrap)return;
+  dotsWrap.innerHTML=miniPromoSlides.map((_,i)=>`<span class="mini-promo-dot${i===miniPromoCurIdx?" active":""}"></span>`).join("");
+}
+
+function restartMiniPromoProgressBar(){
+  const fill=$("miniPromoTimerFill");
+  if(!fill)return;
+  fill.classList.remove("is-running");
+  void fill.offsetWidth;
+  fill.classList.add("is-running");
+}
+
+function slideNextMiniPromo2x2(){
+  if(document.hidden||isMiniPromoSliding||isPromoMinimized||isPromoClosed)return;
   const grid=$("miniPromo2x2Grid");
   if(!grid)return;
   isMiniPromoSliding=true;
@@ -2347,64 +2696,122 @@ function advanceMiniPromoSlide(){
   grid.classList.add("is-sliding-left");
 
   setTimeout(()=>{
-    miniPromoIdx=(miniPromoIdx+1)%PRODUCTS.length;
-    renderMiniPromoGridContent(grid,PRODUCTS[miniPromoIdx]);
+    miniPromoCurIdx=(miniPromoCurIdx+1)%miniPromoSlides.length;
+    grid.innerHTML=buildMiniPromo2x2CellHtml(miniPromoCurIdx);
     renderMiniPromoDots();
 
     grid.classList.remove("is-sliding-left");
+    void grid.offsetWidth;
     grid.classList.add("is-entering-right");
     restartMiniPromoProgressBar();
 
     setTimeout(()=>{
       grid.classList.remove("is-entering-right");
       isMiniPromoSliding=false;
-    },490);
-  },410);
+    },480);
+  },360);
 }
 
-function handleMiniPromo2x2Click(){
-  playClickSound();
-  const p=PRODUCTS[miniPromoIdx];
-  if(!p)return;
-  const card=document.querySelector(`.product-card[data-product-id="${p.id}"]`);
-  if(card){
-    card.scrollIntoView({behavior:"smooth",block:"center"});
-    card.classList.remove("nudge-gentle");
-    void card.offsetWidth;
-    card.classList.add("nudge-gentle");
-  }
-  showToast(`✨ ແນະນຳ ${p.name} • ເລີ່ມຕົ້ນ ${formatKip(p.packages[0].price)} 💖`);
+function startMiniPromoTimer(){
+  if(miniPromoTimer)clearInterval(miniPromoTimer);
+  if(isPromoMinimized||isPromoClosed)return;
+  miniPromoTimer=setInterval(()=>slideNextMiniPromo2x2(),6000);
 }
 
 function initMiniPromo2x2Widget(){
   const grid=$("miniPromo2x2Grid");
   if(!grid)return;
-  miniPromoIdx=0;
-  renderMiniPromoGridContent(grid,PRODUCTS[0]);
+  grid.innerHTML=buildMiniPromo2x2CellHtml(miniPromoCurIdx);
   renderMiniPromoDots();
   restartMiniPromoProgressBar();
+  startMiniPromoTimer();
+}
 
-  if(miniPromoTimer)clearInterval(miniPromoTimer);
-  miniPromoTimer=setInterval(()=>{
-    if(!document.hidden)advanceMiniPromoSlide();
-  },6000);
+function minimizePromo2x2(e){
+  if(e){e.stopPropagation();e.preventDefault();}
+  playClickSound();
+  isPromoMinimized=true;
+  if(miniPromoTimer){clearInterval(miniPromoTimer);miniPromoTimer=null;}
+  const dock=$("miniPromo2x2Dock");
+  const pill=$("miniPromoMinimizedPill");
+  if(dock)dock.classList.add("is-hidden");
+  if(pill)pill.classList.add("show");
+  showToast("➖ ຫຍໍ້ໜ້າປ້າຍໂຄສະນາລົງແລ້ວ (ແຕະເພື່ອເປີດຄືນ) 🎀");
+}
+
+function restorePromo2x2(e){
+  if(e){e.stopPropagation();e.preventDefault();}
+  if(isPromoClosed)return;
+  playClickSound();
+  isPromoMinimized=false;
+  const dock=$("miniPromo2x2Dock");
+  const pill=$("miniPromoMinimizedPill");
+  if(pill)pill.classList.remove("show");
+  if(dock){
+    dock.classList.remove("is-hidden");
+    dock.style.animation="popIn .2s ease";
+  }
+  restartMiniPromoProgressBar();
+  startMiniPromoTimer();
+  showToast("🔼 ຂະຫຍາຍປ້າຍໂຄສະນາ VIP ແລ້ວ ✨");
+}
+
+function closePromo2x2(e){
+  if(e){e.stopPropagation();e.preventDefault();}
+  playClickSound();
+  isPromoClosed=true;
+  isPromoMinimized=false;
+  if(miniPromoTimer){clearInterval(miniPromoTimer);miniPromoTimer=null;}
+  const dock=$("miniPromo2x2Dock");
+  const pill=$("miniPromoMinimizedPill");
+  if(dock)dock.classList.add("is-hidden");
+  if(pill)pill.classList.remove("show");
+  showToast("🗑️ ລົບ/ປິດປ້າຍໂຄສະນາອອກແລ້ວ");
+}
+
+function handleMiniPromo2x2Click(){
+  if(isPromoMinimized||isPromoClosed)return;
+  playClickSound();
+  const curSlide=miniPromoSlides[miniPromoCurIdx];
+  if(!curSlide)return;
+  const card=$("card-"+curSlide.productId);
+  if(card){
+    selectPkg(curSlide.productId,curSlide.pkgIdx);
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    card.classList.remove("nudge-gentle");
+    void card.offsetWidth;
+    card.classList.add("nudge-gentle");
+    const r=card.getBoundingClientRect();
+    if(isGimmickEnabled)spawnClickSparkles(r.left+r.width/2,r.top+40);
+    const prod=products.find(p=>p.id===curSlide.productId);
+    if(prod)showToast(`✨ ເປີດແອັບ ${prod.name} ໃຫ້ແລ້ວ 🎀🐱`);
+  }
 }
 
 /* =========================================================================
-   PASTEL CARD FRAME SWITCHER (4 MODES, ZERO CLIPPING, FLUFFY BORDERS)
+   FRAME SWITCHER & PRODUCT RENDERING
    ========================================================================= */
-const FRAME_STORAGE_KEY="pmellow_card_frame_style_v2";
+const FRAME_STYLE_STORAGE_KEY="pmellow_card_frame_style_v2";
 const VALID_FRAME_MODES=["classic_pastel","rainbow_glow","crystal_ribbon","mixed_all"];
 let currentFrameMode="classic_pastel";
 
-function loadSavedFrameMode(){
+function loadSavedFrameStyle(){
   try{
-    const saved=localStorage.getItem(FRAME_STORAGE_KEY);
-    if(VALID_FRAME_MODES.includes(saved))currentFrameMode=saved;
+    const saved=localStorage.getItem(FRAME_STYLE_STORAGE_KEY);
+    if(saved&&VALID_FRAME_MODES.includes(saved)){
+      currentFrameMode=saved;
+    }
   }catch(e){}
+  updateFrameSwitcherButtons();
 }
 
-function getResolvedFrameForCard(idx){
+function updateFrameSwitcherButtons(){
+  document.querySelectorAll("#frameSwitcherBar .frame-sw-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.frameMode===currentFrameMode);
+  });
+}
+
+function resolveCardFrameType(idx){
   if(currentFrameMode==="mixed_all"){
     const cycle=["classic_pastel","rainbow_glow","crystal_ribbon"];
     return cycle[idx%cycle.length];
@@ -2412,837 +2819,741 @@ function getResolvedFrameForCard(idx){
   return currentFrameMode;
 }
 
-function buildCardFrameLayerHtml(frameType){
+function buildCardFrameDecorHtml(frameType){
   if(frameType==="rainbow_glow"){
-    return`
-      <div class="card-frame-layer">
-        <div class="rc-top-crown card-mascot-interactive" onclick="popMascotBubble(this,'ສາຍຮຸ້ງແມວ VIP 🌈🐱')" aria-hidden="true"><svg viewBox="0 0 176 42"><use href="#symRcTopCrown"/></svg></div>
-        <div class="rc-bottom-left" aria-hidden="true"><svg viewBox="0 0 118 40"><use href="#symRcBottomLeft"/></svg></div>
-        <div class="rc-bottom-right card-mascot-interactive" onclick="popMascotBubble(this,'ນຸ້ມຟູຟຸ້ງໆ ☁️✨')" aria-hidden="true"><svg viewBox="0 0 94 40"><use href="#symRcBottomRight"/></svg></div>
+    return `
+      <div class="card-frame-layer" aria-hidden="true">
+        <div class="rc-top-crown card-mascot-interactive" onclick="popMascotBubble(this,'ສາຍຮຸ້ງແມວ 🌈🐱')"><svg><use href="#symRcTopCrown"/></svg></div>
+        <div class="rc-bottom-left card-mascot-interactive" onclick="popMascotBubble(this,'ກ້ອນເມກນ້ອຍ ☁️💖')"><svg><use href="#symRcBottomLeft"/></svg></div>
+        <div class="rc-bottom-right card-mascot-interactive" onclick="popMascotBubble(this,'ຢູນິຄອນແມວ 🦄✨')"><svg><use href="#symRcBottomRight"/></svg></div>
       </div>
     `;
   }
   if(frameType==="crystal_ribbon"){
-    return`
-      <div class="card-frame-layer">
-        <div class="cr-top-tiara card-mascot-interactive" onclick="popMascotBubble(this,'ມົງກຸດເຈົ້າຍິງ VIP 👑💖')" aria-hidden="true"><svg viewBox="0 0 136 38"><use href="#symCrTopTiara"/></svg></div>
-        <div class="cr-bow-tl" aria-hidden="true"><svg viewBox="0 0 42 32"><use href="#symCrBowPink"/></svg></div>
-        <div class="cr-bow-tr" aria-hidden="true"><svg viewBox="0 0 42 32"><use href="#symCrBowMint"/></svg></div>
-        <div class="cr-bottom-kitties card-mascot-interactive" onclick="popMascotBubble(this,'ຄູ່ແຝດແມວໜ້າຮັກ 🐱🎀🐱')" aria-hidden="true"><svg viewBox="0 0 216 38"><use href="#symCrBottomKitties"/></svg></div>
+    return `
+      <div class="card-frame-layer" aria-hidden="true">
+        <div class="cr-top-tiara card-mascot-interactive" onclick="popMascotBubble(this,'ມົງກຸດເຈົ້າຍິງ 👑💎')"><svg><use href="#symCrTopTiara"/></svg></div>
+        <div class="cr-bow-tl"><svg><use href="#symCrBowPink"/></svg></div>
+        <div class="cr-bow-tr"><svg><use href="#symCrBowMint"/></svg></div>
+        <div class="cr-bottom-kitties card-mascot-interactive" onclick="popMascotBubble(this,'ຄູ່ແຝດເໝียว 🎀🐱')"><svg><use href="#symCrBottomKitties"/></svg></div>
       </div>
     `;
   }
-  return`
-    <div class="card-frame-layer">
-      <div class="card-top-cat-line card-mascot-interactive" onclick="popMascotBubble(this,'ເມີ້ຍວ~ ແຕະເລືອກເລີຍ 🐱💖')" aria-hidden="true"><svg viewBox="0 0 56 38"><use href="#symCatTop"/></svg></div>
-      <div class="card-corner-paw-bl" aria-hidden="true"><svg viewBox="0 0 36 30"><use href="#symCornerPaw"/></svg></div>
-      <div class="card-cloud-mascot card-mascot-interactive" onclick="popMascotBubble(this,'ເມກນ້ອຍພາສເທວ ☁️🌸')" aria-hidden="true"><svg viewBox="0 0 68 56"><use href="#symCloudMascot"/></svg></div>
+  return `
+    <div class="card-frame-layer" aria-hidden="true">
+      <div class="card-top-cat-line card-mascot-interactive" onclick="popMascotBubble(this,'ເມີ້ຍວ~ ພ້ອມສົ່ງ 🌸🐱')"><svg><use href="#symCatTop"/></svg></div>
+      <div class="card-corner-paw-bl"><svg><use href="#symCornerPaw"/></svg></div>
+      <div class="card-cloud-mascot card-mascot-interactive" onclick="popMascotBubble(this,'ຟຸ້ງໆ ໜ້າຮັກ ☁️🩵')"><svg><use href="#symCloudMascot"/></svg></div>
     </div>
   `;
-}
-
-function updateFrameSwitcherButtonsUI(){
-  document.querySelectorAll(".frame-sw-btn").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.frameMode===currentFrameMode);
-  });
 }
 
 function setCardFrameStyle(mode){
   if(!VALID_FRAME_MODES.includes(mode))return;
   currentFrameMode=mode;
-  try{localStorage.setItem(FRAME_STORAGE_KEY,mode)}catch(e){}
-  updateFrameSwitcherButtonsUI();
+  try{localStorage.setItem(FRAME_STYLE_STORAGE_KEY,mode)}catch(e){}
+  updateFrameSwitcherButtons();
   renderProducts();
   const labels={
-    classic_pastel:"🌸🐱 ປ່ຽນເປັນກອບພາສເທວຄລາສສິກແລ້ວ",
-    rainbow_glow:"🌈🐱 ປ່ຽນເປັນກອບສາຍຮຸ້ງແມວແລ້ວ",
-    crystal_ribbon:"👑🎀 ປ່ຽນເປັນກອບໂບຄຣິສຕັລແລ້ວ",
-    mixed_all:"✨ ປ່ຽນເປັນກອບຄລະທັງ 3 ແບບແລ້ວ"
+    classic_pastel:"🌸🐱 ກອບພາສເທວຄລາສສິກ",
+    rainbow_glow:"🌈🐱 ກອບສາຍຮຸ້ງແມວ",
+    crystal_ribbon:"👑🎀 ກອບໂບຄຣິສຕັລ",
+    mixed_all:"✨ ກອບຄລະທັງ 3 ແບບ"
   };
-  showToast(labels[mode]||"✨ ປ່ຽນລາຍກອບແລ້ວ");
+  showToast(`🖼️ ປ່ຽນເປັນ ${labels[mode]} ແລ້ວ!`);
 }
 
-/* =========================================================================
-   BOTTOM FLOATING NEON SHOP LOGO & 5-STAR CREDIT RATING SYSTEM
-   ========================================================================= */
-const RATING_STORAGE_KEY="pmellow_shop_ratings_v1";
-const ORDERS_COUNT_STORAGE_KEY="pmellow_total_orders_count_v1";
+let selectedPkg={},selectedOs={},cart=[],lastQuickBuySelection=null,pendingRepeatQuickOrder=null,isQuickBuySession=false,isQuickBuyMinimized=false,pendingFirstOrderItem=null,pendingFirstOrderSourceBtn=null,firstOrderProgressTimer=null,cancelProgressTimer=null;
+const WHATSAPP_NUMBER="8562056581224",FACEBOOK_URL="https://www.facebook.com/share/17b4w4J2nR/?mibextid=wwXIfr";
+const formatKip=n=>Number(n).toLocaleString("en-US")+" ກີບ";
 
-function loadRatingState(){
-  try{
-    const raw=localStorage.getItem(RATING_STORAGE_KEY);
-    if(raw){
-      const parsed=JSON.parse(raw);
-      return{
-        totalStars:Math.max(0,Number(parsed.totalStars)||0),
-        voterCount:Math.max(0,Math.floor(Number(parsed.voterCount)||0)),
-        credits:Math.max(0,Math.floor(Number(parsed.credits)||0))
-      };
-    }
-  }catch(e){}
-  return{totalStars:0,voterCount:0,credits:0};
-}
-
-function saveRatingState(st){
-  try{localStorage.setItem(RATING_STORAGE_KEY,JSON.stringify(st))}catch(e){}
-}
-
-function loadTotalOrdersCount(){
-  try{
-    const val=Number(localStorage.getItem(ORDERS_COUNT_STORAGE_KEY));
-    return Number.isFinite(val)&&val>=0?Math.floor(val):0;
-  }catch(e){return 0}
-}
-
-function saveTotalOrdersCount(count){
-  try{localStorage.setItem(ORDERS_COUNT_STORAGE_KEY,String(Math.max(0,Math.floor(count))))}catch(e){}
-}
-
-function updateTotalOrdersUI(animate=false){
-  const count=loadTotalOrdersCount();
-  const el=$("totalOrdersCount");
-  const pill=$("floatingOrderStatsBtn");
-  if(el)el.textContent=count.toLocaleString("en-US");
-  if(animate&&pill){
-    pill.classList.remove("is-counted");
-    void pill.offsetWidth;
-    pill.classList.add("is-counted");
-  }
-}
-
-function incrementTotalOrdersCount(){
-  const next=loadTotalOrdersCount()+1;
-  saveTotalOrdersCount(next);
-  updateTotalOrdersUI(true);
-}
-
-function showTotalOrdersToast(e){
-  if(e)e.stopPropagation();
-  const count=loadTotalOrdersCount();
-  const st=loadRatingState();
-  showToast(`🧾 ຍອດສັ່ງຊື້ລວມທັງໝົດ: ${count.toLocaleString("en-US")} ອໍເດີ • 🎟️ ສິດໃຫ້ດາວຄົງເຫຼືອ: ${st.credits} ສິດ 💖`);
-}
-
-function grantOrderRatingCredit(){
-  const st=loadRatingState();
-  st.credits+=1;
-  saveRatingState(st);
-  updateRatingUI();
-}
-
-function updateRatingUI(){
-  const st=loadRatingState();
-  const avg=st.voterCount>0?(st.totalStars/st.voterCount):0;
-  const avgEl=$("ratingAvgScore");
-  const parenEl=$("ratingVoterParen");
-  const creditEl=$("ratingCreditPill");
-  if(avgEl)avgEl.textContent=avg.toFixed(1);
-  if(parenEl)parenEl.textContent=`(ຈຳນວນຄົນໃຫ້ດາວ: ${st.voterCount.toLocaleString("en-US")} ຄົນ • Reviews)`;
-  if(creditEl){
-    creditEl.classList.toggle("has-credits",st.credits>0);
-    creditEl.innerHTML=st.credits>0
-      ?`🎟️ ສິດໃຫ້ດາວຂອງເຈົ້າ: <strong>${st.credits}</strong> ສິດ ✨ ແຕະເລືອກດາວ 1–5 ໄດ້ເລີຍ!`
-      :`🎟️ ສິດໃຫ້ດາວຂອງເຈົ້າ: <strong>0</strong> ສິດ (ທຸກໆ 1 ຍອດສັ່ງຊື້ = 1 ສິດໂຫວດ)`;
-  }
-  const litCount=Math.round(avg);
-  document.querySelectorAll("#floatingStarsRow .rating-star-btn").forEach(btn=>{
-    const starVal=Number(btn.dataset.star);
-    btn.classList.toggle("is-lit",starVal<=litCount&&st.voterCount>0);
-  });
-}
-
-function previewRatingStars(hoverStar){
-  const st=loadRatingState();
-  if(st.credits<=0)return;
-  document.querySelectorAll("#floatingStarsRow .rating-star-btn").forEach(btn=>{
-    const starVal=Number(btn.dataset.star);
-    btn.classList.toggle("is-preview",starVal<=hoverStar);
-  });
-}
-
-function clearPreviewRatingStars(){
-  document.querySelectorAll("#floatingStarsRow .rating-star-btn").forEach(btn=>{
-    btn.classList.remove("is-preview");
-  });
-}
-
-function triggerSequentialStarCascade(selectedStar,btnEl){
-  const buttons=Array.from(document.querySelectorAll("#floatingStarsRow .rating-star-btn"));
-  buttons.forEach(b=>{
-    const val=Number(b.dataset.star);
-    if(val<=selectedStar){
-      b.classList.remove("is-wave-pop");
-      void b.offsetWidth;
-      setTimeout(()=>{
-        b.classList.add("is-lit","is-wave-pop");
-        const ring=document.createElement("span");
-        ring.className="star-burst-ring";
-        ring.dataset.born=String(performance.now());
-        b.appendChild(ring);
-        setTimeout(()=>ring.remove(),480);
-      },(val-1)*65);
-    }
-  });
-  if(btnEl){
-    const r=btnEl.getBoundingClientRect();
-    spawnClickSparkles(r.left+r.width/2,r.top+r.height/2);
-  }
-}
-
-function rateShopStar(stars,btnEl){
-  const starCount=Math.min(5,Math.max(1,Math.floor(Number(stars)||5)));
-  const st=loadRatingState();
-  if(st.credits<=0){
-    const row=$("floatingStarsRow");
-    if(row){
-      row.classList.remove("no-credit-shake");
-      void row.offsetWidth;
-      row.classList.add("no-credit-shake");
-    }
-    showToast("🔒 ຕ້ອງສັ່ງຊື້ສິນຄ້າກ່ອນ ຈຶ່ງຈະໄດ້ຮັບສິດໃຫ້ດາວຮ້ານ (1 ອໍເດີ = 1 ສິດ) 🐱💖");
-    return;
-  }
-
-  st.credits-=1;
-  st.totalStars+=starCount;
-  st.voterCount+=1;
-  saveRatingState(st);
-  clearPreviewRatingStars();
-  triggerSequentialStarCascade(starCount,btnEl);
-
-  setTimeout(()=>{
-    updateRatingUI();
-  },starCount*65+140);
-
-  showToast(`⭐ ຂອບໃຈທີ່ໃຫ້ ${starCount} ດາວ! (ເຫຼືອສິດໂຫວດ ${st.credits} ສິດ) 💖🐱`);
-}
-
-/* =========================================================================
-   PRODUCT GRID RENDERING (WITH FLUFFY BORDERS & INTERACTIVE MASCOTS)
-   ========================================================================= */
 function renderProducts(){
   const g=$("productGrid");
   if(!g)return;
-  let h="";
-  PRODUCTS.forEach((p,idx)=>{
-    const si=selectedPkg[p.id]??0,pk=p.packages[si],co=selectedOS[p.id];
-    const resolvedFrame=getResolvedFrameForCard(idx);
-    const frameLayerHtml=buildCardFrameLayerHtml(resolvedFrame);
-    const pb=p.packages.map((item,i)=>`<button type="button" class="pkg-btn ${i===si?"active":""}" data-product-id="${p.id}" data-pkg-idx="${i}" onclick="selectPackage('${p.id}',${i})">${escapeHtml(getPkgText(item))}</button>`).join("");
-    h+=`<article class="product-card" data-product-id="${p.id}" data-frame="${resolvedFrame}">
-      ${frameLayerHtml}
-      <div class="product-card-surface">
-        <div class="card-body-top">
-          <div class="card-header">
-            <div class="app-icon-wrap"><div class="app-icon">${APP_ICONS[p.id]||""}</div></div>
-            <span class="app-badge">${escapeHtml(p.badge)}</span>
-          </div>
-          <h4 class="product-title">${escapeHtml(p.name)}</h4>
-          <p class="product-desc">${escapeHtml(p.desc)}</p>
-        </div>
-        <div class="card-body-bottom">
-          <div class="pkg-section-block">
-            <div class="pkg-section-heading">📅 ເລືອກແພັກເກັດ:</div>
-            <div class="pkg-list">${pb}</div>
-          </div>
-          <div class="card-os-block">
-            <div class="card-os-heading">
-              <span>📱 ເລືອກລະບົບມືຖື (ເລືອກ ຫຼື ບໍ່ເລືອກກໍໄດ້):</span>
-              <span class="card-os-status-tag" id="card-os-tag-${p.id}">${co?`✓ ${co}`:"ບໍ່ບັງຄັບ"}</span>
+  g.innerHTML=products.map((p,idx)=>{
+    if(selectedPkg[p.id]===undefined)selectedPkg[p.id]=0;
+    if(selectedOs[p.id]===undefined)selectedOs[p.id]=null;
+    const ap=p.packages[selectedPkg[p.id]];
+    const curOs=selectedOs[p.id];
+    const osBadgeText=curOs?`ເລືອກແລ້ວ: ${curOs}`:"ເລືອກໄດ້ຕອນຊຳລະ";
+    const frameType=resolveCardFrameType(idx);
+
+    return `
+      <article class="product-card" id="card-${p.id}" data-frame="${frameType}">
+        ${buildCardFrameDecorHtml(frameType)}
+        <div class="product-card-surface">
+          <div class="card-body-top">
+            <div class="card-header">
+              <div class="app-icon-wrap"><div class="app-icon">${p.logo}</div></div>
+              <span class="app-badge">✨ ${p.badge}</span>
             </div>
-            <div class="card-os-group">
-              <button type="button" class="card-os-btn ${co==="iOS"?"active":""}" id="card-os-ios-${p.id}" onclick="toggleCardOS('${p.id}','iOS')"><svg class="os-mini-svg" aria-hidden="true"><use href="#symAppleIcon"/></svg><span>iOS</span></button>
-              <button type="button" class="card-os-btn ${co==="Android"?"active":""}" id="card-os-android-${p.id}" onclick="toggleCardOS('${p.id}','Android')"><svg class="os-mini-svg" aria-hidden="true"><use href="#symAndroidIcon"/></svg><span>Android</span></button>
+            <h4 class="product-title"><span>${p.name}</span></h4>
+            <p class="product-desc">${p.desc}</p>
+            <div class="pkg-section-block">
+              <div class="pkg-section-heading"><span>📅</span><span>ເລືອກຈຳນວນມື້ໃຊ້ງານ:</span></div>
+              <div class="pkg-list">
+                ${p.packages.map((k,i)=>`<button type="button" class="pkg-btn ${i===selectedPkg[p.id]?"active":""}" onclick="selectPkg('${p.id}',${i})">${k.days} ມື້</button>`).join("")}
+              </div>
+            </div>
+            <div class="card-os-block" id="os-block-${p.id}">
+              <div class="card-os-heading">
+                <span>📱 ລະບົບມືຖື (ເລືອກໄດ້ເລີຍ ຫຼື ເລືອກໃນບິນ):</span>
+                <span class="card-os-status-tag" id="os-tag-${p.id}">${osBadgeText}</span>
+              </div>
+              <div class="card-os-group">
+                <button type="button" class="card-os-btn ${curOs==="iOS"?"active":""}" id="os-ios-${p.id}" onclick="toggleCardOs('${p.id}','iOS')">
+                  <svg class="os-mini-svg" aria-hidden="true"><use href="#symAppleIcon"/></svg><span>iOS</span>
+                </button>
+                <button type="button" class="card-os-btn ${curOs==="Android"?"active":""}" id="os-android-${p.id}" onclick="toggleCardOs('${p.id}','Android')">
+                  <svg class="os-mini-svg" aria-hidden="true"><use href="#symAndroidIcon"/></svg><span>Android</span>
+                </button>
+              </div>
             </div>
           </div>
-          <div class="price-row" id="price-row-${p.id}">
-            <span class="price-label" id="price-label-${p.id}">ແພັກເກັດ ${escapeHtml(getPkgText(pk))}:</span>
-            <span class="price-value" id="price-val-${p.id}">${formatKip(pk.price)}</span>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="btn-add" id="btn-add-${p.id}" onclick="addToCart('${p.id}',this)">🛒 ເພີ່ມໃສ່ກະຕ່າ</button>
-            <button type="button" class="btn-buy" onclick="quickBuy('${p.id}')">⚡ ສັ່ງຊື້ເລີຍ</button>
+          <div class="card-body-bottom">
+            <div class="price-row" id="price-row-${p.id}">
+              <span class="price-label" id="price-label-${p.id}">ລາຄາແພັກເກັດ (${ap.days} ມື້):</span>
+              <span class="price-value" id="price-${p.id}">${formatKip(ap.price)}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-add" onclick="addToCart('${p.id}',this)"><span>🛒</span><span>ເພີ່ມເຂົ້າກະຕ່າ</span></button>
+              <button type="button" class="btn-buy" onclick="quickBuy('${p.id}',this)"><span>⚡</span><span>ຊື້ເລີຍ</span></button>
+            </div>
           </div>
         </div>
-      </div>
-    </article>`;
-  });
-  g.innerHTML=h;
-  attachCardInteractiveTilt();
+      </article>
+    `;
+  }).join("");
 }
 
-function toggleCardOS(id,os){
-  selectedOS[id]=selectedOS[id]===os?null:os;
-  const c=selectedOS[id],ib=$(`card-os-ios-${id}`),ab=$(`card-os-android-${id}`),tg=$(`card-os-tag-${id}`);
-  if(ib)ib.classList.toggle("active",c==="iOS");
-  if(ab)ab.classList.toggle("active",c==="Android");
-  if(tg)tg.textContent=c?`✓ ${c}`:"ບໍ່ບັງຄັບ";
-  showToast(c?`📱 ເລືອກລະບົບ ${c} ແລ້ວ`:`🔄 ຍົກເລີກການເລືອກລະບົບມືຖືແລ້ວ`);
+function selectPkg(pid,idx){
+  selectedPkg[pid]=idx;
+  const p=products.find(x=>x.id===pid),c=$("card-"+pid);
+  if(c)c.querySelectorAll(".pkg-btn").forEach((b,i)=>b.classList.toggle("active",i===idx));
+  const pkg=p.packages[idx],pe=$("price-"+pid),pl=$("price-label-"+pid),pr=$("price-row-"+pid);
+  if(pl)pl.textContent=`ລາຄາແພັກເກັດ (${pkg.days} ມື້):`;
+  if(pe)pe.textContent=formatKip(pkg.price);
+  if(pr){pr.classList.remove("price-updated");void pr.offsetWidth;pr.classList.add("price-updated")}
 }
 
-function selectPackage(id,idx){
-  selectedPkg[id]=idx;
-  const p=PRODUCTS.find(x=>x.id===id);
-  if(!p)return;
-  const pk=p.packages[idx];
-  document.querySelectorAll(`.pkg-btn[data-product-id="${id}"]`).forEach((b,i)=>b.classList.toggle("active",i===idx));
-  const l=$(`price-label-${id}`),v=$(`price-val-${id}`),r=$(`price-row-${id}`);
-  if(l)l.textContent=`ແພັກເກັດ ${getPkgText(pk)}:`;
-  if(v)v.textContent=formatKip(pk.price);
-  if(r){r.classList.remove("price-updated");void r.offsetWidth;r.classList.add("price-updated")}
+function toggleCardOs(pid,osName){
+  const nextOs=selectedOs[pid]===osName?null:osName;
+  selectedOs[pid]=nextOs;
+  const iosBtn=$("os-ios-"+pid),andBtn=$("os-android-"+pid),tagEl=$("os-tag-"+pid);
+  if(iosBtn)iosBtn.classList.toggle("active",nextOs==="iOS");
+  if(andBtn)andBtn.classList.toggle("active",nextOs==="Android");
+  if(tagEl)tagEl.textContent=nextOs?`ເລືອກແລ້ວ: ${nextOs}`:"ເລືອກໄດ້ຕອນຊຳລະ";
 }
 
-function populateAddMoreProductSelect(){
-  const s=$("addMoreProductSelect");
-  if(!s)return;
-  let h="";
-  PRODUCTS.forEach(p=>{
-    p.packages.forEach((pk,i)=>{
-      h+=`<option value="${p.id}|${i}">${escapeHtml(p.name)} — ${escapeHtml(getPkgText(pk))} (${formatKip(pk.price)})</option>`;
-    });
-  });
-  s.innerHTML=h;
-  updateAddMoreOsShortcutUI();
+/* =========================================================================
+   CART, IN-CART OS TOGGLE, & ORDER FLOWS
+   ========================================================================= */
+function buildCartKey(pid,days,os){return `${pid}-${days}-${os||"NONE"}`}
+
+function getSelectedItemFromCard(pid){
+  const p=products.find(x=>x.id===pid);
+  const pkg=p.packages[selectedPkg[pid]||0];
+  const os=selectedOs[pid]||null;
+  return {key:buildCartKey(pid,pkg.days,os),id:pid,name:p.name,days:pkg.days,price:pkg.price,os,qty:1};
 }
 
-function toggleAddMoreOsShortcut(os){
-  addMoreSelectedOS=(addMoreSelectedOS===os)?null:os;
-  updateAddMoreOsShortcutUI();
-  showToast(addMoreSelectedOS?`📱 ເລືອກລະບົບ ${addMoreSelectedOS} ສຳລັບລາຍການໃໝ່ແລ້ວ`:"🔄 ບໍ່ລະບຸລະບົບມືຖື");
+function flyBubbleToCart(sourceBtn,onArrive){
+  const cartTarget=$("floatingCartBtn")||$("topCartBtn");
+  if(!sourceBtn||!cartTarget){if(typeof onArrive==="function")onArrive();return}
+  const srcRect=sourceBtn.getBoundingClientRect(),dstRect=cartTarget.getBoundingClientRect();
+  const startX=srcRect.left+srcRect.width/2,startY=srcRect.top+srcRect.height/2;
+  const endX=dstRect.left+dstRect.width/2,endY=dstRect.top+dstRect.height/2;
+  const bubble=document.createElement("div");
+  bubble.className="flying-cart-bubble";
+  bubble.dataset.born=String(performance.now());
+  bubble.innerHTML="🛒";
+  bubble.style.left=startX+"px";
+  bubble.style.top=startY+"px";
+  document.body.appendChild(bubble);
+  const ctrlX=(startX+endX)/2+(startX>endX?-34:34),ctrlY=Math.min(startY,endY)-80;
+  const duration=460;
+  let startTs=null;
+  function step(ts){
+    if(!startTs)startTs=ts;
+    const t=Math.min(1,(ts-startTs)/duration),ease=1-Math.pow(1-t,3),inv=1-ease;
+    const curX=inv*inv*startX+2*inv*ease*ctrlX+ease*ease*endX;
+    const curY=inv*inv*startY+2*inv*ease*ctrlY+ease*ease*endY;
+    const scale=1+Math.sin(t*Math.PI)*.34-ease*.32;
+    bubble.style.left=curX+"px";
+    bubble.style.top=curY+"px";
+    bubble.style.transform=`translate3d(-50%,-50%,0) scale(${scale.toFixed(3)}) rotate(${(ease*360).toFixed(0)}deg)`;
+    bubble.style.opacity=t>.84?String(1-(t-.84)/.16):"1";
+    if(t<1)requestAnimationFrame(step);
+    else{
+      bubble.remove();
+      cartTarget.classList.remove("catch-bounce-2x");
+      void cartTarget.offsetWidth;
+      cartTarget.classList.add("catch-bounce-2x");
+      setTimeout(()=>cartTarget.classList.remove("catch-bounce-2x"),380);
+      if(typeof onArrive==="function")onArrive();
+    }
+  }
+  requestAnimationFrame(step);
 }
 
-function updateAddMoreOsShortcutUI(){
-  const iosBtn=$("addMoreOsIosBtn"),andBtn=$("addMoreOsAndroidBtn");
-  if(iosBtn)iosBtn.classList.toggle("active-ios",addMoreSelectedOS==="iOS");
-  if(andBtn)andBtn.classList.toggle("active-android",addMoreSelectedOS==="Android");
-}
-
-function toggleAddMorePicker(f){
-  const r=$("addMorePickerRow");
-  if(!r)return;
-  const o=typeof f==="boolean"?f:!r.classList.contains("open");
-  r.classList.toggle("open",o);
-  if(o)populateAddMoreProductSelect();
-}
-
-function confirmAddMoreProductInCart(){
-  const s=$("addMoreProductSelect");
-  if(!s||!s.value)return;
-  const[pid,pis]=s.value.split("|"),p=PRODUCTS.find(x=>x.id===pid),pk=p?p.packages[Number(pis)]:null;
-  if(!p||!pk)return;
-  const co=addMoreSelectedOS||selectedOS[p.id]||null;
-  const pTxt=getPkgText(pk);
-  const k=`${p.id}_${pTxt}_${co||"NONE"}`,ex=cart.find(i=>i.key===k);
+function addItemDirectlyToCart(item){
+  const ex=cart.find(c=>c.key===item.key);
   if(ex)ex.qty+=1;
-  else cart.push({key:k,id:p.id,name:p.name,days:pk.days,periodText:pTxt,price:pk.price,os:co,qty:1});
+  else cart.push({...item,qty:1});
+  isQuickBuySession=false;
+  lastQuickBuySelection=null;
+  isQuickBuyMinimized=false;
   updateCartUI();
-  notifyCartPageChange();
-  showToast(`➕ ເພີ່ມ ${p.name} (${pTxt}${co?" • "+co:""}) ແລ້ວ`);
+  updateMinimizedBarUI();
 }
 
-function setCartItemOS(idx,os){
-  const item=cart[idx];
-  if(!item)return;
-  const nextOs=(item.os===os)?null:os;
-  const pTxt=item.periodText||`${item.days} ມື້`;
-  const targetKey=`${item.id}_${pTxt}_${nextOs||"NONE"}`;
-  const existingIdx=cart.findIndex((other,i)=>i!==idx&&other.key===targetKey);
-  if(existingIdx!==-1){
-    cart[existingIdx].qty+=item.qty;
-    cart.splice(idx,1);
-  }else{
-    item.os=nextOs;
-    item.key=targetKey;
+function addToCart(pid,btnEl){
+  const item=getSelectedItemFromCard(pid);
+  if(cart.length===0){
+    openFirstOrderConfirmPopup(item,btnEl);
+    return;
   }
-  updateCartUI();
-  notifyCartPageChange();
-  showToast(nextOs?`📱 ປ່ຽນລະບົບເປັນ ${nextOs} ແລ້ວ`:`🔄 ຍົກເລີກການເລືອກລະບົບແລ້ວ`);
+  flyBubbleToCart(btnEl,()=>{
+    addItemDirectlyToCart(item);
+    const osSuffix=item.os?` • ${item.os}`:"";
+    showToast(`🛒 ເພີ່ມ ${item.name} (${item.days} ມື້${osSuffix}) ເຂົ້າກະຕ່າແລ້ວ ✨`);
+  });
 }
 
-function animateFlyingProductToCart(se,cb){
-  const fc=$("floatingCartBtn"),tc=$("topCartBtn");
-  let tg=fc;
-  if(!tg||tg.offsetParent===null)tg=tc;
-  if(!se||!tg){if(cb)cb();return}
-  const sr=se.getBoundingClientRect(),tr=tg.getBoundingClientRect();
-  const sx=sr.left+sr.width/2,sy=sr.top+sr.height/2,ex=tr.left+tr.width/2,ey=tr.top+tr.height/2;
-  const b=document.createElement("div");
-  b.className="flying-cart-bubble";
-  b.dataset.born=String(performance.now());
-  b.innerHTML="🎀";
-  document.body.appendChild(b);
-  const cx=(sx+ex)/2+(sx>ex?-35:35),cy=Math.min(sy,ey)-95;
-  const a=b.animate([
-    {transform:`translate3d(${sx-22}px,${sy-22}px,0) scale(1)`,opacity:1},
-    {transform:`translate3d(${cx-22}px,${cy-22}px,0) scale(1.12)`,opacity:1,offset:.52},
-    {transform:`translate3d(${ex-22}px,${ey-22}px,0) scale(.35)`,opacity:.25}
-  ],{duration:360,easing:"cubic-bezier(.22,.85,.32,1)",fill:"forwards"});
-  a.onfinish=()=>{b.remove();triggerCartCatchCelebration();if(cb)cb()};
-}
-
-function triggerCartCatchCelebration(){
-  const fc=$("floatingCartBtn");
-  if(fc){fc.classList.remove("catch-bounce-2x");void fc.offsetWidth;fc.classList.add("catch-bounce-2x")}
-  const tc=$("topCartBtn");
-  if(tc){
-    tc.classList.remove("top-cart-flare");
-    void tc.offsetWidth;
-    tc.classList.add("top-cart-flare");
-    const g=document.createElement("span");
-    g.className="top-cart-fire-glow";
-    g.dataset.born=String(performance.now());
-    tc.appendChild(g);
-    setTimeout(()=>g.remove(),320);
-  }
-}
-
-function showFirstOrderConfirmPopup(sn,act){
-  pendingFirstOrderAction=act;
-  const ov=$("firstOrderOverlay"),ls=$("firstOrderLoadingStage"),cs=$("firstOrderContentStage"),pt=$("firstOrderPctText"),pf=$("firstOrderProgressFill"),si=$("firstOrderShortItem");
-  if(!ov)return;
-  if(firstOrderInterval)clearInterval(firstOrderInterval);
-  if(si)si.textContent=`"${sn}"`;
+function openFirstOrderConfirmPopup(item,sourceBtn){
+  pendingFirstOrderItem=item;
+  pendingFirstOrderSourceBtn=sourceBtn||null;
+  const ov=$("firstOrderOverlay"),ls=$("firstOrderLoadingStage"),cs=$("firstOrderContentStage");
+  const pt=$("firstOrderPctText"),pf=$("firstOrderProgressFill"),si=$("firstOrderShortItem");
+  const osSuffix=item.os?` (${item.days} ມື້ • ${item.os})`:` (${item.days} ມື້)`;
+  if(si)si.textContent=`"${item.name}${osSuffix}"`;
   if(ls)ls.style.display="flex";
   if(cs)cs.style.display="none";
   if(pt)pt.textContent="1%";
   if(pf)pf.style.width="1%";
-  ov.classList.add("open");
-  let pc=1;
-  firstOrderInterval=setInterval(()=>{
-    pc+=18;
-    if(pc>=100){
-      pc=100;
-      if(pt)pt.textContent="100%";
-      if(pf)pf.style.width="100%";
-      clearInterval(firstOrderInterval);
-      firstOrderInterval=null;
-      setTimeout(()=>{if(ls)ls.style.display="none";if(cs)cs.style.display="flex"},60);
-    }else{
-      if(pt)pt.textContent=pc+"%";
-      if(pf)pf.style.width=pc+"%";
+  if(ov)ov.classList.add("open");
+  if(firstOrderProgressTimer)clearInterval(firstOrderProgressTimer);
+  const st=performance.now();
+  firstOrderProgressTimer=setInterval(()=>{
+    const p=Math.min(100,Math.max(1,Math.round((performance.now()-st)/220*100)));
+    if(pt)pt.textContent=p+"%";
+    if(pf)pf.style.width=p+"%";
+    if(p>=100){
+      clearInterval(firstOrderProgressTimer);
+      firstOrderProgressTimer=null;
+      setTimeout(()=>{
+        if(ls)ls.style.display="none";
+        if(cs)cs.style.display="flex";
+      },60);
     }
-  },22);
+  },16);
 }
 
 function cancelFirstOrderPopup(){
-  if(firstOrderInterval){clearInterval(firstOrderInterval);firstOrderInterval=null}
-  pendingFirstOrderAction=null;
+  if(firstOrderProgressTimer){clearInterval(firstOrderProgressTimer);firstOrderProgressTimer=null}
+  pendingFirstOrderItem=null;
+  pendingFirstOrderSourceBtn=null;
   const ov=$("firstOrderOverlay");
   if(ov)ov.classList.remove("open");
-  showToast("↩️ ຍ້ອນກັບຫຼັງແລ້ວ ເລືອກແພັກເກັດໃໝ່ໄດ້ເລີຍ");
 }
 
 function confirmFirstOrderPopup(){
-  if(firstOrderInterval){clearInterval(firstOrderInterval);firstOrderInterval=null}
+  if(firstOrderProgressTimer){clearInterval(firstOrderProgressTimer);firstOrderProgressTimer=null}
   const ov=$("firstOrderOverlay");
   if(ov)ov.classList.remove("open");
-  const a=pendingFirstOrderAction;
-  pendingFirstOrderAction=null;
-  if(typeof a==="function")a();
+  const item=pendingFirstOrderItem,btn=pendingFirstOrderSourceBtn;
+  pendingFirstOrderItem=null;
+  pendingFirstOrderSourceBtn=null;
+  if(!item)return;
+  flyBubbleToCart(btn,()=>{
+    addItemDirectlyToCart(item);
+    const osSuffix=item.os?` • ${item.os}`:"";
+    showToast(`🛒 ຢືນຢັນເພີ່ມ ${item.name} (${item.days} ມື້${osSuffix}) ເຂົ້າກະຕ່າແລ້ວ ✨`);
+  });
 }
 
-function executeAddProductToCart(p,pk,co,be){
-  const pTxt=getPkgText(pk);
-  const k=`${p.id}_${pTxt}_${co||"NONE"}`,ex=cart.find(i=>i.key===k);
-  if(ex)ex.qty+=1;
-  else cart.push({key:k,id:p.id,name:p.name,days:pk.days,periodText:pTxt,price:pk.price,os:co,qty:1});
-  animateFlyingProductToCart(be,()=>updateCartUI());
-  showToast(`🛒 ເພີ່ມ ${p.name} (${pTxt}${co?" • "+co:""}) ແລ້ວ!`);
+function updateMinimizedBarUI(){
+  const bar=$("minimizedOrderBar"),qb=$("minimizedOrderQtyBadge");
+  const tq=cart.reduce((s,c)=>s+c.qty,0);
+  if(qb)qb.textContent=tq;
+  if(bar)bar.classList.toggle("show",isQuickBuyMinimized&&tq>0);
 }
 
-function addToCart(id,be){
-  const p=PRODUCTS.find(x=>x.id===id),pk=p.packages[selectedPkg[id]],co=selectedOS[id]||null,s=be||$(`btn-add-${id}`);
-  if(cart.length===0&&!pendingQuickBuyItem){
-    showFirstOrderConfirmPopup(`${p.name} (${getPkgText(pk)})`,()=>executeAddProductToCart(p,pk,co,s));
-    return;
-  }
-  executeAddProductToCart(p,pk,co,s);
+function minimizeQuickBuyOrderSheet(){
+  const modal=$("cartModal"),sheet=$("cartSheetEl");
+  if(!modal||!modal.classList.contains("open"))return;
+  isQuickBuyMinimized=true;
+  if(sheet)sheet.classList.add("sliding-down");
+  setTimeout(()=>{
+    modal.classList.remove("open");
+    if(sheet)sheet.classList.remove("sliding-down");
+    updateMinimizedBarUI();
+    showToast("➖ ຫຍໍ້ໜ້າລາຍການສັ່ງຊື້ແລ້ວ ກົດເລືອກສິນຄ້າເພີ່ມໄດ້ເລີຍ 🎀");
+  },150);
 }
 
-function quickBuy(id){
-  const p=PRODUCTS.find(x=>x.id===id),pk=p.packages[selectedPkg[id]],co=selectedOS[id]||null;
-  const pTxt=getPkgText(pk);
-  const qItem={key:`${p.id}_${pTxt}_${co||"NONE"}`,id:p.id,name:p.name,days:pk.days,periodText:pTxt,price:pk.price,os:co,qty:1};
-  const hasExistingOrder=cart.length>0||Boolean(pendingQuickBuyItem);
-  if(hasExistingOrder){
-    pendingRepeatQuickBuy=qItem;
-    const prevEl=$("repeatOrderItemPreview"),ov=$("repeatOrderOverlay");
-    if(prevEl)prevEl.textContent=`🛍️ ${qItem.name} (${qItem.periodText}${qItem.os?" • "+qItem.os:""}) — ${formatKip(qItem.price)}`;
-    if(ov)ov.classList.add("open");
-    return;
-  }
-  startQuickBuyDirectFlow(qItem);
-}
-
-function startQuickBuyDirectFlow(qItem){
-  pendingQuickBuyItem=qItem;
-  isMinimizedQuickBuy=false;
+function restoreMinimizedOrderSheet(){
+  isQuickBuyMinimized=false;
   updateMinimizedBarUI();
-  openQuickBuyProgressLoader(()=>openCartAsQuickOrderSheet());
+  updateCartUI();
+  const modal=$("cartModal");
+  if(modal)modal.classList.add("open");
 }
 
-function openQuickBuyProgressLoader(doneCb){
-  const ov=$("loadingOverlay"),tl=$("loadingCardTitle"),sb=$("loadingCardSub"),ex=$("quickBuyLoaderExtras"),pt=$("quickBuyPctDisplay"),pf=$("quickBuyProgressFill");
-  if(!ov){if(doneCb)doneCb();return}
-  if(quickBuyInterval){clearInterval(quickBuyInterval);quickBuyInterval=null}
-  if(tl)tl.textContent="ກຳລັງເປີດໜ້າລາຍການສັ່ງຊື້... 🎀";
-  if(sb)sb.textContent="ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🐱✨";
+function notifyCartPageChange(){
+  if(cart.length===0&&isQuickBuyMinimized){
+    isQuickBuyMinimized=false;
+    updateMinimizedBarUI();
+  }
+}
+
+function startQuickBuyWithLoading(item){
+  const ov=$("loadingOverlay"),ti=$("loadingCardTitle"),su=$("loadingCardSub");
+  const ex=$("quickBuyLoaderExtras"),pd=$("quickBuyPctDisplay"),pf=$("quickBuyProgressFill");
+  if(ti)ti.textContent="ກຳລັງເປີດໜ້າລາຍການສັ່ງຊື້... ⚡";
+  if(su)su.textContent=`ກຳລັງຈັດກຽມ ${item.name} (${item.days} ມື້) 🎀🐱`;
   if(ex)ex.style.display="block";
-  if(pt)pt.textContent="1%";
+  if(pd)pd.textContent="1%";
   if(pf)pf.style.width="1%";
-  ov.classList.add("open");
-  let pc=1;
-  quickBuyInterval=setInterval(()=>{
-    pc+=18;
-    if(pc>=100){
-      pc=100;
-      if(pt)pt.textContent="100%";
-      if(pf)pf.style.width="100%";
-      clearInterval(quickBuyInterval);
-      quickBuyInterval=null;
+  if(ov)ov.classList.add("open");
+  const st=performance.now();
+  const tm=setInterval(()=>{
+    const p=Math.min(100,Math.max(1,Math.round((performance.now()-st)/240*100)));
+    if(pd)pd.textContent=p+"%";
+    if(pf)pf.style.width=p+"%";
+    if(p>=100){
+      clearInterval(tm);
       setTimeout(()=>{
-        ov.classList.remove("open");
+        if(ov)ov.classList.remove("open");
         if(ex)ex.style.display="none";
-        if(tl)tl.textContent="ກຳລັງສ້າງໃບບິນ... 🧾";
-        if(sb)sb.textContent="ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱";
-        if(doneCb)doneCb();
-      },70);
-    }else{
-      if(pt)pt.textContent=pc+"%";
-      if(pf)pf.style.width=pc+"%";
+        if(ti)ti.textContent="ກຳລັງສ້າງໃບບິນ... 🧾";
+        if(su)su.textContent="ກະລຸນາລໍຖ້າຄາວໜຶ່ງ 🎀🐱";
+        cart=[{...item,qty:1}];
+        isQuickBuySession=true;
+        lastQuickBuySelection={...item};
+        isQuickBuyMinimized=false;
+        updateMinimizedBarUI();
+        updateCartUI();
+        toggleCart(true);
+      },50);
     }
-  },22);
+  },16);
 }
 
-function closeRepeatOrderModal(){
+function quickBuy(pid,btnEl){
+  const newItem=getSelectedItemFromCard(pid);
+  if(cart.length===0){
+    startQuickBuyWithLoading(newItem);
+    return;
+  }
+  const hasSameItem=cart.some(c=>c.id===newItem.id&&c.days===newItem.days);
+  if(isQuickBuySession&&cart.length===1&&hasSameItem){
+    const cur=cart[0];
+    if(newItem.os&&!cur.os){
+      cur.os=newItem.os;
+      cur.key=buildCartKey(cur.id,cur.days,cur.os);
+      updateCartUI();
+    }
+    isQuickBuyMinimized=false;
+    updateMinimizedBarUI();
+    toggleCart(true);
+    return;
+  }
+  openRepeatQuickOrderModal(newItem,btnEl);
+}
+
+function openRepeatQuickOrderModal(item,sourceBtn){
+  pendingRepeatQuickOrder={item,sourceBtn};
+  const pv=$("repeatOrderItemPreview");
+  const osSuffix=item.os?` • ${item.os}`:"";
+  if(pv)pv.textContent=`✨ ${item.name} (${item.days} ມື້${osSuffix}) • ${formatKip(item.price)}`;
+  const ov=$("repeatOrderOverlay");
+  if(ov)ov.classList.add("open");
+}
+
+function closeRepeatQuickOrderModal(){
+  pendingRepeatQuickOrder=null;
   const ov=$("repeatOrderOverlay");
   if(ov)ov.classList.remove("open");
 }
 
 function confirmAddRepeatQuickOrder(){
-  const newItem=pendingRepeatQuickBuy;
-  pendingRepeatQuickBuy=null;
-  closeRepeatOrderModal();
-  if(!newItem)return;
-  if(pendingQuickBuyItem){
-    cart.push(pendingQuickBuyItem);
-    pendingQuickBuyItem=null;
-  }
-  const ex=cart.find(i=>i.key===newItem.key);
-  if(ex)ex.qty+=1;
-  else cart.push(newItem);
-  isMinimizedQuickBuy=false;
-  updateMinimizedBarUI();
-  updateCartUI();
-  notifyCartPageChange();
-  openQuickBuyProgressLoader(()=>openCartAsQuickOrderSheet());
-  showToast(`➕ ເພີ່ມ ${newItem.name} (${newItem.periodText}) ເຂົ້າລາຍການແລ້ວ!`);
+  const payload=pendingRepeatQuickOrder;
+  closeRepeatQuickOrderModal();
+  if(!payload||!payload.item)return;
+  const {item,sourceBtn}=payload;
+  flyBubbleToCart(sourceBtn,()=>{
+    const ex=cart.find(c=>c.key===item.key);
+    if(ex)ex.qty+=1;
+    else cart.push({...item,qty:1});
+    isQuickBuySession=false;
+    lastQuickBuySelection=null;
+    isQuickBuyMinimized=false;
+    updateMinimizedBarUI();
+    updateCartUI();
+    const osSuffix=item.os?` • ${item.os}`:"";
+    showToast(`🛒 ເພີ່ມ ${item.name} (${item.days} ມື້${osSuffix}) ເຂົ້າກະຕ່າແລ້ວ ✨`);
+  });
 }
 
 function goBackToOrderListFromRepeat(){
-  pendingRepeatQuickBuy=null;
-  closeRepeatOrderModal();
-  isMinimizedQuickBuy=false;
+  closeRepeatQuickOrderModal();
+  isQuickBuyMinimized=false;
   updateMinimizedBarUI();
-  openCartAsQuickOrderSheet();
-}
-
-function goBackToHomeFromRepeat(){
-  pendingRepeatQuickBuy=null;
-  closeRepeatOrderModal();
-  showToast("🏠 ກັບມາໜ້າຫຼັກແລ້ວ ເລືອກເບິ່ງສິນຄ້າໄດ້ເລີຍ 🌸");
-}
-
-function openCartAsQuickOrderSheet(){
-  if(pendingQuickBuyItem&&cart.length===0){
-    cart.push(pendingQuickBuyItem);
-    pendingQuickBuyItem=null;
-  }
   updateCartUI();
-  const s=$("cartSheetEl"),m=$("cartModal");
-  if(s)s.classList.remove("sliding-down");
-  if(m)m.classList.add("open");
-}
-
-function notifyCartPageChange(){
-  if(isMinimizedQuickBuy)updateMinimizedBarUI();
-}
-
-function minimizeQuickBuyOrderSheet(){
-  const s=$("cartSheetEl"),m=$("cartModal");
-  if(cart.length===0&&!pendingQuickBuyItem){if(m)m.classList.remove("open");return}
-  if(s)s.classList.add("sliding-down");
-  setTimeout(()=>{
-    if(m)m.classList.remove("open");
-    if(s)s.classList.remove("sliding-down");
-    isMinimizedQuickBuy=true;
-    updateMinimizedBarUI();
-    showToast("➖ ຫຍໍ້ໜ້າລາຍການໄວ້ແລ້ວ! ເລືອກສິນຄ້າເພີ່ມໄດ້ເລີຍ 🛒");
-  },150);
-}
-
-function restoreMinimizedOrderSheet(){
-  isMinimizedQuickBuy=false;
-  updateMinimizedBarUI();
   toggleCart(true);
 }
 
-function updateMinimizedBarUI(){
-  const b=$("minimizedOrderBar"),q=$("minimizedOrderQtyBadge");
-  if(!b)return;
-  const t=cart.reduce((s,i)=>s+i.qty,0)+(pendingQuickBuyItem?pendingQuickBuyItem.qty:0);
-  if(isMinimizedQuickBuy&&t>0){
-    if(q)q.textContent=t+" ລາຍການ";
-    b.classList.add("show");
-  }else{
-    b.classList.remove("show");
-    if(t===0)isMinimizedQuickBuy=false;
-  }
+function goBackToHomeFromRepeat(){
+  closeRepeatQuickOrderModal();
+  showToast("🏠 ກັບມາໜ້າຫຼັກແລ້ວ ເລືອກສິນຄ້າໄດ້ເລີຍ 🌸");
 }
 
 function handleCartCloseClick(){
-  if(cart.length===0&&!pendingQuickBuyItem){toggleCart(false);return}
+  if(cart.length===0){toggleCart(false);return}
   openCancelConfirmationModal();
 }
 
 function openCancelConfirmationModal(){
-  const ov=$("cancelConfirmOverlay"),ar=$("cancelCircleArc"),pt=$("cancelCirclePct"),st=$("cancelConfirmStatusText"),pb=$("cancelConfirmPromptBody"),cw=$("cancelCircleLoaderWrap");
-  if(!ov)return;
-  if(cancelConfirmInterval){clearInterval(cancelConfirmInterval);cancelConfirmInterval=null}
-  const c=251.327;
+  const ov=$("cancelConfirmOverlay"),cw=$("cancelCircleLoaderWrap"),st=$("cancelConfirmStatusText");
+  const pb=$("cancelConfirmPromptBody"),ar=$("cancelCircleArc"),pt=$("cancelCirclePct");
   if(cw)cw.style.display="flex";
   if(st){st.style.display="block";st.textContent="ກຳລັງໂຫຼດໜ້າຕ່າງຢືນຢັນ..."}
   if(pb)pb.style.display="none";
+  const circ=251.327;
+  if(ar)ar.style.strokeDashoffset=String(circ);
   if(pt)pt.textContent="1%";
-  if(ar)ar.style.strokeDashoffset=c*(1-.01);
-  ov.classList.add("open");
-  let p=1;
-  cancelConfirmInterval=setInterval(()=>{
-    p+=18;
-    if(p>=100){
-      p=100;
-      if(pt)pt.textContent="100%";
-      if(ar)ar.style.strokeDashoffset=0;
-      clearInterval(cancelConfirmInterval);
-      cancelConfirmInterval=null;
+  if(ov)ov.classList.add("open");
+  if(cancelProgressTimer)clearInterval(cancelProgressTimer);
+  const start=performance.now();
+  cancelProgressTimer=setInterval(()=>{
+    const pct=Math.min(100,Math.max(1,Math.round((performance.now()-start)/240*100)));
+    if(pt)pt.textContent=pct+"%";
+    if(ar)ar.style.strokeDashoffset=String(circ*(1-pct/100));
+    if(pct>=100){
+      clearInterval(cancelProgressTimer);
+      cancelProgressTimer=null;
       setTimeout(()=>{
         if(cw)cw.style.display="none";
         if(st)st.style.display="none";
         if(pb)pb.style.display="flex";
       },60);
-    }else{
-      if(pt)pt.textContent=p+"%";
-      if(ar)ar.style.strokeDashoffset=c*(1-p/100);
     }
-  },22);
+  },16);
 }
 
 function keepCartAndReturn(){
-  if(cancelConfirmInterval){clearInterval(cancelConfirmInterval);cancelConfirmInterval=null}
+  if(cancelProgressTimer){clearInterval(cancelProgressTimer);cancelProgressTimer=null}
   const ov=$("cancelConfirmOverlay");
   if(ov)ov.classList.remove("open");
-  if(isMinimizedQuickBuy)restoreMinimizedOrderSheet();
-  else toggleCart(true);
+  if(!$("cartModal").classList.contains("open")&&!isQuickBuyMinimized)toggleCart(true);
 }
 
 function confirmDeleteAndCancelCart(){
-  if(cancelConfirmInterval){clearInterval(cancelConfirmInterval);cancelConfirmInterval=null}
-  cart=[];
-  pendingQuickBuyItem=null;
-  pendingRepeatQuickBuy=null;
-  isMinimizedQuickBuy=false;
-  const n=$("orderNote");
-  if(n)n.value="";
-  updateCartUI();
-  updateMinimizedBarUI();
-  const ov=$("cancelConfirmOverlay"),cm=$("cartModal");
+  if(cancelProgressTimer){clearInterval(cancelProgressTimer);cancelProgressTimer=null}
+  const ov=$("cancelConfirmOverlay");
   if(ov)ov.classList.remove("open");
-  if(cm)cm.classList.remove("open");
-  showToast("🗑️ ລຶບລ້າງລາຍການ ແລະ ຍົກເລີກບິນສຳເລັດແລ້ວ");
+  cart=[];
+  isQuickBuySession=false;
+  lastQuickBuySelection=null;
+  isQuickBuyMinimized=false;
+  const noteEl=$("orderNote");
+  if(noteEl)noteEl.value="";
+  updateMinimizedBarUI();
+  updateCartUI();
+  toggleCart(false);
+  showToast("🗑️ ຍົກເລີກ ແລະ ລຶບລາຍການໃນບິນຮຽບຮ້ອຍແລ້ວ");
+}
+
+function toggleAddMorePicker(){
+  const row=$("addMorePickerRow");
+  if(!row)return;
+  const willOpen=!row.classList.contains("open");
+  row.classList.toggle("open",willOpen);
+  if(willOpen){
+    populateAddMoreSelect();
+    updateAddMoreOsShortcutUI();
+  }
+}
+
+function populateAddMoreSelect(){
+  const sel=$("addMoreProductSelect");
+  if(!sel)return;
+  sel.innerHTML=products.map(p=>p.packages.map(pkg=>`<option value="${p.id}|${pkg.days}">${p.name} — ${pkg.days} ມື້ (${formatKip(pkg.price)})</option>`).join("")).join("");
+}
+
+function getTargetCartItemForShortcut(){
+  if(!cart.length)return null;
+  const missing=cart.find(c=>!c.os);
+  return missing||cart[cart.length-1];
+}
+
+function updateAddMoreOsShortcutUI(){
+  const iosBtn=$("addMoreOsIosBtn"),andBtn=$("addMoreOsAndroidBtn");
+  if(!iosBtn||!andBtn)return;
+  const target=getTargetCartItemForShortcut();
+  const curOs=target?target.os:null;
+  iosBtn.classList.toggle("active-ios",curOs==="iOS");
+  andBtn.classList.toggle("active-android",curOs==="Android");
+}
+
+function toggleAddMoreOsShortcut(osName){
+  const target=getTargetCartItemForShortcut();
+  if(!target){showToast("🛒 ກະລຸນາເພີ່ມສິນຄ້າກ່ອນເລືອກລະບົບ");return}
+  const idx=cart.indexOf(target);
+  if(idx>=0)toggleCartItemOs(idx,osName);
+}
+
+function toggleCartItemOs(index,osName){
+  const item=cart[index];
+  if(!item)return;
+  const nextOs=item.os===osName?null:osName;
+  const newKey=buildCartKey(item.id,item.days,nextOs);
+
+  const dupIdx=cart.findIndex((c,i)=>i!==index&&c.key===newKey);
+  if(dupIdx>=0){
+    cart[dupIdx].qty+=item.qty;
+    cart.splice(index,1);
+  }else{
+    item.os=nextOs;
+    item.key=newKey;
+  }
+
+  selectedOs[item.id]=nextOs;
+  const iosCardBtn=$("os-ios-"+item.id),andCardBtn=$("os-android-"+item.id),tagCardEl=$("os-tag-"+item.id);
+  if(iosCardBtn)iosCardBtn.classList.toggle("active",nextOs==="iOS");
+  if(andCardBtn)andCardBtn.classList.toggle("active",nextOs==="Android");
+  if(tagCardEl)tagCardEl.textContent=nextOs?`ເລືອກແລ້ວ: ${nextOs}`:"ເລືອກໄດ້ຕອນຊຳລະ";
+
+  updateCartUI();
+  updateAddMoreOsShortcutUI();
+}
+
+function confirmAddMoreProductInCart(){
+  const sel=$("addMoreProductSelect");
+  if(!sel||!sel.value)return;
+  const [pid,daysStr]=sel.value.split("|");
+  const days=Number(daysStr),p=products.find(x=>x.id===pid);
+  if(!p)return;
+  const pkg=p.packages.find(k=>k.days===days)||p.packages[0];
+  const os=selectedOs[pid]||null;
+  const key=buildCartKey(pid,pkg.days,os);
+  const ex=cart.find(c=>c.key===key);
+  if(ex)ex.qty+=1;
+  else cart.push({key,id:pid,name:p.name,days:pkg.days,price:pkg.price,os,qty:1});
+  isQuickBuySession=false;
+  lastQuickBuySelection=null;
+  updateCartUI();
+  updateAddMoreOsShortcutUI();
+  const osSuffix=os?` • ${os}`:"";
+  showToast(`➕ ເພີ່ມ ${p.name} (${pkg.days} ມື້${osSuffix}) ເຂົ້າລາຍການແລ້ວ!`);
+}
+
+function animateCartCounters(){
+  const tc=$("cartCount"),tb=$("topCartBtn"),fb=$("floatingCartCount");
+  if(tc){tc.classList.remove("num-pop");void tc.offsetWidth;tc.classList.add("num-pop")}
+  if(tb){
+    tb.classList.remove("top-cart-flare");void tb.offsetWidth;tb.classList.add("top-cart-flare");
+    const gl=document.createElement("span");gl.className="top-cart-fire-glow";gl.dataset.born=String(performance.now());tb.appendChild(gl);setTimeout(()=>gl.remove(),320);
+  }
+  if(fb){fb.classList.add("bump");setTimeout(()=>fb.classList.remove("bump"),140)}
 }
 
 function updateCartUI(){
-  const c=$("cartItems"),cc=$("cartCount"),fc=$("floatingCartCount"),te=$("cartTotal"),ti=$("cartSheetTitle");
-  if(!c)return;
-  const tq=cart.reduce((s,i)=>s+i.qty,0);
-  if(cc){cc.textContent=tq;cc.classList.remove("num-pop");void cc.offsetWidth;cc.classList.add("num-pop")}
-  if(fc){fc.textContent=tq;fc.classList.add("bump");setTimeout(()=>fc.classList.remove("bump"),140)}
-  if(ti)ti.textContent="🛒 ລາຍການສັ່ງຊື້ຂອງເຈົ້າ";
-  updateMinimizedBarUI();
-  if(!cart.length){
-    c.innerHTML='<div class="empty-cart">ກະຕ່າຍັງວ່າງຢູ່ເລີຍ 🐱<br/>ກົດເລືອກແອັບທີ່ໜ້າຮ້ານ ຫຼື ກົດປຸ່ມ "＋ ເພີ່ມສິນຄ້າ" ດ້ານລຸ່ມໄດ້ເລີຍ!</div>';
-    if(te)te.textContent="0 ກີບ";
-    return;
+  const tq=cart.reduce((s,c)=>s+c.qty,0),tp=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const tc=$("cartCount"),fc=$("floatingCartCount");
+  const prev=Number(tc?tc.textContent:0);
+  if(tc)tc.textContent=tq;
+  if(fc)fc.textContent=tq;
+  if(tq>prev)animateCartCounters();
+
+  const st=$("cartSheetTitle");
+  if(st)st.textContent=isQuickBuySession?"⚡ ລາຍການຊື້ດ່ວນຂອງເຈົ້າ":"🛒 ລາຍການສັ່ງຊື້ຂອງເຈົ້າ";
+
+  const box=$("cartItems"),ab=$("addMoreInCartBox");
+  if(cart.length===0){
+    if(box)box.innerHTML='<div class="empty-cart">ກະຕ່າຍັງວ່າງຢູ່ 🐱<br/>ກົດເລືອກແພັກເກັດແອັບທີ່ມັກໄດ້ເລີຍ!</div>';
+    if(ab)ab.style.display="none";
+    isQuickBuySession=false;
+    lastQuickBuySelection=null;
+    isQuickBuyMinimized=false;
+  }else{
+    if(ab)ab.style.display="flex";
+    if(box)box.innerHTML=cart.map((c,i)=>{
+      const isIos=c.os==="iOS",isAndroid=c.os==="Android";
+      const osStatusLabel=c.os?`✅ ລະບົບ: ${escapeHtml(c.os)}`:`⚠️ ກະລຸນາເລືອກລະບົບ:`;
+      return `
+        <div class="cart-item" id="cart-item-row-${i}">
+          <div class="cart-item-top">
+            <div class="item-info">
+              <strong>${escapeHtml(c.name)} (${c.days} ມື້)</strong>
+              <span>${formatKip(c.price)} × ${c.qty}</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+              <strong>${c.qty}</strong>
+              <button type="button" class="qty-btn" onclick="changeQty(${i},1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-os-bar">
+            <span class="cart-os-bar-label ${c.os?"":"is-unselected"}">${osStatusLabel}</span>
+            <div class="cart-os-mini-btns">
+              <button type="button" class="cart-os-mini-btn ${isIos?"active-ios":""}" onclick="toggleCartItemOs(${i},'iOS')" aria-label="ເລືອກ iOS">
+                <svg class="os-mini-svg" aria-hidden="true"><use href="#symAppleIcon"/></svg><span>iOS</span>
+              </button>
+              <button type="button" class="cart-os-mini-btn ${isAndroid?"active-android":""}" onclick="toggleCartItemOs(${i},'Android')" aria-label="ເລືອກ Android">
+                <svg class="os-mini-svg" aria-hidden="true"><use href="#symAndroidIcon"/></svg><span>Android</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
-  let h="",tp=0;
-  cart.forEach((item,idx)=>{
-    tp+=item.price*item.qty;
-    const pTxt=item.periodText||`${item.days} ມື້`;
-    const osBadge=renderOsMiniBadge(item.os);
-    const isUnselected=!item.os;
-    h+=`<div class="cart-item" id="cart-item-card-${idx}">
-      <div class="cart-item-top">
-        <div class="item-info">
-          <strong>${escapeHtml(item.name)} (${escapeHtml(pTxt)})</strong>
-          <span>${formatKip(item.price)} × ${item.qty} ${osBadge}</span>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
-          <strong>${item.qty}</strong>
-          <button type="button" class="qty-btn" onclick="changeQty(${idx},1)">+</button>
-        </div>
-      </div>
-      <div class="cart-item-os-bar">
-        <span class="cart-os-bar-label ${isUnselected?"is-unselected":""}">📱 ລະບົບ: <strong>${item.os?escapeHtml(item.os):"ຍັງບໍ່ໄດ້ເລືອກ (ບໍ່ບັງຄັບ)"}</strong></span>
-        <div class="cart-os-mini-btns">
-          <button type="button" class="cart-os-mini-btn ${item.os==="iOS"?"active-ios":""}" onclick="setCartItemOS(${idx},'iOS')" aria-label="ເລືອກ iOS">
-            <svg class="os-mini-svg" aria-hidden="true"><use href="#symAppleIcon"/></svg><span>iOS</span>
-          </button>
-          <button type="button" class="cart-os-mini-btn ${item.os==="Android"?"active-android":""}" onclick="setCartItemOS(${idx},'Android')" aria-label="ເລືອກ Android">
-            <svg class="os-mini-svg" aria-hidden="true"><use href="#symAndroidIcon"/></svg><span>Android</span>
-          </button>
-        </div>
-      </div>
-    </div>`;
-  });
-  c.innerHTML=h;
-  if(te)te.textContent=formatKip(tp);
+  const ct=$("cartTotal");
+  if(ct)ct.textContent=formatKip(tp);
+  updateMinimizedBarUI();
+  updateAddMoreOsShortcutUI();
 }
 
-function changeQty(idx,d){
-  if(!cart[idx])return;
-  cart[idx].qty+=d;
-  if(cart[idx].qty<=0)cart.splice(idx,1);
+function changeQty(i,d){
+  cart[i].qty+=d;
+  if(cart[i].qty<=0)cart.splice(i,1);
   updateCartUI();
   notifyCartPageChange();
 }
 
-function toggleCart(o){
-  const m=$("cartModal"),s=$("cartSheetEl");
+function toggleCart(open){
+  const m=$("cartModal");
   if(!m)return;
-  if(o){
-    isMinimizedQuickBuy=false;
+  if(open){
+    isQuickBuyMinimized=false;
     updateMinimizedBarUI();
     updateCartUI();
-    if(s)s.classList.remove("sliding-down");
     m.classList.add("open");
   }else{
-    if(cart.length>0){openCancelConfirmationModal();return}
     m.classList.remove("open");
   }
 }
 
-function handleBackdropClick(e){if(e.target===e.currentTarget)handleCartCloseClick()}
-function toggleAdminModal(o){const m=$("adminModal");if(m)m.classList.toggle("open",o)}
-function handleAdminBackdropClick(e){if(e.target===e.currentTarget)toggleAdminModal(false)}
+function handleBackdropClick(e){if(e.target.id==="cartModal")handleCartCloseClick()}
+function toggleAdminModal(open){const m=$("adminModal");if(m)m.classList.toggle("open",open)}
+function handleAdminBackdropClick(e){if(e.target.id==="adminModal")toggleAdminModal(false)}
 
-function showAdminConnectingAndOpen(t,s,u,au=""){
+function showAdminConnectingAndOpen(t,s,fn){
   toggleAdminModal(false);
-  const o=$("adminLoadingOverlay"),te=$("adminLoadingTitle"),se=$("adminLoadingSub"),b=$("adminRedirectBar");
-  if(te)te.textContent=t;
-  if(se)se.textContent=s;
-  if(b)b.innerHTML='<div class="wa-redirect-bar-fill"></div>';
-  if(o)o.classList.add("open");
+  const ov=$("adminLoadingOverlay"),ti=$("adminLoadingTitle"),su=$("adminLoadingSub"),rb=$("adminRedirectBar");
+  if(ti)ti.textContent=t;
+  if(su)su.textContent=s;
+  if(rb)rb.innerHTML='<div class="wa-redirect-bar-fill"></div>';
+  if(ov)ov.classList.add("open");
   setTimeout(()=>{
-    if(o)o.classList.remove("open");
-    if(au){
-      const i=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||"");
-      if(i){
-        let d=false;
-        const fb=()=>{if(!d&&!document.hidden){d=true;window.location.href=u}};
-        window.location.href=au;
-        setTimeout(fb,450);
-        return;
-      }
-    }
-    const w=window.open(u,"_blank","noopener,noreferrer");
-    if(!w)window.location.href=u;
+    if(ov)ov.classList.remove("open");
+    fn();
   },360);
 }
 
-function contactViaFacebook(){showAdminConnectingAndOpen("ກຳລັງເຊື່ອມຕໍ່ໄປ Facebook... 📘","ກຳລັງເປີດເພສ Pmellow.apps ໃຫ້ເຈົ້າ 🎀🐱",FACEBOOK_PAGE_URL,FACEBOOK_APP_DEEPLINK)}
-function contactViaWhatsApp(){
-  const m="ສະບາຍດີແອັດມິນ Pmellow.apps 🎀🐱 ຂໍສອບຖາມຂໍ້ມູນແອັບ VIP ແດ່ເຈົ້າ ✨";
-  showAdminConnectingAndOpen("ກຳລັງເຊື່ອມຕໍ່ໄປ WhatsApp... 💬","ກຳລັງເປີດຫ້ອງແຊັດ WhatsApp ແອັດມິນ 🎀🐱",`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`);
+function contactViaFacebook(){
+  showAdminConnectingAndOpen("ກຳລັງເຊື່ອມຕໍ່ໄປ Facebook... 📘","ກຳລັງເປີດເພສ Pmellow.apps 🎀🐱",()=>{
+    const w=window.open(FACEBOOK_URL,"_blank","noopener,noreferrer");
+    if(!w)window.location.href=FACEBOOK_URL;
+  });
 }
 
+function contactViaWhatsApp(){
+  showAdminConnectingAndOpen("ກຳລັງເຊື່ອມຕໍ່ໄປ WhatsApp... 💬","ກຳລັງເປີດແຊັດຫາແອັດມິນ 🎀🐱",()=>{
+    const u=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("ສະບາຍດີແອັດມິນ Pmellow.apps 🎀🐱 ຕ້ອງການສອບຖາມຂໍ້ມູນແອັບ VIP")}`;
+    const w=window.open(u,"_blank","noopener,noreferrer");
+    if(!w)window.location.href=u;
+  });
+}
+
+/* =========================================================================
+   CHECKOUT VALIDATION (MUST CHOOSE iOS OR ANDROID FOR EVERY ITEM) & BILL
+   ========================================================================= */
 function checkoutWhatsApp(){
-  if(!cart.length){showToast("ກະລຸນາເລືອກແອັບໃສ່ກະຕ່າກ່ອນເດີ້ 🎀");return}
-  const n=$("orderNote")?$("orderNote").value.trim():"",tp=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  currentBillData={code:"#PM-"+Math.floor(1000+9000*Math.random()),time:new Date().toLocaleString("lo-LA",{dateStyle:"short",timeStyle:"short"}),items:cart.map(i=>({...i})),note:n,total:tp};
-  const m=$("cartModal");
-  if(m)m.classList.remove("open");
+  if(cart.length===0){
+    showToast("🛒 ກະລຸນາເລືອກແອັບໃສ່ກະຕ່າກ່ອນເດີ້!");
+    return;
+  }
+
+  const missingIdx=cart.findIndex(c=>!c.os);
+  if(missingIdx!==-1){
+    const missingItem=cart[missingIdx];
+    const rowEl=$("cart-item-row-"+missingIdx);
+    if(rowEl){
+      rowEl.scrollIntoView({behavior:"smooth",block:"center"});
+      rowEl.classList.remove("os-missing-highlight");
+      void rowEl.offsetWidth;
+      rowEl.classList.add("os-missing-highlight");
+    }
+    showToast(`📱 ກະລຸນາເລືອກລະບົບ (iOS ຫຼື Android) ໃຫ້ "${missingItem.name}" ກ່ອນອອກໃບບິນ!`);
+    return;
+  }
+
   const lo=$("loadingOverlay");
   if(lo)lo.classList.add("open");
-  setTimeout(()=>{if(lo)lo.classList.remove("open");openBillPreview()},240);
+  setTimeout(()=>{
+    if(lo)lo.classList.remove("open");
+    renderBillPreview();
+    const bo=$("billOverlay");
+    if(bo)bo.classList.add("open");
+  },180);
 }
 
-function openBillPreview(){
-  if(!currentBillData)return;
-  const bc=$("billCode"),bt=$("billTime"),bi=$("billItems"),bto=$("billTotal");
-  if(bc)bc.textContent=`ລະຫັດ: ${currentBillData.code}`;
-  if(bt)bt.textContent=currentBillData.time;
-  let h="";
-  currentBillData.items.forEach(item=>{
-    const pTxt=item.periodText||`${item.days} ມື້`;
-    const osTag=item.os?` <span style="font-size:.76rem;color:var(--pink-dark)">[${escapeHtml(item.os)}]</span>`:"";
-    h+=`<div class="bill-row"><div><strong>${escapeHtml(item.name)} (${escapeHtml(pTxt)})${osTag}</strong><div style="font-size:.78rem;color:var(--text-muted)">ຈຳນວນ: ${item.qty}</div></div><strong style="color:var(--mint-dark)">${formatKip(item.price*item.qty)}</strong></div>`;
-  });
-  if(currentBillData.note)h+=`<div style="font-size:.82rem;background:var(--pink-bg);padding:8px 10px;border-radius:12px">📝 ໝາຍເຫດ: ${escapeHtml(currentBillData.note)}</div>`;
-  if(bi)bi.innerHTML=h;
-  if(bto)bto.textContent=formatKip(currentBillData.total);
-  const bo=$("billOverlay");
-  if(bo)bo.classList.add("open");
+function renderBillPreview(){
+  const n=new Date(),code="PM-"+Math.floor(1000+Math.random()*9000);
+  const bc=$("billCode"),bt=$("billTime");
+  if(bc)bc.textContent=`ລະຫັດ: #${code}`;
+  if(bt)bt.textContent=n.toLocaleTimeString("lo-Latn",{hour:"2-digit",minute:"2-digit"})+" • "+n.toLocaleDateString("en-GB");
+  const tp=cart.reduce((s,c)=>s+c.price*c.qty,0),note=($("orderNote")?.value||"").trim();
+  const bi=$("billItems"),bto=$("billTotal");
+  if(bi)bi.innerHTML=cart.map(c=>`<div class="bill-row"><div><strong>${escapeHtml(c.name)} (${c.days} ມື້)</strong><div style="font-size:.78rem;color:var(--text-muted)">📱 ລະບົບ: <strong>${escapeHtml(c.os)}</strong> • ຈຳນວນ: ${c.qty}</div></div><strong>${formatKip(c.price*c.qty)}</strong></div>`).join("")+(note?`<div style="font-size:.82rem;color:var(--pink-dark);background:var(--pink-bg);padding:8px 10px;border-radius:12px">📝 ໝາຍເຫດ: ${escapeHtml(note)}</div>`:"");
+  if(bto)bto.textContent=formatKip(tp);
 }
 
-function closeBill(){
-  const bo=$("billOverlay");
-  if(bo)bo.classList.remove("open");
-  toggleCart(true);
-}
+function closeBill(){const bo=$("billOverlay");if(bo)bo.classList.remove("open")}
 
 function submitOrderFinal(){
-  if(!currentBillData)return;
-  const bo=$("billOverlay"),wo=$("whatsappLoadingOverlay"),wb=$("waRedirectBar");
-  if(bo)bo.classList.remove("open");
-  if(wb)wb.innerHTML='<div class="wa-redirect-bar-fill"></div>';
-  if(wo)wo.classList.add("open");
-  let l=[
-    "🌸 *ໃບບິນສັ່ງຊື້ Pmellow.apps* 🎀🐱",
-    `🧾 ລະຫັດບິນ: ${currentBillData.code}`,
-    `⏰ ເວລາ: ${currentBillData.time}`,
-    "------------------------"
-  ];
-  currentBillData.items.forEach((item,i)=>{
-    const pTxt=item.periodText||`${item.days} ມື້`;
-    const osStr=item.os?` [${item.os}]`:"";
-    l.push(`${i+1}. ${item.name} (${pTxt})${osStr} × ${item.qty} = ${formatKip(item.price*item.qty)}`);
-  });
-  l.push("------------------------");
-  l.push(`💰 *ຍອດລວມທັງໝົດ: ${formatKip(currentBillData.total)}*`);
-  if(currentBillData.note)l.push(`📝 ໝາຍເຫດ: ${currentBillData.note}`);
-  l.push("✨ ຂອບໃຈທີ່ອຸດໜູນ Pmellow.apps ເດີ້ 💖");
-  const u=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(l.join("\n"))}`;
+  const tp=cart.reduce((s,c)=>s+c.price*c.qty,0),note=($("orderNote")?.value||"").trim();
+  const bcText=$("billCode")?$("billCode").textContent:"";
+  const lines=cart.map((c,i)=>`${i+1}. ${c.name} (${c.days} ມື້ | ລະບົບ: ${c.os}) x${c.qty} = ${formatKip(c.price*c.qty)}`);
+  let msg=`ສະບາຍດີແອັດມິນ Pmellow.apps 🎀🐱\n🧾 ໃບບິນສັ່ງຊື້ (${bcText})\n--------------------\n${lines.join("\n")}\n--------------------\n💰 ຍອດລວມທັງໝົດ: ${formatKip(tp)}`;
+  if(note)msg+=`\n📝 ໝາຍເຫດ: ${note}`;
+  msg+="\n\nຂໍເລກບັນຊີ / QR ໂອນເງິນແດ່ເດີ້ ✨";
 
   incrementTotalOrdersCount();
   grantOrderRatingCredit();
-  cart=[];
-  pendingQuickBuyItem=null;
-  pendingRepeatQuickBuy=null;
-  isMinimizedQuickBuy=false;
-  const ni=$("orderNote");
-  if(ni)ni.value="";
-  updateCartUI();
-  updateMinimizedBarUI();
+
+  closeBill();
+  toggleCart(false);
+
+  const wo=$("whatsappLoadingOverlay"),wb=$("waRedirectBar");
+  if(wb)wb.innerHTML='<div class="wa-redirect-bar-fill"></div>';
+  if(wo)wo.classList.add("open");
 
   setTimeout(()=>{
     if(wo)wo.classList.remove("open");
-    showToast("🎉 ສັ່ງຊື້ສຳເລັດ! ຮັບ +1 ສິດໃຫ້ດາວຮ້ານຢູ່ດ້ານລຸ່ມແລ້ວ ⭐💖");
+    const u=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     const w=window.open(u,"_blank","noopener,noreferrer");
     if(!w)window.location.href=u;
-  },360);
+
+    cart=[];
+    isQuickBuySession=false;
+    lastQuickBuySelection=null;
+    isQuickBuyMinimized=false;
+    const noteEl=$("orderNote");
+    if(noteEl)noteEl.value="";
+    updateMinimizedBarUI();
+    updateCartUI();
+
+    setTimeout(()=>{
+      showToast("🎟️ ບັນທຶກຍອດສັ່ງ +1 ແລະ ຮັບ 1 ສິດໃຫ້ດາວຮ້ານດ້ານລຸ່ມແລ້ວ ⭐🐱");
+    },250);
+  },380);
 }
 
+let toastTimer;
 function showToast(m){
   const t=$("toast");
   if(!t)return;
@@ -3253,206 +3564,43 @@ function showToast(m){
 }
 
 /* =========================================================================
-   POOLED SPARKLES ON TAP/CLICK + SOUND
-   ========================================================================= */
-const SPARKLE_POOL_SIZE=36;
-const sparklePool=[],ringPool=[];
-let spIdx=0,rgIdx=0;
-
-function initSparklePools(){
-  const cols=["#ff7aa2","#34d399","#c084fc","#f59e0b","#ff4d8d"];
-  const frag=document.createDocumentFragment();
-  for(let i=0;i<SPARKLE_POOL_SIZE;i++){
-    const s=document.createElement("div");
-    s.className="click-sparkle";
-    const c=cols[i%cols.length];
-    s.innerHTML=`<svg viewBox="0 0 16 16"><path d="M8 0.5L9.8 6.2L15.5 8L9.8 9.8L8 15.5L6.2 9.8L0.5 8L6.2 6.2Z" fill="${c}"/></svg>`;
-    frag.appendChild(s);
-    sparklePool.push(s);
-  }
-  for(let i=0;i<6;i++){
-    const r=document.createElement("div");
-    r.className="click-ring";
-    frag.appendChild(r);
-    ringPool.push(r);
-  }
-  document.body.appendChild(frag);
-}
-
-function spawnClickSparkles(x,y){
-  if(document.hidden||!sparklePool.length)return;
-  const rg=ringPool[rgIdx];
-  rgIdx=(rgIdx+1)%ringPool.length;
-  rg.style.visibility="visible";
-  rg.style.opacity="1";
-  const ra=rg.animate([
-    {transform:`translate3d(${x-7}px,${y-7}px,0) scale(.5)`,opacity:.85},
-    {transform:`translate3d(${x-7}px,${y-7}px,0) scale(2.1)`,opacity:0}
-  ],{duration:300,easing:"ease-out",fill:"forwards"});
-  ra.onfinish=()=>{rg.style.visibility="hidden";rg.style.opacity="0";rg.style.transform="translate3d(-9999px,-9999px,0)"};
-
-  for(let i=0;i<6;i++){
-    const s=sparklePool[spIdx];
-    spIdx=(spIdx+1)%SPARKLE_POOL_SIZE;
-    const ang=Math.PI*2/6*i+(Math.random()-.5)*.45;
-    const d=16+16*Math.random();
-    const dx=Math.cos(ang)*d,dy=Math.sin(ang)*d;
-    const sc=.75+Math.random()*.45;
-    s.style.visibility="visible";
-    s.style.opacity="1";
-    const sa=s.animate([
-      {transform:`translate3d(${x-3}px,${y-3}px,0) scale(.4) rotate(0deg)`,opacity:1},
-      {transform:`translate3d(${x-3+dx}px,${y-3+dy}px,0) scale(${sc}) rotate(95deg)`,opacity:0}
-    ],{duration:320,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
-    sa.onfinish=()=>{s.style.visibility="hidden";s.style.opacity="0";s.style.transform="translate3d(-9999px,-9999px,0)"};
-  }
-}
-
-document.addEventListener("pointerdown",e=>{
-  if(e.button!==undefined&&e.button!==0)return;
-  ensureAudioContextAndBuffer();
-  const isBtn=Boolean(e.target.closest("button,[role=button],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.rating-star-btn,.frame-sw-btn,.mini-promo-2x2-card,.floating-order-stats-pill,.floating-gimmick-pill,.card-mascot-interactive,#brandAvatar"));
-  if(isBtn)playClickSound();
-  spawnClickSparkles(e.clientX,e.clientY);
-},{passive:true});
-
-/* =========================================================================
-   AUTO-UNLOCKING BACKGROUND MUSIC (NintendoChristmasmusic.mp3 + song2.mp3)
-   ========================================================================= */
-const PLAYLIST=["NintendoChristmasmusic.mp3","song2.mp3"];
-let trackIdx=0,musicWanted=true,isMusicStarting=false;
-const bgMusic=$("bgMusic"),musicBtn=$("musicBtn");
-
-function updateMusicBtnUI(playing){
-  if(!musicBtn)return;
-  musicBtn.textContent=playing?"🔊 ເພງ: ເປີດ":"🔇 ເພງ: ປິດ";
-  musicBtn.classList.toggle("is-playing",playing);
-}
-
-function playTrack(idx){
-  if(!bgMusic)return;
-  trackIdx=(idx+PLAYLIST.length)%PLAYLIST.length;
-  bgMusic.src=PLAYLIST[trackIdx];
-  bgMusic.volume=0.35;
-  bgMusic.muted=false;
-  const p=bgMusic.play();
-  if(p&&p.then){
-    p.then(()=>{
-      isMusicStarting=false;
-      updateMusicBtnUI(true);
-    }).catch(()=>{
-      isMusicStarting=false;
-      updateMusicBtnUI(false);
-    });
-  }
-}
-
-function tryAutoStartMusic(){
-  if(!musicWanted||!bgMusic||document.hidden)return;
-  if(!bgMusic.paused&&!bgMusic.muted){updateMusicBtnUI(true);return}
-  if(isMusicStarting)return;
-  isMusicStarting=true;
-  if(!bgMusic.src){
-    playTrack(trackIdx);
-  }else{
-    bgMusic.muted=false;
-    bgMusic.volume=0.35;
-    const p=bgMusic.play();
-    if(p&&p.then){
-      p.then(()=>{isMusicStarting=false;updateMusicBtnUI(true)})
-       .catch(()=>{isMusicStarting=false;playTrack(trackIdx)});
-    }
-  }
-}
-
-if(bgMusic){
-  bgMusic.addEventListener("ended",()=>{
-    if(musicWanted&&!document.hidden)playTrack(trackIdx+1);
-  });
-  bgMusic.addEventListener("error",()=>{
-    isMusicStarting=false;
-    if(musicWanted&&!document.hidden&&PLAYLIST.length>1){
-      trackIdx=(trackIdx+1)%PLAYLIST.length;
-      bgMusic.src=PLAYLIST[trackIdx];
-      bgMusic.play().then(()=>updateMusicBtnUI(true)).catch(()=>updateMusicBtnUI(false));
-    }
-  });
-}
-
-function toggleMusic(e){
-  if(e)e.stopPropagation();
-  if(!bgMusic)return;
-  if(musicWanted&&!bgMusic.paused){
-    musicWanted=false;
-    bgMusic.pause();
-    updateMusicBtnUI(false);
-    showToast("🔇 ປິດສຽງເພງພື້ນຫຼັງແລ້ວ");
-  }else{
-    musicWanted=true;
-    playTrack(trackIdx);
-    showToast("🎶 ກຳລັງເປີດເພງພື້ນຫຼັງ...");
-  }
-}
-
-["pointerdown","touchstart","click","keydown","scroll"].forEach(ev=>{
-  window.addEventListener(ev,()=>{
-    ensureAudioContextAndBuffer();
-    if(musicWanted&&bgMusic&&bgMusic.paused&&!document.hidden)tryAutoStartMusic();
-  },{passive:true});
-});
-
-/* =========================================================================
-   PAUSE ALL ANIMATIONS/MEDIA ON TAB HIDE & RUN AUTO GARBAGE CLEANUP
+   PAGE VISIBILITY & INITIALIZATION
    ========================================================================= */
 document.addEventListener("visibilitychange",()=>{
   const v=$("promoVideo");
   if(document.hidden){
     document.body.classList.add("is-page-hidden");
+    if(v&&!v.paused)v.pause();
+    if(ledRafId){cancelAnimationFrame(ledRafId);ledRafId=null}
+    if(snowRafId){cancelAnimationFrame(snowRafId);snowRafId=null}
+    if(miniPromoTimer){clearInterval(miniPromoTimer);miniPromoTimer=null}
     stopAndHideCatFairy();
     runAutoGarbageCleanup("hidden");
-    if(snowRafId){cancelAnimationFrame(snowRafId);snowRafId=null}
-    if(v&&!v.paused)v.pause();
-    if(bgMusic&&!bgMusic.paused)bgMusic.pause();
-    if(audioCtx&&audioCtx.state==="running")audioCtx.suspend().catch(()=>{});
   }else{
     document.body.classList.remove("is-page-hidden");
-    startSnowLoop();
-    if(v&&v.paused)v.play().catch(()=>{});
-    if(musicWanted&&bgMusic&&bgMusic.paused)tryAutoStartMusic();
-    if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+    ensurePromoVideoAutoplay();
+    startLedMarquee();
+    if(isGimmickEnabled)startSnowLoop();
+    if(!isPromoMinimized&&!isPromoClosed)startMiniPromoTimer();
   }
 });
 
-function generateAppIcons(){
-  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd6e7"/><stop offset="50%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#b)"/><path d="M145 232L130 120Q128 102 146 112L218 160Q256 150 294 160L366 112Q384 102 382 120L367 232Q404 265 404 316C404 384 340 422 256 422S108 384 108 316Q108 265 145 232Z" fill="#fff"/><path d="M154 198L146 136 200 172ZM358 198L366 136 312 172Z" fill="#ffb8d2"/><ellipse cx="208" cy="298" rx="15" ry="19" fill="#4a3540"/><ellipse cx="304" cy="298" rx="15" ry="19" fill="#4a3540"/><circle cx="203" cy="291" r="6" fill="#fff"/><circle cx="299" cy="291" r="6" fill="#fff"/><ellipse cx="166" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><ellipse cx="346" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><path d="M244 326Q256 318 268 326Q256 340 244 326Z" fill="#ff6b9d"/><path d="M232 346Q244 358 256 346Q268 358 280 346" fill="none" stroke="#4a3540" stroke-width="9" stroke-linecap="round"/><g transform="translate(338 148) rotate(20)"><path d="M0 0L-44-24Q-56 0-44 24ZM0 0L44-24Q56 0 44 24Z" fill="#ff5c93"/><circle r="15" fill="#ffe0ec" stroke="#ff5c93" stroke-width="6"/></g></svg>`;
-  const u="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
-  const a=$("appleTouchIcon");
-  if(a)a.href=u;
-  try{
-    const m={name:"Pmellow.apps 🎀🐱",short_name:"Pmellow.apps",start_url:".",display:"standalone",background_color:"#fff5f8",theme_color:"#ff9ec2",icons:[{src:u,sizes:"512x512",type:"image/svg+xml"}]};
-    const b=new Blob([JSON.stringify(m)],{type:"application/manifest+json"});
-    const blobUrl=URL.createObjectURL(b);
-    activeBlobUrls.push(blobUrl);
-    const w=$("webManifest");
-    if(w)w.href=blobUrl;
-  }catch(e){}
-}
-
-loadSavedFrameMode();
-updateFrameSwitcherButtonsUI();
+initLedBulbs();
+startLedMarquee();
+updateStoreOpenStatus();
+setInterval(updateStoreOpenStatus,30000);
+loadSavedFrameStyle();
 renderProducts();
 updateCartUI();
-updateRatingUI();
-updateTotalOrdersUI(false);
-initSparklePools();
+loadShopRatingState();
+updateGimmickButtonUI();
 initFluffyCloudsLayer();
 initContinuousSnowAndStardust();
-initConcertLedMarquee();
+initClickSparklePools();
 initPeriodicCatFairyFlyby();
 initMiniPromo2x2Widget();
 initAutoGarbageCollector();
-generateAppIcons();
-tryAutoStartMusic();
+ensurePromoVideoAutoplay();
 </script>
 </body>
 </html>
