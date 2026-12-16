@@ -717,19 +717,32 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":
 function openExternalLink(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),100)}
 
 /* =========================================================================
-   ລະບົບສຽງຄລິກ click_sound.mp3 (Zero-Latency Hybrid Audio + Soft 55% Volume)
+   ລະບົບສຽງຄລິກ click_sound.mp3 (100% ທຸກເທື່ອທີ່ຄລິກ • Zero-Latency)
    ========================================================================= */
 const CLICK_SOUND_FILE="click_sound.mp3";
-const CLICK_SOUND_VOL=0.55;
-let clickAudioCtx=null,clickAudioBuf=null,clickBufLoading=false,lastClickSoundAt=0;
+const CLICK_SOUND_VOL=0.65;
+const CLICK_POOL_SIZE=8;
+let clickAudioCtx=null,clickAudioBuf=null,clickBufLoading=false,clickHtmlUnlocked=false;
 
-const clickHtmlPool=Array.from({length:4},()=>{
+const clickHtmlPool=Array.from({length:CLICK_POOL_SIZE},()=>{
   const a=new Audio(CLICK_SOUND_FILE);
   a.volume=CLICK_SOUND_VOL;
   a.preload="auto";
+  try{a.load()}catch(e){}
   return a;
 });
 let clickPoolIdx=0;
+
+function unlockClickHtmlPool(){
+  if(clickHtmlUnlocked)return;
+  clickHtmlUnlocked=true;
+  for(let i=0;i<clickHtmlPool.length;i++){
+    const a=clickHtmlPool[i];
+    if(a.readyState===0){
+      try{a.load()}catch(e){}
+    }
+  }
+}
 
 async function preloadClickAudioBuffer(){
   if(clickAudioBuf||clickBufLoading)return;
@@ -737,7 +750,7 @@ async function preloadClickAudioBuffer(){
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return;
     if(!clickAudioCtx)clickAudioCtx=new Ctx();
-    if(clickAudioCtx.state==="suspended")await clickAudioCtx.resume();
+    if(clickAudioCtx.state==="suspended")clickAudioCtx.resume().catch(()=>{});
     clickBufLoading=true;
     const res=await fetch(CLICK_SOUND_FILE);
     if(!res.ok)throw new Error("HTTP "+res.status);
@@ -746,61 +759,123 @@ async function preloadClickAudioBuffer(){
   }catch(e){}finally{clickBufLoading=false}
 }
 
-function playClickSound(){
-  const now=performance.now();
-  if(now-lastClickSoundAt<42)return;
-  lastClickSoundAt=now;
+function playFromHtmlPool(){
+  let chosen=null;
+  for(let i=0;i<clickHtmlPool.length;i++){
+    const idx=(clickPoolIdx+i)%clickHtmlPool.length;
+    const candidate=clickHtmlPool[idx];
+    if(candidate.paused||candidate.ended){
+      chosen=candidate;
+      clickPoolIdx=(idx+1)%clickHtmlPool.length;
+      break;
+    }
+  }
+  if(!chosen){
+    chosen=clickHtmlPool[clickPoolIdx];
+    clickPoolIdx=(clickPoolIdx+1)%clickHtmlPool.length;
+  }
+  try{
+    if(chosen.readyState>0){
+      try{chosen.currentTime=0}catch(e){}
+    }
+    chosen.muted=false;
+    chosen.volume=CLICK_SOUND_VOL;
+    const p=chosen.play();
+    if(p&&p.catch){
+      p.catch(()=>{
+        try{
+          const fresh=new Audio(CLICK_SOUND_FILE);
+          fresh.volume=CLICK_SOUND_VOL;
+          fresh.play().catch(()=>{});
+        }catch(e){}
+      });
+    }
+  }catch(e){
+    try{
+      const fresh=new Audio(CLICK_SOUND_FILE);
+      fresh.volume=CLICK_SOUND_VOL;
+      fresh.play().catch(()=>{});
+    }catch(err){}
+  }
+}
 
+function playClickSound(){
+  unlockClickHtmlPool();
   if(!clickAudioBuf&&!clickBufLoading)preloadClickAudioBuffer();
 
   if(clickAudioCtx&&clickAudioBuf){
-    try{
-      if(clickAudioCtx.state==="suspended")clickAudioCtx.resume();
-      const t=clickAudioCtx.currentTime;
-      const src=clickAudioCtx.createBufferSource();
-      src.buffer=clickAudioBuf;
+    if(clickAudioCtx.state==="suspended"){
+      clickAudioCtx.resume().catch(()=>{});
+    }
+    if(clickAudioCtx.state==="running"){
+      try{
+        const t=clickAudioCtx.currentTime;
+        const src=clickAudioCtx.createBufferSource();
+        src.buffer=clickAudioBuf;
 
-      const filter=clickAudioCtx.createBiquadFilter();
-      filter.type="lowpass";
-      filter.frequency.setValueAtTime(7200,t);
+        const gain=clickAudioCtx.createGain();
+        const dur=Math.min(clickAudioBuf.duration||0.35,0.45);
+        gain.gain.setValueAtTime(0.001,t);
+        gain.gain.linearRampToValueAtTime(CLICK_SOUND_VOL,t+0.004);
+        gain.gain.setValueAtTime(CLICK_SOUND_VOL,t+Math.max(0.01,dur-0.025));
+        gain.gain.exponentialRampToValueAtTime(0.001,t+dur);
 
-      const gain=clickAudioCtx.createGain();
-      const dur=Math.min(clickAudioBuf.duration||0.3,0.32);
-      gain.gain.setValueAtTime(0.001,t);
-      gain.gain.linearRampToValueAtTime(CLICK_SOUND_VOL,t+0.006);
-      gain.gain.setValueAtTime(CLICK_SOUND_VOL,t+Math.max(0.01,dur-0.035));
-      gain.gain.exponentialRampToValueAtTime(0.001,t+dur);
-
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(clickAudioCtx.destination);
-      src.start(t);
-      src.stop(t+dur+0.01);
-      return;
-    }catch(e){}
+        src.connect(gain);
+        gain.connect(clickAudioCtx.destination);
+        src.start(t);
+        src.stop(t+dur+0.01);
+        return;
+      }catch(e){}
+    }
   }
 
-  const el=clickHtmlPool[clickPoolIdx];
-  clickPoolIdx=(clickPoolIdx+1)%clickHtmlPool.length;
-  try{
-    el.currentTime=0;
-    el.volume=CLICK_SOUND_VOL;
-    const p=el.play();
-    p&&p.catch&&p.catch(()=>{});
-  }catch(e){}
+  playFromHtmlPool();
+}
+
+const INTERACTIVE_CLICK_SELECTOR="button,a,select,[role='button'],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.btn-add,.btn-buy,.qty-btn,.close-btn,.minimize-btn,.theme-lr-switch,.music-btn,.cart-trigger,.floating-admin-btn,.floating-cart-btn,.minimized-restore-btn,.minimized-clear-btn,.ro-btn,.first-order-back-btn,.first-order-confirm-btn,.cancel-keep-btn,.cancel-confirm-delete-btn,.admin-choice-btn,.add-more-plus-btn,.add-more-confirm-btn,.whatsapp-btn,.bill-cancel";
+let lastPointerDownTarget=null,lastPointerDownTime=0;
+
+function ensureActionClickSound(evt){
+  const now=performance.now();
+  if(evt&&evt.type==="click"&&lastPointerDownTarget&&now-lastPointerDownTime<400){
+    lastPointerDownTarget=null;
+    return;
+  }
+  lastPointerDownTarget=null;
+  playClickSound();
 }
 
 document.addEventListener("pointerdown",e=>{
-  if(!clickAudioBuf)preloadClickAudioBuffer();
-  const hit=e.target.closest("button,a,select,[role='button'],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.qty-btn,.close-btn,.minimize-btn,.theme-lr-switch,.music-btn,.cart-trigger,.floating-admin-btn,.floating-cart-btn,.minimized-restore-btn,.minimized-clear-btn");
-  if(hit)playClickSound();
+  if(e.button!==undefined&&e.button!==0&&e.pointerType==="mouse")return;
+  const hit=e.target&&e.target.closest?e.target.closest(INTERACTIVE_CLICK_SELECTOR):null;
+  if(hit){
+    lastPointerDownTarget=hit;
+    lastPointerDownTime=performance.now();
+    playClickSound();
+  }else if(!clickAudioBuf){
+    preloadClickAudioBuffer();
+  }
 },{capture:true,passive:true});
+
+document.addEventListener("click",e=>{
+  const hit=e.target&&e.target.closest?e.target.closest(INTERACTIVE_CLICK_SELECTOR):null;
+  if(!hit)return;
+  const now=performance.now();
+  if(hit===lastPointerDownTarget&&now-lastPointerDownTime<400){
+    lastPointerDownTarget=null;
+    return;
+  }
+  lastPointerDownTarget=null;
+  playClickSound();
+},{capture:true,passive:true});
+
+preloadClickAudioBuffer();
 
 function syncThemeUI(t){const m=$("themeColorMeta");if(m)m.setAttribute("content",t==="dark"?"#241620":"#ff9ec2")}
 function applyThemeMode(t,manual=false){document.documentElement.setAttribute("data-theme",t);syncThemeUI(t);if(manual)try{localStorage.setItem("pmellow_theme_manual",t)}catch(e){}}
 function syncAutoTimeTheme(){const t=computeSmartPastelTheme();if(document.documentElement.getAttribute("data-theme")!==t)applyThemeMode(t,false);else syncThemeUI(t)}
 if(window.matchMedia){const mq=window.matchMedia("(prefers-color-scheme: dark)"),fn=()=>{try{localStorage.removeItem("pmellow_theme_manual")}catch(e){}syncAutoTimeTheme()};mq.addEventListener?mq.addEventListener("change",fn):mq.addListener&&mq.addListener(fn)}
-function toggleThemeMode(e){if(e)e.stopPropagation();const n=(document.documentElement.getAttribute("data-theme")||"light")==="dark"?"light":"dark";applyThemeMode(n,true);showToast(n==="dark"?"🌙 ປ່ຽນເປັນໂໝດມືດພາສເທລແລ້ວ ✨":"☀️ ປ່ຽນເປັນໂໝດແຈ້ງພາສເທລແລ້ວ 🌸")}
+function toggleThemeMode(e){if(e)e.stopPropagation();ensureActionClickSound(e);const n=(document.documentElement.getAttribute("data-theme")||"light")==="dark"?"light":"dark";applyThemeMode(n,true);showToast(n==="dark"?"🌙 ປ່ຽນເປັນໂໝດມືດພາສເທລແລ້ວ ✨":"☀️ ປ່ຽນເປັນໂໝດແຈ້ງພາສເທລແລ້ວ 🌸")}
 
 const CONFIG={shopName:"Pmellow.apps 🎀🐱",whatsappNumber:"8562056581224",facebookUrl:"https://www.facebook.com/profile.php?id=61594432780029",currency:"ກີບ",openHour:8,closeHour:24};
 function updateStoreOpenStatus(){const p=$("storeStatusPill");if(!p)return;const h=new Date().getHours(),open=h>=CONFIG.openHour&&h<CONFIG.closeHour;p.textContent=open?"🟢 ເປີດໃຫ້ບໍລິການ":"🔴 ປິດຮ້ານແລ້ວ (ເປີດ 08:00)";p.classList.toggle("is-closed",!open)}
@@ -1069,6 +1144,7 @@ function commitAddToCartItem(payload,anim=true){
 }
 
 function addToCart(pid,btn=null){
+  ensureActionClickSound(window.event);
   const prod=PRODUCTS.find(p=>p.id===pid);if(!prod)return;
   const pkg=prod.packages[selectedPkg[pid]||0],tb=btn||$(`add-btn-${pid}`),os=getProductOS(pid);
   if(!os){const c=$(`card-${pid}`);if(c)triggerGentleCardNudge(c);showToast("📱 ກະລຸນາເລືອກລະບົບປະຕິບັດການ (iOS ຫຼື Android) ຢູ່ກ້ອງແອັບກ່ອນເດີ້ 🎀");return}
@@ -1135,6 +1211,7 @@ function goBackToOrderListFromRepeat(){pendingRepeatOrderPayload=null;closeRepea
 function goBackToHomeFromRepeat(){pendingRepeatOrderPayload=null;closeRepeatOrderOverlay();isOrderSheetMinimized=true;syncCartSheetControls();showToast("🏠 ກັບໄປເລືອກສິນຄ້າຢູ່ໜ້າຫຼັກແລ້ວ 🌸")}
 
 function quickBuy(pid){
+  ensureActionClickSound(window.event);
   const prod=PRODUCTS.find(p=>p.id===pid);if(!prod)return;
   const pkg=prod.packages[selectedPkg[pid]||0],os=getProductOS(pid);
   if(!os){const c=$(`card-${pid}`);if(c)triggerGentleCardNudge(c);showToast("📱 ກະລຸນາເລືອກລະບົບປະຕິບັດການ (iOS ຫຼື Android) ຢູ່ກ້ອງແອັບກ່ອນເດີ້ 🎀");return}
@@ -1643,7 +1720,7 @@ document.addEventListener("freeze",suspendAudioInBackground);
 document.addEventListener("resume",()=>{if(!document.hidden)resumeAudioOnForeground()});
 
 function toggleMusic(e){
-  if(e)e.stopPropagation();if(!audio)return;
+  if(e)e.stopPropagation();ensureActionClickSound(e);if(!audio)return;
   if(!musicPlaying){
     userPausedMusic=false;
     suspendedByBackground=false;
@@ -1685,28 +1762,26 @@ function initAutoStartPlaylist(){
 function initDeferredPwaAssets(){
   const run=()=>{
     try{
-      const s=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd6e7"/><stop offset="52%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><path d="M145 232L130 120Q128 102 146 112L218 160Q256 150 294 160L366 112Q384 102 382 120L367 232Q404 265 404 316C404 384 340 422 256 422S108 384 108 316Q108 265 145 232Z" fill="#fff"/><path d="M154 198L146 136 200 172ZM358 198L366 136 312 172Z" fill="#ffb8d2"/><ellipse cx="208" cy="298" rx="15" ry="19" fill="#4a3540"/><ellipse cx="304" cy="298" rx="15" ry="19" fill="#4a3540"/><circle cx="203" cy="291" r="6" fill="#fff"/><circle cx="299" cy="291" r="6" fill="#fff"/><ellipse cx="166" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><ellipse cx="346" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><path d="M244 326Q256 318 268 326Q256 340 244 326Z" fill="#ff6b9d"/><path d="M232 346Q244 358 256 346Q268 358 280 346" fill="none" stroke="#4a3540" stroke-width="9" stroke-linecap="round"/><g transform="translate(338 148) rotate(20)"><path d="M0 0L-44-24Q-56 0-44 24ZM0 0L44-24Q56 0 44 24Z" fill="#ff5c93"/><circle r="15" fill="#ffe0ec" stroke="#ff5c93" stroke-width="6"/></g></svg>`,i=new Image();
-      i.onload=function(){try{const c=document.createElement("canvas");c.width=c.height=512;c.getContext("2d").drawImage(i,0,0,512,512);const u=c.toDataURL("image/png"),a=$("appleTouchIcon"),w=$("webManifest");if(a)a.href=u;if(w)w.href=URL.createObjectURL(new Blob([JSON.stringify({name:"Pmellow.apps 🎀🐱",short_name:"Pmellow.apps",start_url:".",display:"standalone",background_color:"#fff5f8",theme_color:"#ff9ec2",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png"}]})],{type:"application/manifest+json"}))}catch(e){}};
-      i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+      const s=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd6e7"/><stop offset="52%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><path d="M145 232L130 120Q128 102 146 112L218 160Q256 150 294 160L366 112Q384 102 382 120L367 232Q404 265 404 316C404 384 340 422 256 422S108 384 108 316Q108 265 145 232Z" fill="#fff"/><path d="M154 198L146 136 200 172ZM358 198L366 136 312 172Z" fill="#ffb8d2"/><ellipse cx="208" cy="298" rx="15" ry="19" fill="#4a3540"/><ellipse cx="304" cy="298" rx="15" ry="19" fill="#4a3540"/><circle cx="203" cy="291" r="6" fill="#fff"/><circle cx="299" cy="291" r="6" fill="#fff"/><ellipse cx="166" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><ellipse cx="346" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><path d="M244 326Q256 318 268 326Q256 340 244 326Z" fill="#ff6b9d"/><path d="M232 346Q244 358 256 346Q268 358 280 346" fill="none" stroke="#4a3540" stroke-width="9" stroke-linecap="round"/><g transform="translate(338 148) rotate(20)"><path d="M0 0L-44-24Q-56 0-44 24ZM0 0L44-24Q56 0 44 24Z" fill="#ff5c93"/><circle r="15" fill="#ffe0ec" stroke="#ff5c93" stroke-width="6"/></g></svg>`;
+      const img=new Image(),u=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}));
+      img.onload=()=>{
+        const c=document.createElement("canvas");c.width=c.height=512;c.getContext("2d").drawImage(img,0,0,512,512);URL.revokeObjectURL(u);
+        const png=c.toDataURL("image/png"),a=$("appleTouchIcon"),m=$("webManifest");
+        if(a)a.href=png;
+        if(m)m.href="data:application/manifest+json;charset=utf-8,"+encodeURIComponent(JSON.stringify({name:"Pmellow.apps 🎀🐱",short_name:"Pmellow.apps",start_url:".",display:"standalone",background_color:"#fff5f8",theme_color:"#ff9ec2",icons:[{src:png,sizes:"512x512",type:"image/png",purpose:"any maskable"}]}));
+      };
+      img.src=u;
     }catch(e){}
   };
-  if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:1500});
-  else setTimeout(run,800);
+  "requestIdleCallback" in window?requestIdleCallback(run,{timeout:1500}):setTimeout(run,600);
 }
 
-syncAutoTimeTheme();
-updateStoreOpenStatus();
-setInterval(()=>{syncAutoTimeTheme();updateStoreOpenStatus()},30000);
-renderProductsOnce();
-populateAddMoreSelect();
-updateCartUI(false);
-initAmbientSnowAndStardust();
-initConcertLedMarquee();
-initPeriodicCatFairyEvery10s();
-initPromoVideo();
-initMagicSparkleCursor();
-initAutoStartPlaylist();
-initDeferredPwaAssets();
+/* Boot */
+syncAutoTimeTheme();setInterval(syncAutoTimeTheme,60000);
+updateStoreOpenStatus();setInterval(updateStoreOpenStatus,60000);
+renderProductsOnce();populateAddMoreSelect();updateCartUI();
+initAmbientSnowAndStardust();initConcertLedMarquee();initPeriodicCatFairyEvery10s();initMagicSparkleCursor();
+initPromoVideo();initAutoStartPlaylist();initDeferredPwaAssets();
 </script>
 </body>
 </html>
