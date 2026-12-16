@@ -240,6 +240,370 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 [data-theme=dark] .btn-buy{background:linear-gradient(180deg,#ff9ec2 0%,#ff7aa2 56%,#db4b7c 100%);box-shadow:0 4px 0 #9d174d,0 9px 20px rgba(0,0,0,.45)}
 .btn-buy:active{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 #be185d}
 
+/* =========================================================================
+   BOTTOM FLOATING NEON SHOP LOGO & 5-STAR CREDIT RATING SYSTEM
+   ========================================================================= */
+.rating-credit-section{
+  position:relative;
+  margin-top:34px;
+  border-radius:32px;
+  padding:10px;
+  background:linear-gradient(135deg,rgba(255,214,232,.96) 0%,rgba(255,255,255,.97) 48%,rgba(209,250,229,.96) 100%);
+  border:3px solid #ff7aa2;
+  box-shadow:0 0 22px rgba(255,107,157,.48),0 0 36px rgba(52,211,153,.3),0 0 50px rgba(192,132,252,.25);
+  animation:neonCardAuraPulse 3.4s ease-in-out infinite alternate;
+}
+[data-theme=dark] .rating-credit-section{
+  background:linear-gradient(135deg,rgba(64,34,54,.97) 0%,rgba(38,22,35,.97) 50%,rgba(22,54,46,.97) 100%);
+  border-color:#ff85ad;
+}
+@keyframes neonCardAuraPulse{
+  0%{box-shadow:0 0 18px rgba(255,107,157,.45),0 0 30px rgba(52,211,153,.24)}
+  100%{box-shadow:0 0 28px rgba(255,107,157,.78),0 0 44px rgba(52,211,153,.45),0 0 60px rgba(192,132,252,.38)}
+}
+.rating-credit-inner{
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+  padding:22px 16px 20px;
+  text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,244,249,.95) 100%);
+  border:2px solid rgba(255,143,177,.8);
+}
+[data-theme=dark] .rating-credit-inner{
+  background:linear-gradient(180deg,rgba(44,27,40,.96) 0%,rgba(31,19,28,.96) 100%);
+  border-color:rgba(255,133,173,.5);
+}
+
+/* Floating Neon Shop Logo Showcase */
+.rating-logo-stage{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+}
+.neon-floating-logo-wrap{
+  position:relative;
+  width:76px;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:logoFloatMagic 3.2s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes logoFloatMagic{
+  0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}
+  50%{transform:translate3d(0,-9px,0) rotate(2.5deg)}
+}
+.neon-logo-ring{
+  position:absolute;
+  inset:-7px;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,#ff6b9d,#fde047,#34d399,#c084fc,#ff6b9d);
+  filter:blur(5px);
+  opacity:.88;
+  animation:neonRingSpin 4.5s linear infinite,neonRingGlow 1.8s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes neonRingSpin{to{transform:rotate(360deg)}}
+@keyframes neonRingGlow{
+  0%{opacity:.68;transform:scale(.96) rotate(0deg)}
+  100%{opacity:1;transform:scale(1.06) rotate(180deg)}
+}
+.neon-logo-core{
+  position:relative;
+  z-index:2;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  border:3px solid #fff;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffd6e7 0%,#ff9ec2 52%,#c4b5fd 100%);
+  box-shadow:0 0 18px rgba(255,107,157,.85),0 0 28px rgba(52,211,153,.55);
+}
+.neon-logo-core svg{width:100%;height:100%;display:block}
+.logo-twinkle{
+  position:absolute;
+  z-index:3;
+  color:#fde047;
+  filter:drop-shadow(0 0 6px #ff6b9d) drop-shadow(0 0 10px #fff);
+  pointer-events:none;
+  animation:twinkleBlink 1.5s ease-in-out infinite alternate;
+}
+.logo-twinkle.t1{top:-6px;left:-12px;width:15px;height:15px;animation-delay:0s}
+.logo-twinkle.t2{top:-4px;right:-14px;width:13px;height:13px;color:#6ee7b7;animation-delay:.45s}
+.logo-twinkle.t3{bottom:2px;left:-16px;width:12px;height:12px;color:#ff85ad;animation-delay:.9s}
+.logo-twinkle.t4{bottom:0;right:-14px;width:15px;height:15px;color:#c4b5fd;animation-delay:1.2s}
+@keyframes twinkleBlink{
+  0%{opacity:.35;transform:scale(.7) rotate(0deg)}
+  100%{opacity:1;transform:scale(1.22) rotate(35deg)}
+}
+.neon-brand-pill{
+  margin-top:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 14px;
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(90deg,#ff6b9d 0%,#c084fc 52%,#10b981 100%);
+  border:2px solid #fff;
+  box-shadow:0 0 14px rgba(255,107,157,.65),0 0 22px rgba(52,211,153,.4);
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+  animation:neonPillShimmer 2.4s ease-in-out infinite alternate;
+}
+@keyframes neonPillShimmer{
+  0%{filter:brightness(1)}
+  100%{filter:brightness(1.12)}
+}
+.rating-section-heading{
+  font-size:1.15rem;
+  font-weight:800;
+  color:#e11d63;
+  margin-top:6px;
+  text-shadow:0 1px 0 #fff,0 0 12px rgba(255,122,162,.5);
+}
+[data-theme=dark] .rating-section-heading{
+  color:#ffb3d1;
+  text-shadow:0 2px 0 #261420,0 0 14px rgba(255,133,173,.65);
+}
+
+/* 5 Floating Interactive Stars */
+.floating-stars-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:14px auto 8px;
+  padding:10px 14px;
+  max-width:360px;
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,240,246,.88) 0%,rgba(230,252,245,.88) 100%);
+  border:2px dashed rgba(255,133,173,.75);
+  box-shadow:inset 0 0 14px rgba(255,194,214,.35),0 6px 16px rgba(255,122,162,.16);
+}
+[data-theme=dark] .floating-stars-row{
+  background:linear-gradient(135deg,rgba(58,33,50,.88) 0%,rgba(22,52,44,.88) 100%);
+  border-color:rgba(255,133,173,.55);
+}
+.floating-stars-row.no-credit-shake{
+  animation:noCreditShake .34s ease;
+}
+@keyframes noCreditShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-4px)}
+}
+.rating-star-btn{
+  position:relative;
+  width:48px;
+  height:48px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  animation:starFloatingBob 2.7s ease-in-out infinite;
+  animation-delay:calc(var(--star-idx,0) * 0.24s);
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1);
+}
+@media(max-width:440px){
+  .floating-stars-row{gap:7px;padding:8px 10px}
+  .rating-star-btn{width:42px;height:42px}
+}
+@keyframes starFloatingBob{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-7px,0)}
+}
+.rating-star-btn:hover{
+  transform:translate3d(0,-5px,0) scale(1.15);
+}
+.rating-star-btn:active{
+  transform:scale(.9);
+}
+.rating-star-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  transition:filter .2s ease,transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.rating-star-path{
+  fill:#ffe4ee;
+  stroke:#ff9ec2;
+  stroke-width:2.4;
+  stroke-linejoin:round;
+  transition:fill .2s ease,stroke .2s ease;
+}
+[data-theme=dark] .rating-star-path{
+  fill:#3d2436;
+  stroke:#8f5675;
+}
+.rating-star-btn.is-lit .rating-star-path,
+.rating-star-btn.is-preview .rating-star-path{
+  fill:url(#cuteStarGoldGrad);
+  stroke:#fff;
+  stroke-width:2.2;
+}
+.rating-star-btn.is-lit .rating-star-svg{
+  filter:drop-shadow(0 0 8px rgba(253,224,71,.95)) drop-shadow(0 0 15px rgba(255,107,157,.85)) drop-shadow(0 0 22px rgba(52,211,153,.55));
+}
+.rating-star-btn.is-wave-pop{
+  animation:starSequentialCascade .46s cubic-bezier(.34,1.56,.64,1) forwards !important;
+}
+@keyframes starSequentialCascade{
+  0%{transform:scale(.82) rotate(-10deg)}
+  45%{transform:scale(1.38) rotate(8deg)}
+  75%{transform:scale(.96) rotate(-3deg)}
+  100%{transform:scale(1.1) rotate(0deg)}
+}
+.star-burst-ring{
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:2.5px solid #fde047;
+  box-shadow:0 0 12px #ff85ad;
+  pointer-events:none;
+  animation:starRingPop .45s ease-out forwards;
+}
+@keyframes starRingPop{
+  0%{transform:scale(.45);opacity:1}
+  100%{transform:scale(1.65);opacity:0}
+}
+
+/* Clear Voter Count Parentheses Caption & Credit Pill */
+.rating-summary-line{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin-top:4px;
+  font-size:.98rem;
+  font-weight:800;
+  color:var(--text-main);
+}
+.rating-avg-score{
+  font-size:1.32rem;
+  color:#e11d63;
+  text-shadow:0 1px 0 #fff;
+}
+[data-theme=dark] .rating-avg-score{
+  color:#ffb3d1;
+  text-shadow:none;
+}
+.rating-max-score{
+  font-size:.9rem;
+  color:var(--text-muted);
+}
+.rating-voter-paren{
+  display:inline-block;
+  font-size:.84rem;
+  font-weight:800;
+  color:var(--mint-dark);
+  background:var(--mint-soft);
+  border:1.5px solid var(--mint-main);
+  padding:2px 10px;
+  border-radius:999px;
+}
+.rating-credit-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:9px;
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:.79rem;
+  font-weight:800;
+  color:var(--pink-dark);
+  background:rgba(255,228,238,.82);
+  border:1.5px dashed #ff8fb1;
+}
+[data-theme=dark] .rating-credit-pill{
+  background:rgba(54,33,48,.82);
+  color:#ffb8d4;
+}
+.rating-credit-pill.has-credits{
+  background:linear-gradient(135deg,#d1fae5 0%,#ffe4ee 100%);
+  border-style:solid;
+  border-color:#34d399;
+  color:#065f46;
+  box-shadow:0 0 12px rgba(52,211,153,.35);
+}
+[data-theme=dark] .rating-credit-pill.has-credits{
+  background:linear-gradient(135deg,#163a30 0%,#4b253f 100%);
+  color:#6ee7b7;
+}
+
+/* Detailed 5-Star Breakdown Bars */
+.rating-breakdown-box{
+  max-width:440px;
+  margin:14px auto 0;
+  padding:12px 14px;
+  border-radius:20px;
+  background:rgba(255,255,255,.78);
+  border:1.5px solid var(--pink-border);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+[data-theme=dark] .rating-breakdown-box{
+  background:rgba(30,19,27,.76);
+}
+.rating-breakdown-title{
+  font-size:.78rem;
+  font-weight:800;
+  color:var(--text-muted);
+  text-align:left;
+  margin-bottom:2px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.rb-row{
+  display:grid;
+  grid-template-columns:54px 1fr 68px;
+  align-items:center;
+  gap:8px;
+  font-size:.78rem;
+  font-weight:800;
+}
+.rb-star-label{
+  text-align:left;
+  color:var(--pink-dark);
+  white-space:nowrap;
+}
+.rb-bar-track{
+  width:100%;
+  height:9px;
+  border-radius:999px;
+  background:var(--pink-soft);
+  overflow:hidden;
+  border:1px solid rgba(255,158,194,.55);
+}
+.rb-bar-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ff7aa2 0%,#fde047 52%,#34d399 100%);
+  transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+.rb-count-text{
+  text-align:right;
+  color:var(--text-muted);
+  white-space:nowrap;
+  font-size:.74rem;
+}
+
 /* Floating Buttons & Modals */
 .floating-admin-btn{position:fixed;bottom:22px;left:20px;z-index:45;height:54px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#6ee7b7 0%,#34d399 50%,#10b981 100%);border:3px solid #fff;color:#fff;font-size:.92rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 5px 0 #059669,0 12px 24px rgba(16,185,129,.42);transform:translateZ(0)}
 .floating-admin-btn:active{transform:translateY(2px) scale(.95)}
@@ -407,6 +771,12 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
 <!-- Reusable SVG Sprite Sheet -->
 <svg style="display:none" aria-hidden="true">
   <defs>
+    <!-- Cute Golden-Pastel Star Fill Gradient -->
+    <linearGradient id="cuteStarGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="52%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#ff85ad"/>
+    </linearGradient>
     <!-- Mini Apple Icon -->
     <symbol id="symAppleIcon" viewBox="0 0 24 24">
       <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
@@ -568,6 +938,67 @@ main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px}
     <span style="font-size:.84rem;font-weight:700;color:var(--text-muted);white-space:nowrap">ແຕະເລືອກຈຳນວນມື້</span>
   </div>
   <section class="product-grid" id="productGrid"></section>
+
+  <!-- Bottom Floating Neon Shop Logo & 5-Star Credit Rating Section -->
+  <section class="rating-credit-section" id="ratingCreditSection" aria-label="ລະບົບໃຫ້ດາວ ແລະ ເຄຣດິດຮ້ານ Pmellow.apps">
+    <div class="hero-cling-cat-left" aria-hidden="true"><svg width="44" height="36"><use href="#symCatTop"/></svg></div>
+    <div class="hero-cling-cat-right" aria-hidden="true"><svg width="44" height="36"><use href="#symCatTop"/></svg></div>
+    <div class="rating-credit-inner">
+      <div class="rating-logo-stage">
+        <div class="neon-floating-logo-wrap" aria-hidden="true">
+          <div class="neon-logo-ring"></div>
+          <div class="neon-logo-core"><svg><use href="#symBrandCat"/></svg></div>
+          <svg class="logo-twinkle t1"><use href="#symMiniStar"/></svg>
+          <svg class="logo-twinkle t2"><use href="#symMiniStar"/></svg>
+          <svg class="logo-twinkle t3"><use href="#symMiniStar"/></svg>
+          <svg class="logo-twinkle t4"><use href="#symMiniStar"/></svg>
+        </div>
+        <span class="neon-brand-pill">✨ Pmellow.apps 🎀🐱 • OFFICIAL CREDIT ✨</span>
+      </div>
+
+      <h3 class="rating-section-heading">⭐ ໃຫ້ຄະແນນຄວາມພໍໃຈ &amp; ເຄຣດິດຮ້ານ 💖</h3>
+
+      <!-- 5 Floating Interactive Stars -->
+      <div class="floating-stars-row" id="floatingStarsRow" role="group" aria-label="ເລືອກຈຳນວນດາວ 1 ເຖິງ 5">
+        <button type="button" class="rating-star-btn" data-star="1" style="--star-idx:0" onclick="rateShopStar(1,this)" onmouseenter="previewRatingStars(1)" onmouseleave="clearPreviewRatingStars()" aria-label="ໃຫ້ 1 ດາວ">
+          <svg class="rating-star-svg" viewBox="0 0 48 48"><path class="rating-star-path" d="M24 4.5l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L24 33.7l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z"/></svg>
+        </button>
+        <button type="button" class="rating-star-btn" data-star="2" style="--star-idx:1" onclick="rateShopStar(2,this)" onmouseenter="previewRatingStars(2)" onmouseleave="clearPreviewRatingStars()" aria-label="ໃຫ້ 2 ດາວ">
+          <svg class="rating-star-svg" viewBox="0 0 48 48"><path class="rating-star-path" d="M24 4.5l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L24 33.7l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z"/></svg>
+        </button>
+        <button type="button" class="rating-star-btn" data-star="3" style="--star-idx:2" onclick="rateShopStar(3,this)" onmouseenter="previewRatingStars(3)" onmouseleave="clearPreviewRatingStars()" aria-label="ໃຫ້ 3 ດາວ">
+          <svg class="rating-star-svg" viewBox="0 0 48 48"><path class="rating-star-path" d="M24 4.5l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L24 33.7l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z"/></svg>
+        </button>
+        <button type="button" class="rating-star-btn" data-star="4" style="--star-idx:3" onclick="rateShopStar(4,this)" onmouseenter="previewRatingStars(4)" onmouseleave="clearPreviewRatingStars()" aria-label="ໃຫ້ 4 ດາວ">
+          <svg class="rating-star-svg" viewBox="0 0 48 48"><path class="rating-star-path" d="M24 4.5l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L24 33.7l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z"/></svg>
+        </button>
+        <button type="button" class="rating-star-btn" data-star="5" style="--star-idx:4" onclick="rateShopStar(5,this)" onmouseenter="previewRatingStars(5)" onmouseleave="clearPreviewRatingStars()" aria-label="ໃຫ້ 5 ດາວ">
+          <svg class="rating-star-svg" viewBox="0 0 48 48"><path class="rating-star-path" d="M24 4.5l5.7 11.6 12.8 1.9-9.2 9 2.2 12.7L24 33.7l-11.5 6 2.2-12.7-9.2-9 12.8-1.9z"/></svg>
+        </button>
+      </div>
+
+      <!-- Clear Voter Count Caption in Parentheses -->
+      <div class="rating-summary-line">
+        <span class="rating-avg-score" id="ratingAvgScore">0.0</span>
+        <span class="rating-max-score">/ 5.0</span>
+        <span class="rating-voter-paren" id="ratingVoterParen">(ຈຳນວນຄົນໃຫ້ດາວ: 0 ຄົນ • Reviews)</span>
+      </div>
+
+      <!-- Order-Gated Voting Credit Status -->
+      <div class="rating-credit-pill" id="ratingCreditPill">
+        🎟️ ສິດໃຫ້ດາວຂອງເຈົ້າ: <strong>0</strong> ສິດ (ທຸກໆ 1 ຍອດສັ່ງຊື້ = 1 ສິດໂຫວດ)
+      </div>
+
+      <!-- Detailed 5-Star to 1-Star Breakdown -->
+      <div class="rating-breakdown-box">
+        <div class="rating-breakdown-title">
+          <span>📊 ລາຍລະອຽດຄະແນນດາວທັງໝົດ</span>
+          <span id="ratingTotalPointsBadge">ລວມ 0 ດາວ</span>
+        </div>
+        <div id="ratingBreakdownList"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <button type="button" class="floating-admin-btn" onclick="toggleAdminModal(true)" aria-label="ຕິດຕໍ່ແອັດມິນ">
@@ -752,14 +1183,175 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":
 function openExternalLink(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),100)}
 
 /* =========================================================================
-   ລະບົບເກັບຍອດອໍເດີລວມທັງໝົດ (ນັບສະເພາະຕອນກົດອອກບິນສົ່ງໄປ WhatsApp)
+   ລະບົບເກັບຍອດອໍເດີລວມທັງໝົດ & ລະບົບເຄຣດິດໃຫ້ດາວ 5 ດາວ (1 ຍອດສັ່ງ = 1 ສິດ)
    ========================================================================= */
 const TOTAL_ORDERS_STORAGE_KEY="pmellow_total_orders";
+const RATING_STATS_STORAGE_KEY="pmellow_rating_stats_v1";
 let totalOrdersCount=0;
 try{
   const savedOrders=parseInt(localStorage.getItem(TOTAL_ORDERS_STORAGE_KEY)||"0",10);
   if(Number.isFinite(savedOrders)&&savedOrders>0)totalOrdersCount=savedOrders;
 }catch(e){totalOrdersCount=0}
+
+let ratingStats={
+  usedVotes:0,
+  totalVoters:0,
+  totalStars:0,
+  counts:{"1":0,"2":0,"3":0,"4":0,"5":0}
+};
+try{
+  const rawRating=localStorage.getItem(RATING_STATS_STORAGE_KEY);
+  if(rawRating){
+    const parsed=JSON.parse(rawRating);
+    if(parsed&&typeof parsed==="object"){
+      ratingStats.usedVotes=Math.max(0,parseInt(parsed.usedVotes||"0",10)||0);
+      ratingStats.totalVoters=Math.max(0,parseInt(parsed.totalVoters||"0",10)||0);
+      ratingStats.totalStars=Math.max(0,parseInt(parsed.totalStars||"0",10)||0);
+      if(parsed.counts){
+        ["1","2","3","4","5"].forEach(k=>{
+          ratingStats.counts[k]=Math.max(0,parseInt(parsed.counts[k]||"0",10)||0);
+        });
+      }
+    }
+  }
+}catch(e){}
+
+let isStarWaveAnimating=false;
+
+function saveRatingStats(){
+  try{localStorage.setItem(RATING_STATS_STORAGE_KEY,JSON.stringify(ratingStats))}catch(e){}
+}
+
+function getAvailableRatingCredits(){
+  return Math.max(0,totalOrdersCount-ratingStats.usedVotes);
+}
+
+function renderRestingStars(){
+  if(isStarWaveAnimating)return;
+  const row=$("floatingStarsRow");
+  if(!row)return;
+  const avg=ratingStats.totalVoters>0?(ratingStats.totalStars/ratingStats.totalVoters):0;
+  const litCount=Math.round(avg);
+  row.querySelectorAll(".rating-star-btn").forEach(btn=>{
+    const val=parseInt(btn.dataset.star||"0",10);
+    btn.classList.remove("is-preview");
+    btn.classList.toggle("is-lit",val<=litCount);
+  });
+}
+
+function previewRatingStars(upTo){
+  if(isStarWaveAnimating)return;
+  const row=$("floatingStarsRow");
+  if(!row)return;
+  row.querySelectorAll(".rating-star-btn").forEach(btn=>{
+    const val=parseInt(btn.dataset.star||"0",10);
+    btn.classList.toggle("is-preview",val<=upTo);
+  });
+}
+
+function clearPreviewRatingStars(){
+  if(isStarWaveAnimating)return;
+  renderRestingStars();
+}
+
+function updateRatingSystemUI(){
+  const avgEl=$("ratingAvgScore");
+  const parenEl=$("ratingVoterParen");
+  const creditPill=$("ratingCreditPill");
+  const totalPtsBadge=$("ratingTotalPointsBadge");
+  const listEl=$("ratingBreakdownList");
+
+  const voters=ratingStats.totalVoters;
+  const totalStars=ratingStats.totalStars;
+  const avg=voters>0?(totalStars/voters):0;
+  const credits=getAvailableRatingCredits();
+
+  if(avgEl)avgEl.textContent=avg.toFixed(1);
+  if(parenEl)parenEl.textContent=`(ຈຳນວນຄົນໃຫ້ດາວ: ${voters.toLocaleString("en-US")} ຄົນ • Reviews)`;
+  if(totalPtsBadge)totalPtsBadge.textContent=`ລວມ ${totalStars.toLocaleString("en-US")} ດາວ`;
+
+  if(creditPill){
+    creditPill.classList.toggle("has-credits",credits>0);
+    creditPill.innerHTML=credits>0
+      ?`🎟️ ເຈົ້າມີສິດໃຫ້ດາວ: <strong>${credits}</strong> ສິດ (ກົດເລືອກດາວໄດ້ເລີຍ ✨)`
+      :`🎟️ ສິດໃຫ້ດາວຂອງເຈົ້າ: <strong>0</strong> ສິດ (ທຸກໆ 1 ຍອດສັ່ງຊື້ = 1 ສິດໂຫວດ)`;
+  }
+
+  if(listEl){
+    listEl.innerHTML=[5,4,3,2,1].map(star=>{
+      const cnt=ratingStats.counts[String(star)]||0;
+      const pct=voters>0?Math.round((cnt/voters)*100):0;
+      return `<div class="rb-row">
+        <span class="rb-star-label">${star} ດາວ ⭐</span>
+        <div class="rb-bar-track"><div class="rb-bar-fill" style="width:${pct}%"></div></div>
+        <span class="rb-count-text">${cnt} ຄົນ (${pct}%)</span>
+      </div>`;
+    }).join("");
+  }
+
+  renderRestingStars();
+}
+
+function triggerSequentialStarGlow(selectedStars,onFinished){
+  const row=$("floatingStarsRow");
+  if(!row){onFinished&&onFinished();return}
+  isStarWaveAnimating=true;
+  const btns=Array.from(row.querySelectorAll(".rating-star-btn"));
+  btns.forEach(b=>b.classList.remove("is-lit","is-preview","is-wave-pop"));
+
+  const stepDelay=95;
+  for(let i=1;i<=selectedStars;i++){
+    setTimeout(()=>{
+      const targetBtn=btns[i-1];
+      if(targetBtn){
+        targetBtn.classList.add("is-lit");
+        targetBtn.classList.remove("is-wave-pop");
+        void targetBtn.offsetWidth;
+        targetBtn.classList.add("is-wave-pop");
+        const ring=document.createElement("span");
+        ring.className="star-burst-ring";
+        targetBtn.appendChild(ring);
+        setTimeout(()=>ring.remove(),460);
+      }
+      if(i===selectedStars){
+        setTimeout(()=>{
+          btns.forEach(b=>b.classList.remove("is-wave-pop"));
+          isStarWaveAnimating=false;
+          onFinished&&onFinished();
+        },380);
+      }
+    },(i-1)*stepDelay);
+  }
+}
+
+function rateShopStar(stars,btnEl){
+  ensureActionClickSound(window.event);
+  if(isStarWaveAnimating)return;
+  const credits=getAvailableRatingCredits();
+  if(credits<=0){
+    const row=$("floatingStarsRow");
+    if(row){
+      row.classList.remove("no-credit-shake");
+      void row.offsetWidth;
+      row.classList.add("no-credit-shake");
+    }
+    showToast("🛍️ ກະລຸນາສັ່ງຊື້ສິນຄ້າກ່ອນຈຶ່ງຈະໄດ້ຮັບສິດໃຫ້ດາວ (1 ຍອດສັ່ງ = 1 ສິດ) 🎀🐱");
+    return;
+  }
+
+  const chosen=Math.max(1,Math.min(5,parseInt(stars,10)||5));
+  ratingStats.usedVotes+=1;
+  ratingStats.totalVoters+=1;
+  ratingStats.totalStars+=chosen;
+  ratingStats.counts[String(chosen)]=(ratingStats.counts[String(chosen)]||0)+1;
+  saveRatingStats();
+
+  triggerSequentialStarGlow(chosen,()=>{
+    updateRatingSystemUI();
+    const rem=getAvailableRatingCredits();
+    showToast(`💖 ຂອບໃຈທີ່ໃຫ້ ${chosen} ດາວ ກັບ Pmellow.apps! (ເຫຼືອ ${rem} ສິດ) ✨`);
+  });
+}
 
 function updateTotalOrdersUI(celebrate=false){
   const el=$("totalOrdersCount"),pill=$("floatingOrderStatsBtn");
@@ -777,11 +1369,13 @@ function incrementTotalOrders(){
   totalOrdersCount+=1;
   try{localStorage.setItem(TOTAL_ORDERS_STORAGE_KEY,String(totalOrdersCount))}catch(e){}
   updateTotalOrdersUI(true);
+  updateRatingSystemUI();
 }
 
 function showTotalOrdersToast(e){
   if(e)e.stopPropagation();
-  showToast(`🧾 ຍອດສັ່ງຊື້ລວມທັງໝົດ: ${totalOrdersCount.toLocaleString("en-US")} ອໍເດີ້ ✨`);
+  const credits=getAvailableRatingCredits();
+  showToast(`🧾 ຍອດສັ່ງຊື້ລວມ: ${totalOrdersCount.toLocaleString("en-US")} ອໍເດີ້ • 🎟️ ສິດໃຫ້ດາວຄົງເຫຼືອ: ${credits} ສິດ ✨`);
 }
 
 function initFloatingOrderStatsScrollFloat(){
@@ -927,7 +1521,7 @@ function playClickSound(){
   playFromHtmlPool();
 }
 
-const INTERACTIVE_CLICK_SELECTOR="button,a,select,[role='button'],.pkg-btn,.card-os-btn,.cart-os-mini-btn,.btn-add,.btn-buy,.qty-btn,.close-btn,.minimize-btn,.theme-lr-switch,.music-btn,.cart-trigger,.floating-admin-btn,.floating-cart-btn,.floating-order-stats-pill,.minimized-restore-btn,.minimized-clear-btn,.ro-btn,.first-order-back-btn,.first-order-confirm-btn,.cancel-keep-btn,.cancel-confirm-delete-btn,.admin-choice-btn,.add-more-plus-btn,.add-more-confirm-btn,.whatsapp-btn,.bill-cancel";
+const INTERACTIVE_CLICK_SELECTOR="button,a,select,[role='button'],.rating-star-btn,.pkg-btn,.card-os-btn,.cart-os-mini-btn,.btn-add,.btn-buy,.qty-btn,.close-btn,.minimize-btn,.theme-lr-switch,.music-btn,.cart-trigger,.floating-admin-btn,.floating-cart-btn,.floating-order-stats-pill,.minimized-restore-btn,.minimized-clear-btn,.ro-btn,.first-order-back-btn,.first-order-confirm-btn,.cancel-keep-btn,.cancel-confirm-delete-btn,.admin-choice-btn,.add-more-plus-btn,.add-more-confirm-btn,.whatsapp-btn,.bill-cancel";
 let lastPointerDownTarget=null,lastPointerDownTime=0;
 
 function ensureActionClickSound(evt){
@@ -1059,7 +1653,7 @@ function saveCart(){try{localStorage.setItem("pmellow_cart",JSON.stringify(cart)
 function showToast(msg){
   const t=$("toast");if(!t)return;if(toastTimer)clearTimeout(toastTimer);
   t.textContent=msg;t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
-  toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),2100);
 }
 
 function toggleAdminModal(open){const m=$("adminModal");if(m)m.classList.toggle("open",Boolean(open))}
@@ -1517,33 +2111,54 @@ function initPeriodicCatFairyEvery10s(){
   function stepParticles(_,dt){
     let alive=0;
     for(let i=0;i<POOL_SIZE;i++){
-      const p=pool[i];if(!p.active)continue;
+      const p=pool[i];
+      if(!p.active)continue;
       p.t+=dt;
       if(p.t>=p.dur){
-        p.active=false;p.el.style.opacity="0";p.el.style.visibility="hidden";p.el.style.transform="translate3d(-9999px,-9999px,0)";
+        p.active=false;
+        p.el.style.visibility="hidden";
+        p.el.style.opacity="0";
+        p.el.style.transform="translate3d(-9999px,-9999px,0)";
         continue;
       }
       alive++;
-      const k=p.t/p.dur,ease=1-Math.pow(1-k,2.5);
-      const px=p.x+p.vx*ease,py=p.y+p.vy*ease+10*k*k,sc=.4+.75*ease,rot=p.rot0+p.vrot*ease,op=(1-Math.pow(k,1.5))*.88;
-      p.el.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${sc.toFixed(2)}) rotate(${rot.toFixed(1)}deg)`;
-      p.el.style.opacity=op.toFixed(3);
+      const prog=p.t/p.dur;
+      p.x+=p.vx*dt;
+      p.y+=p.vy*dt;
+      p.vy+=9*dt;
+      const rot=p.rot0+p.vrot*prog;
+      const op=prog<0.15?(prog/0.15):Math.max(0,1-((prog-0.15)/0.85));
+      const sc=1.08-0.72*prog;
+      p.el.style.opacity=op.toFixed(2);
+      p.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${rot.toFixed(0)}deg) scale(${sc.toFixed(2)})`;
     }
-    if(alive===0){particleSubActive=false;unsubscribeFrame(stepParticles)}
+    if(alive===0&&particleSubActive){
+      particleSubActive=false;
+      unsubscribeFrame(stepParticles);
+    }
   }
 
-  function emitWandDust(wx,wy,count){
-    if(wx<-20||wx>window.innerWidth+20)return;
-    for(let i=0;i<count;i++){
-      const p=pool[poolIdx];poolIdx=(poolIdx+1)%POOL_SIZE;
-      const ang=Math.random()*Math.PI*2,dist=10+Math.random()*20;
-      p.active=true;p.x=wx-3+(Math.random()-.5)*8;p.y=wy-3+(Math.random()-.5)*8;
-      p.vx=Math.cos(ang)*dist;p.vy=Math.sin(ang)*dist+4;p.rot0=Math.random()*90;p.vrot=(Math.random()-.5)*140;
-      p.t=0;p.dur=.45+Math.random()*.18;
-      p.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) scale(.4)`;
-      p.el.style.visibility="visible";p.el.style.opacity="0.88";
+  function spawnSpark(x,y,burst){
+    const p=pool[poolIdx];
+    poolIdx=(poolIdx+1)%POOL_SIZE;
+    const ang=Math.random()*Math.PI*2;
+    const spd=burst?(14+Math.random()*28):(4+Math.random()*11);
+    p.active=true;
+    p.x=x+(Math.random()-.5)*6;
+    p.y=y+(Math.random()-.5)*6;
+    p.vx=Math.cos(ang)*spd;
+    p.vy=Math.sin(ang)*spd-(burst?4:2);
+    p.rot0=Math.random()*360;
+    p.vrot=(Math.random()-.5)*140;
+    p.t=0;
+    p.dur=burst?(0.48+Math.random()*0.2):(0.4+Math.random()*0.18);
+    p.el.style.visibility="visible";
+    p.el.style.opacity="0.95";
+    p.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) scale(1)`;
+    if(!particleSubActive){
+      particleSubActive=true;
+      subscribeFrame(stepParticles);
     }
-    if(!particleSubActive){particleSubActive=true;subscribeFrame(stepParticles)}
   }
 
   const actor=document.createElement("div");
@@ -1551,336 +2166,221 @@ function initPeriodicCatFairyEvery10s(){
   actor.innerHTML='<svg><use href="#symCatFairy"/></svg>';
   layer.appendChild(actor);
 
-  let cycleCount=0,flightActive=false;
-  function launchCatFairyFlight(){
-    if(document.hidden||flightActive)return;
-    flightActive=true;cycleCount+=1;
-    const isSpecial=(cycleCount%4===0);
-    actor.classList.toggle("is-winking-close",isSpecial);
+  let isFlying=false,flyStart=0,flyDur=9.0,dir=1,yStart=0,yEnd=0,ampY=26,freqY=1.35,phaseY=0,lastSpark=0,winkTriggered=false;
+  const W=248,H=166;
 
-    const vw=window.innerWidth,vh=window.innerHeight,fromLeft=Math.random()>.45;
-    const startX=fromLeft?-155:vw+155,endX=fromLeft?vw+155:-155;
-    const baseY=vh*(.18+Math.random()*.16);
-    const dur=isSpecial?3200:2850,t0=performance.now(),flipX=fromLeft?1:-1;
-    let lastTrail=0,firstFrameShown=false;
+  function stepFly(now){
+    if(!isFlying)return;
+    const t=Math.min(1,(now-flyStart)/1000/flyDur);
+    const vw=window.innerWidth||400,vh=window.innerHeight||720;
+    const xStart=dir===1?-(W+32):(vw+32),xEnd=dir===1?(vw+32):-(W+32);
+    const cx=xStart+(xEnd-xStart)*t;
+    const cy=yStart+(yEnd-yStart)*t+Math.sin(t*Math.PI*2*freqY+phaseY)*ampY;
+    const tilt=Math.cos(t*Math.PI*2*freqY+phaseY)*3.6;
 
-    function animateFlight(now){
-      if(document.hidden){
-        actor.style.opacity="0";actor.style.visibility="hidden";actor.style.transform="translate3d(-9999px,-9999px,0)";
-        flightActive=false;unsubscribeFrame(animateFlight);return;
-      }
-      const t=Math.min(1,(now-t0)/dur);
-      const easeFlight=isSpecial?(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2):t;
-      const x=startX+(endX-startX)*easeFlight;
-      const y=baseY-Math.sin(t*Math.PI)*34+Math.sin(t*Math.PI*3)*11;
-      const prox=Math.sin(t*Math.PI);
-      const sc=(isSpecial?.58:.52)+Math.pow(prox,1.25)*(isSpecial?.44:.34);
-      const rot=Math.cos(t*Math.PI*3)*7;
-      const op=t<.08?t/.08:t>.9?(1-t)/.1:1;
+    const wandLocalX=dir===1?206:(W-206);
+    const wandLocalY=64;
+    const wx=cx+wandLocalX;
+    const wy=cy+wandLocalY;
 
-      actor.style.transform=`translate3d(${(x-124).toFixed(2)}px,${(y-83).toFixed(2)}px,0) scale(${(flipX*sc).toFixed(4)},${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
-      actor.style.opacity=Math.max(0,Math.min(1,op)).toFixed(3);
-      if(!firstFrameShown){firstFrameShown=true;actor.style.visibility="visible"}
+    let op=1;
+    if(t<0.07)op=t/0.07;
+    else if(t>0.93)op=(1-t)/0.07;
 
-      if(now-lastTrail>85&&t>.1&&t<.9){
-        lastTrail=now;
-        emitWandDust(x+(fromLeft?62*sc:-62*sc),y-22*sc,isSpecial&&!IS_LOW_SPEC_DEVICE?2:1);
-      }
-      if(t>=1){
-        actor.style.opacity="0";actor.style.visibility="hidden";actor.style.transform="translate3d(-9999px,-9999px,0)";
-        flightActive=false;unsubscribeFrame(animateFlight);
-      }
+    if(t>=0.48&&t<=0.62&&!winkTriggered){
+      winkTriggered=true;
+      actor.classList.add("is-winking-close");
+      spawnSpark(wx,wy,true);
+      spawnSpark(wx+4,wy-3,true);
+      setTimeout(()=>actor.classList.remove("is-winking-close"),1220);
     }
-    subscribeFrame(animateFlight);
+
+    actor.style.opacity=op.toFixed(2);
+    actor.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) scaleX(${dir}) rotate(${tilt.toFixed(2)}deg)`;
+
+    const sparkInterval=IS_LOW_SPEC_DEVICE?140:105;
+    if(now-lastSpark>sparkInterval&&t>0.04&&t<0.96){
+      lastSpark=now;
+      spawnSpark(wx,wy,false);
+    }
+
+    if(t<1){
+      return;
+    }
+    isFlying=false;
+    actor.style.visibility="hidden";
+    actor.style.opacity="0";
+    actor.style.transform="translate3d(-9999px,-9999px,0)";
+    unsubscribeFrame(stepFly);
   }
-  setTimeout(launchCatFairyFlight,1400);
-  setInterval(launchCatFairyFlight,9500);
+
+  function launch(){
+    if(document.hidden||isFlying)return;
+    const vh=window.innerHeight||720;
+    dir=Math.random()>.5?1:-1;
+    flyDur=8.4+Math.random()*2.2;
+    yStart=Math.max(48,vh*(0.15+Math.random()*0.48));
+    yEnd=Math.max(48,Math.min(vh-H-36,yStart+(Math.random()-.5)*130));
+    ampY=20+Math.random()*14;
+    freqY=1.2+Math.random()*0.4;
+    phaseY=Math.random()*Math.PI*2;
+    winkTriggered=false;
+    lastSpark=0;
+    isFlying=true;
+    flyStart=performance.now();
+    actor.style.visibility="visible";
+    actor.style.opacity="0.01";
+    subscribeFrame(stepFly);
+  }
+
+  setTimeout(()=>{launch();setInterval(launch,10000)},1800);
 }
 
-/* Pooled Zero-GC Delicate Micro-Sparkle Cursor (120FPS Smooth on All Devices) */
-function initMagicSparkleCursor(){
-  const colors=["#ff85ad","#6ee7b7","#fde047","#c4b5fd","#bae6fd","#ffffff"];
-  const STAR_POOL_SIZE=IS_LOW_SPEC_DEVICE?12:18;
-  const RING_POOL_SIZE=4;
-  const starPool=[],ringPool=[];
-  const frag=document.createDocumentFragment();
-
-  for(let i=0;i<STAR_POOL_SIZE;i++){
-    const el=document.createElement("span");
+/* Zero-Allocation Pooled Sparkle Touch/Click Effect */
+function initSparkleCursor(){
+  const colors=["#ff7aa2","#34d399","#fde047","#f472b6","#c084fc"];
+  const SP_POOL=IS_LOW_SPEC_DEVICE?10:18,sparks=[];
+  const sf=document.createDocumentFragment();
+  for(let i=0;i<SP_POOL;i++){
+    const el=document.createElement("div");
     el.className="click-sparkle";
     el.style.color=colors[i%colors.length];
+    const sz=(4.5+(i%3)*1.2).toFixed(1)+"px";
+    el.style.width=sz;el.style.height=sz;
     el.innerHTML='<svg><use href="#symMiniStar"/></svg>';
-    frag.appendChild(el);
-    starPool.push({el,active:false,x:0,y:0,tx:0,ty:0,t:0,dur:0.35});
+    sf.appendChild(el);
+    sparks.push({el,active:false,x:0,y:0,vx:0,vy:0,rot0:0,vrot:0,t:0,dur:0});
   }
-
-  for(let i=0;i<RING_POOL_SIZE;i++){
-    const r=document.createElement("span");
+  const RING_POOL=4,rings=[];
+  for(let i=0;i<RING_POOL;i++){
+    const r=document.createElement("div");
     r.className="click-ring";
-    frag.appendChild(r);
-    ringPool.push({el:r,active:false,x:0,y:0,t:0,dur:0.33});
+    sf.appendChild(r);
+    rings.push({el:r,active:false,x:0,y:0,t:0,dur:0.26});
   }
-  document.body.appendChild(frag);
+  document.body.appendChild(sf);
 
-  let sIdx=0,rIdx=0,lastTrail=0,lastTouch=0,sparkSubActive=false;
-
-  function stepSparkles(_,dt){
+  let spIdx=0,rgIdx=0,sparkSubActive=false;
+  function stepSparks(_,dt){
     let alive=0;
-    for(let i=0;i<STAR_POOL_SIZE;i++){
-      const s=starPool[i];if(!s.active)continue;
+    for(let i=0;i<SP_POOL;i++){
+      const s=sparks[i];
+      if(!s.active)continue;
       s.t+=dt;
       if(s.t>=s.dur){
-        s.active=false;s.el.style.opacity="0";s.el.style.visibility="hidden";s.el.style.transform="translate3d(-9999px,-9999px,0)";
+        s.active=false;
+        s.el.style.visibility="hidden";
+        s.el.style.opacity="0";
+        s.el.style.transform="translate3d(-9999px,-9999px,0)";
         continue;
       }
       alive++;
-      const k=s.t/s.dur,ease=1-Math.pow(1-k,3);
-      const px=s.x+s.tx*ease,py=s.y+s.ty*ease,sc=0.35+0.7*ease,op=(1-k)*0.95;
-      s.el.style.transform=`translate3d(${(px-3).toFixed(1)}px,${(py-3).toFixed(1)}px,0) scale(${sc.toFixed(2)})`;
-      s.el.style.opacity=op.toFixed(3);
+      const p=s.t/s.dur;
+      s.x+=s.vx*dt;
+      s.y+=s.vy*dt;
+      s.vy+=26*dt;
+      const sc=1.08-0.78*p;
+      const op=1-p;
+      const rot=s.rot0+s.vrot*p;
+      s.el.style.opacity=op.toFixed(2);
+      s.el.style.transform=`translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) rotate(${rot.toFixed(0)}deg) scale(${sc.toFixed(2)})`;
     }
-    for(let i=0;i<RING_POOL_SIZE;i++){
-      const r=ringPool[i];if(!r.active)continue;
+    for(let i=0;i<RING_POOL;i++){
+      const r=rings[i];
+      if(!r.active)continue;
       r.t+=dt;
       if(r.t>=r.dur){
-        r.active=false;r.el.style.opacity="0";r.el.style.visibility="hidden";r.el.style.transform="translate3d(-9999px,-9999px,0)";
+        r.active=false;
+        r.el.style.visibility="hidden";
+        r.el.style.opacity="0";
+        r.el.style.transform="translate3d(-9999px,-9999px,0)";
         continue;
       }
       alive++;
-      const k=r.t/r.dur,ease=1-Math.pow(1-k,3);
-      const sc=0.35+1.55*ease,op=(1-k)*0.85;
+      const p=r.t/r.dur;
+      const sc=0.45+1.85*p;
+      const op=(1-p)*0.85;
+      r.el.style.opacity=op.toFixed(2);
       r.el.style.transform=`translate3d(${(r.x-7).toFixed(1)}px,${(r.y-7).toFixed(1)}px,0) scale(${sc.toFixed(2)})`;
-      r.el.style.opacity=op.toFixed(3);
     }
-    if(alive===0){sparkSubActive=false;unsubscribeFrame(stepSparkles)}
+    if(alive===0&&sparkSubActive){
+      sparkSubActive=false;
+      unsubscribeFrame(stepSparks);
+    }
   }
 
-  function spawn(x,y,burst){
-    const s=starPool[sIdx];sIdx=(sIdx+1)%STAR_POOL_SIZE;
-    const sz=(burst?4.5+Math.random()*2.2:3.5+Math.random()*1.8).toFixed(1)+"px";
-    s.el.style.width=sz;s.el.style.height=sz;
-    const a=Math.random()*Math.PI*2,d=burst?18+Math.random()*24:8+Math.random()*12;
-    s.active=true;s.x=x;s.y=y;s.tx=Math.cos(a)*d;s.ty=Math.sin(a)*d-(burst?12:9);
-    s.t=0;s.dur=burst?0.38:0.30;
-    s.el.style.transform=`translate3d(${(x-3).toFixed(1)}px,${(y-3).toFixed(1)}px,0) scale(.35)`;
-    s.el.style.visibility="visible";s.el.style.opacity="0.95";
-    if(!sparkSubActive){sparkSubActive=true;subscribeFrame(stepSparkles)}
-  }
-
-  function burstAt(x,y){
-    const r=ringPool[rIdx];rIdx=(rIdx+1)%RING_POOL_SIZE;
-    r.active=true;r.x=x;r.y=y;r.t=0;r.dur=0.33;
-    r.el.style.transform=`translate3d(${(x-7).toFixed(1)}px,${(y-7).toFixed(1)}px,0) scale(.35)`;
+  function burst(x,y,n){
+    const r=rings[rgIdx];
+    rgIdx=(rgIdx+1)%RING_POOL;
+    r.active=true;r.x=x;r.y=y;r.t=0;r.dur=0.24;
     r.el.style.visibility="visible";r.el.style.opacity="0.85";
-    const burstCount=IS_LOW_SPEC_DEVICE?3:4;
-    for(let i=0;i<burstCount;i++)spawn(x,y,true);
-    if(!sparkSubActive){sparkSubActive=true;subscribeFrame(stepSparkles)}
-  }
+    r.el.style.transform=`translate3d(${(x-7).toFixed(1)}px,${(y-7).toFixed(1)}px,0) scale(0.45)`;
 
-  document.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")lastTouch=Date.now();burstAt(e.clientX,e.clientY)},{passive:true});
-  document.addEventListener("touchstart",e=>{if(Date.now()-lastTouch<120)return;e.touches&&e.touches[0]&&burstAt(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-  document.addEventListener("pointermove",e=>{const n=Date.now();if(n-lastTrail<105)return;lastTrail=n;if(Math.random()>.6)spawn(e.clientX,e.clientY,false)},{passive:true});
-}
-
-/* Background Video with Auto-Pause When Tab/App Minimized */
-function initPromoVideo(){
-  const v=$("promoVideo");if(!v)return;
-  v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.defaultPlaybackRate=v.playbackRate=.97;
-  const spd=()=>{if(v.playbackRate!==.97)v.playbackRate=.97};
-  v.addEventListener("loadedmetadata",spd);v.addEventListener("playing",spd);v.addEventListener("ratechange",spd);
-  const play=()=>{if(document.hidden)return;spd();const p=v.play();p&&p.catch&&p.catch(()=>{})};
-  play();
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!v.paused)v.pause()}else if(v.paused)play()});
-  window.addEventListener("pagehide",()=>{if(!v.paused)v.pause()});
-  window.addEventListener("pageshow",()=>{if(!document.hidden&&v.paused)play()});
-  const unlock=()=>{if(!document.hidden&&v.paused)play();document.removeEventListener("touchstart",unlock);document.removeEventListener("click",unlock)};
-  document.addEventListener("touchstart",unlock,{passive:true});document.addEventListener("click",unlock,{passive:true});
-}
-
-/* =========================================================================
-   ລະບົບສຽງເພງພື້ນຫຼັງ (Auto Volume = 0 ເມື່ອພັບຈໍ/ສະຫຼັບແອັບ
-   ແລະ ກັບມາດັງ 35% ອໍໂຕ້ເມື່ອກັບເຂົ້າມາທ່ອງໜ້າເວັບ)
-   ========================================================================= */
-const SONG_PLAYLIST=["NintendoChristmasmusic.mp3","song2.mp3","song3.mp3"];
-const TARGET_VOLUME=0.35;
-let currentSongIndex=0,musicPlaying=false,userPausedMusic=false,suspendedByBackground=false;
-const audio=$("bgMusic"),musicBtn=$("musicBtn");
-
-function updateMusicButtonUI(isBgMuted=false){
-  if(!musicBtn)return;
-  if(isBgMuted||!musicPlaying)musicBtn.textContent="🔇 ເພງ";
-  else musicBtn.textContent=`🎵 ເພງ ${currentSongIndex+1}/3`;
-}
-
-function playSongAtIndex(idx){
-  if(!audio)return;
-  currentSongIndex=((idx%SONG_PLAYLIST.length)+SONG_PLAYLIST.length)%SONG_PLAYLIST.length;
-  audio.src=SONG_PLAYLIST[currentSongIndex];
-  if(document.hidden||userPausedMusic){
-    audio.volume=0;
-    audio.muted=true;
-    musicPlaying=false;
-    updateMusicButtonUI(true);
-    return;
-  }
-  audio.muted=false;
-  audio.volume=TARGET_VOLUME;
-  const p=audio.play();
-  if(p&&p.then){
-    p.then(()=>{
-      audio.muted=false;
-      audio.volume=TARGET_VOLUME;
-      musicPlaying=true;
-      suspendedByBackground=false;
-      updateMusicButtonUI(false);
-    }).catch(()=>{
-      musicPlaying=false;
-      updateMusicButtonUI(true);
-    });
-  }
-}
-
-function suspendAudioInBackground(){
-  if(!audio)return;
-  if(!userPausedMusic&&(musicPlaying||!audio.paused)){
-    suspendedByBackground=true;
-  }
-  audio.volume=0;
-  audio.muted=true;
-  if(!audio.paused){
-    try{audio.pause()}catch(e){}
-  }
-  musicPlaying=false;
-  updateMusicButtonUI(true);
-}
-
-function resumeAudioOnForeground(){
-  if(!audio||document.hidden)return;
-  if(userPausedMusic){
-    audio.volume=0;
-    audio.muted=true;
-    musicPlaying=false;
-    updateMusicButtonUI(true);
-    return;
-  }
-  suspendedByBackground=false;
-  audio.muted=false;
-  audio.volume=TARGET_VOLUME;
-  if(!audio.src){
-    playSongAtIndex(currentSongIndex);
-    return;
-  }
-  const p=audio.play();
-  if(p&&p.then){
-    p.then(()=>{
-      audio.muted=false;
-      audio.volume=TARGET_VOLUME;
-      musicPlaying=true;
-      updateMusicButtonUI(false);
-    }).catch(()=>{
-      musicPlaying=false;
-      updateMusicButtonUI(true);
-      const unlockReturn=()=>{
-        if(!userPausedMusic&&!document.hidden){
-          audio.muted=false;
-          audio.volume=TARGET_VOLUME;
-          audio.play().then(()=>{
-            musicPlaying=true;
-            updateMusicButtonUI(false);
-          }).catch(()=>{});
-        }
-        document.removeEventListener("pointerdown",unlockReturn);
-        document.removeEventListener("touchstart",unlockReturn);
-      };
-      document.addEventListener("pointerdown",unlockReturn,{once:true,passive:true});
-      document.addEventListener("touchstart",unlockReturn,{once:true,passive:true});
-    });
-  }
-}
-
-if(audio){
-  audio.addEventListener("ended",()=>{if(!userPausedMusic&&!document.hidden)playSongAtIndex(currentSongIndex+1)});
-  audio.addEventListener("error",()=>{if(musicPlaying&&!userPausedMusic&&!document.hidden)setTimeout(()=>playSongAtIndex(currentSongIndex+1),300)});
-  audio.addEventListener("volumechange",()=>{
-    if(!document.hidden&&!userPausedMusic&&!audio.muted&&Math.abs(audio.volume-TARGET_VOLUME)>0.01){
-      audio.volume=TARGET_VOLUME;
+    for(let i=0;i<n;i++){
+      const s=sparks[spIdx];
+      spIdx=(spIdx+1)%SP_POOL;
+      const ang=(Math.PI*2/n)*i+(Math.random()-.5)*.45;
+      const spd=22+Math.random()*28;
+      s.active=true;s.x=x-3;s.y=y-3;
+      s.vx=Math.cos(ang)*spd;s.vy=Math.sin(ang)*spd-8;
+      s.rot0=Math.random()*360;s.vrot=(Math.random()-.5)*140;
+      s.t=0;s.dur=0.34+Math.random()*0.12;
+      s.el.style.visibility="visible";s.el.style.opacity="1";
+      s.el.style.transform=`translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) scale(1)`;
     }
-  });
+    if(!sparkSubActive){
+      sparkSubActive=true;
+      subscribeFrame(stepSparks);
+    }
+  }
+
+  let lt=0;
+  document.addEventListener("pointermove",e=>{
+    const now=performance.now();
+    if(now-lt<(IS_LOW_SPEC_DEVICE?120:85))return;
+    lt=now;
+    burst(e.clientX,e.clientY,1);
+  },{passive:true});
+
+  document.addEventListener("pointerdown",e=>{
+    burst(e.clientX,e.clientY,IS_LOW_SPEC_DEVICE?3:5);
+  },{passive:true});
 }
 
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden)suspendAudioInBackground();
-  else resumeAudioOnForeground();
+function generateCuteAppIcons(){try{const s=document.createElement("canvas");s.width=180;s.height=180;const c=s.getContext("2d"),g=c.createLinearGradient(0,0,180,180);g.addColorStop(0,"#ffd6e7");g.addColorStop(.5,"#ff9ec2");g.addColorStop(1,"#c4b5fd");c.fillStyle=g;c.fillRect(0,0,180,180);c.fillStyle="#fff";c.beginPath();c.moveTo(51,82);c.lineTo(46,42);c.quadraticCurveTo(45,36,51,39);c.lineTo(77,56);c.quadraticCurveTo(90,53,103,56);c.lineTo(129,39);c.quadraticCurveTo(135,36,134,42);c.lineTo(129,82);c.quadraticCurveTo(142,93,142,111);c.bezierCurveTo(142,135,120,149,90,149);c.bezierCurveTo(60,149,38,135,38,111);c.quadraticCurveTo(38,93,51,82);c.closePath();c.fill();c.fillStyle="#4a3540";c.beginPath();c.ellipse(73,105,5.2,6.6,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(107,105,5.2,6.6,0,0,Math.PI*2);c.fill();c.fillStyle="#ff5c93";c.beginPath();c.moveTo(119,52);c.lineTo(103,43);c.quadraticCurveTo(99,52,103,61);c.closePath();c.fill();c.beginPath();c.moveTo(119,52);c.lineTo(135,43);c.quadraticCurveTo(139,52,135,61);c.closePath();c.fill();const u=s.toDataURL("image/png"),ap=$("appleTouchIcon"),mn=$("webManifest");if(ap)ap.href=u;if(mn)mn.href=URL.createObjectURL(new Blob([JSON.stringify({name:"Pmellow.apps 🎀🐱",short_name:"Pmellow.apps",start_url:".",display:"standalone",background_color:"#fff5f8",theme_color:"#ff9ec2",icons:[{src:u,sizes:"180x180",type:"image/png"}]})],{type:"application/manifest+json"}))}catch(e){}}
+
+const bgMusic=$("bgMusic"),musicBtn=$("musicBtn"),MUSIC_PLAYLIST=["chill.mp3","music.mp3","music2.mp3"];
+let currentTrackIndex=0,isMusicPlaying=false,hasTriedAutoStart=false;
+if(bgMusic)bgMusic.volume=.32;
+function setMusicButtonState(p){isMusicPlaying=p;if(musicBtn)musicBtn.textContent=p?"🎵 ກຳລັງຫຼິ້ນ":"🔇 ເພງ"}
+function playTrackByIndex(i,silent=false){if(!bgMusic)return;currentTrackIndex=(i+MUSIC_PLAYLIST.length)%MUSIC_PLAYLIST.length;bgMusic.src=MUSIC_PLAYLIST[currentTrackIndex];const p=bgMusic.play();if(p&&p.then)p.then(()=>setMusicButtonState(true)).catch(()=>{setMusicButtonState(false);if(!silent)showToast("ແຕະປຸ່ມ '🔇 ເພງ' ອີກຄັ້ງເພື່ອເປີດເພງ 🎵")})}
+if(bgMusic){bgMusic.addEventListener("ended",()=>playTrackByIndex(currentTrackIndex+1,true));bgMusic.addEventListener("error",()=>{if(isMusicPlaying)playTrackByIndex(currentTrackIndex+1,true)})}
+function unlockAndStartMusic(){if(hasTriedAutoStart||isMusicPlaying)return;hasTriedAutoStart=true;playTrackByIndex(currentTrackIndex,true)}
+["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev,unlockAndStartMusic,{once:true,passive:true}));
+function toggleMusic(e){if(e)e.stopPropagation();ensureActionClickSound(e);hasTriedAutoStart=true;if(isMusicPlaying){bgMusic.pause();setMusicButtonState(false);showToast("ປິດສຽງເພງແລ້ວ 🔇")}else{if(!bgMusic.src)playTrackByIndex(currentTrackIndex,false);else bgMusic.play().then(()=>setMusicButtonState(true)).catch(()=>playTrackByIndex(currentTrackIndex,false));showToast("ກຳລັງເປີດເພງ Chill 🎵✨")}}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  syncAutoTimeTheme();
+  setInterval(syncAutoTimeTheme,60000);
+  updateStoreOpenStatus();
+  setInterval(updateStoreOpenStatus,60000);
+  updateTotalOrdersUI(false);
+  updateRatingSystemUI();
+  initFloatingOrderStatsScrollFloat();
+  generateCuteAppIcons();
+  initAmbientSnowAndStardust();
+  initConcertLedMarquee();
+  initPeriodicCatFairyEvery10s();
+  initSparkleCursor();
+  renderProductsOnce();
+  populateAddMoreSelect();
+  updateCartUI();
+  const pv=$("promoVideo");
+  if(pv){
+    const p=pv.play();
+    if(p&&p.catch)p.catch(()=>{});
+  }
 });
-window.addEventListener("pagehide",suspendAudioInBackground);
-window.addEventListener("pageshow",()=>{if(!document.hidden)resumeAudioOnForeground()});
-document.addEventListener("freeze",suspendAudioInBackground);
-document.addEventListener("resume",()=>{if(!document.hidden)resumeAudioOnForeground()});
-
-function toggleMusic(e){
-  if(e)e.stopPropagation();ensureActionClickSound(e);if(!audio)return;
-  if(!musicPlaying){
-    userPausedMusic=false;
-    suspendedByBackground=false;
-    if(!audio.src)playSongAtIndex(currentSongIndex);
-    else{
-      audio.muted=false;
-      audio.volume=TARGET_VOLUME;
-      audio.play().then(()=>{
-        audio.volume=TARGET_VOLUME;
-        musicPlaying=true;
-        updateMusicButtonUI(false);
-      }).catch(()=>showToast("ແຕະອີກຄັ້ງເພື່ອເປີດເພງ 🎶"));
-    }
-  }else{
-    userPausedMusic=true;
-    suspendedByBackground=false;
-    audio.volume=0;
-    audio.muted=true;
-    audio.pause();
-    musicPlaying=false;
-    updateMusicButtonUI(true);
-  }
-}
-
-function initAutoStartPlaylist(){
-  if(!document.hidden)playSongAtIndex(0);
-  const resume=()=>{
-    if(!musicPlaying&&!userPausedMusic&&!document.hidden)playSongAtIndex(currentSongIndex);
-    document.removeEventListener("pointerdown",resume);
-    document.removeEventListener("touchstart",resume);
-    document.removeEventListener("keydown",resume);
-  };
-  document.addEventListener("pointerdown",resume,{passive:true});
-  document.addEventListener("touchstart",resume,{passive:true});
-  document.addEventListener("keydown",resume,{passive:true});
-}
-
-/* Deferred App Icon / Manifest Setup */
-function initDeferredPwaAssets(){
-  const run=()=>{
-    try{
-      const s=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd6e7"/><stop offset="52%" stop-color="#ff9ec2"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><path d="M145 232L130 120Q128 102 146 112L218 160Q256 150 294 160L366 112Q384 102 382 120L367 232Q404 265 404 316C404 384 340 422 256 422S108 384 108 316Q108 265 145 232Z" fill="#fff"/><path d="M154 198L146 136 200 172ZM358 198L366 136 312 172Z" fill="#ffb8d2"/><ellipse cx="208" cy="298" rx="15" ry="19" fill="#4a3540"/><ellipse cx="304" cy="298" rx="15" ry="19" fill="#4a3540"/><circle cx="203" cy="291" r="6" fill="#fff"/><circle cx="299" cy="291" r="6" fill="#fff"/><ellipse cx="166" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><ellipse cx="346" cy="330" rx="22" ry="12" fill="#ff9ec2" opacity=".8"/><path d="M244 326Q256 318 268 326Q256 340 244 326Z" fill="#ff6b9d"/><path d="M232 346Q244 358 256 346Q268 358 280 346" fill="none" stroke="#4a3540" stroke-width="9" stroke-linecap="round"/><g transform="translate(338 148) rotate(20)"><path d="M0 0L-44-24Q-56 0-44 24ZM0 0L44-24Q56 0 44 24Z" fill="#ff5c93"/><circle r="15" fill="#ffe0ec" stroke="#ff5c93" stroke-width="6"/></g></svg>`;
-      const img=new Image(),u=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}));
-      img.onload=()=>{
-        const c=document.createElement("canvas");c.width=c.height=512;c.getContext("2d").drawImage(img,0,0,512,512);URL.revokeObjectURL(u);
-        const png=c.toDataURL("image/png"),a=$("appleTouchIcon"),m=$("webManifest");
-        if(a)a.href=png;
-        if(m)m.href="data:application/manifest+json;charset=utf-8,"+encodeURIComponent(JSON.stringify({name:"Pmellow.apps 🎀🐱",short_name:"Pmellow.apps",start_url:".",display:"standalone",background_color:"#fff5f8",theme_color:"#ff9ec2",icons:[{src:png,sizes:"512x512",type:"image/png",purpose:"any maskable"}]}));
-      };
-      img.src=u;
-    }catch(e){}
-  };
-  "requestIdleCallback" in window?requestIdleCallback(run,{timeout:1500}):setTimeout(run,600);
-}
-
-/* Boot */
-syncAutoTimeTheme();setInterval(syncAutoTimeTheme,60000);
-updateStoreOpenStatus();setInterval(updateStoreOpenStatus,60000);
-renderProductsOnce();populateAddMoreSelect();updateCartUI();updateTotalOrdersUI(false);
-initFloatingOrderStatsScrollFloat();
-initAmbientSnowAndStardust();initConcertLedMarquee();initPeriodicCatFairyEvery10s();initMagicSparkleCursor();
-initPromoVideo();initAutoStartPlaylist();initDeferredPwaAssets();
 </script>
 </body>
 </html>
