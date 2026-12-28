@@ -1937,7 +1937,295 @@ const WHATSAPP_NUMBER="8562056581224",
       ORDERS_COUNT_KEY="pmellow_total_orders_v1",
       CARD_FRAME_STYLE_KEY="pmellow_card_frame_style_v2",
       GIMMICK_ENABLED_KEY="pmellow_gimmick_enabled_v1",
-      PROMO_BANNER_STATE_KEY="pmellow_promo_banner_state_v1";
+      PROMO_BANNER_STATE_KEY="pmellow_promo_banner_state_v1",
+      LANG_STORAGE_KEY="pmellow_lang_v1";
+
+/* =========================================================================
+   4-LANGUAGE I18N ENGINE (lo / th / en / zh)
+   ========================================================================= */
+let currentLang = "lo";
+try {
+  const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+  if (["lo", "th", "en", "zh"].includes(savedLang)) currentLang = savedLang;
+} catch (e) {}
+
+const PRODUCT_I18N = {
+  meitu: {
+    lo: { badge: "ຍອດນິຍົມ 🔥", desc: "ແຕ່ງຮູບໜ້າໃສ ລຶບຄົນ/ວັດຖຸ AI ຟິວເຕີ້ລະມຸນ ປົດລັອກ VIP ຄົບທຸກຟັງຊັນ" },
+    th: { badge: "ยอดนิยม 🔥", desc: "แต่งรูปหน้าใส ลบคน/วัตถุด้วย AI ฟิลเตอร์ละมุน ปลดล็อก VIP ครบทุกฟังก์ชัน" },
+    en: { badge: "Popular 🔥", desc: "AI retouching, object/people removal, soft filters & all VIP features unlocked" },
+    zh: { badge: "热门推荐 🔥", desc: "AI美颜修图、路人/物体消除、柔和滤镜，解锁全部VIP功能" }
+  },
+  wink: {
+    lo: { badge: "ປັບຮູບ/ວິດີໂອ 4K ✨", desc: "ປັບວິດີໂອຄົມຊັດ 4K ແຕ່ງໜ້າເນຽນໃນວິດີໂອ ປົດລັອກເອັບເຟັກ VIP ທັງໝົດ" },
+    th: { badge: "ปรับรูป/วิดีโอ 4K ✨", desc: "ปรับวิดีโอคมชัด 4K แต่งหน้าเนียนในวิดีโอ ปลดล็อกเอฟเฟกต์ VIP ทั้งหมด" },
+    en: { badge: "4K Video Enhance ✨", desc: "4K video enhancement, video beauty retouch & all VIP effects unlocked" },
+    zh: { badge: "4K画质修复 ✨", desc: "4K视频画质增强、视频美颜精修，解锁全部VIP特效" }
+  },
+  capcut: {
+    lo: { badge: "ຕັດຕໍ່ຂັ້ນເທບ 🎬", desc: "ປົດລັອກ Pro ທຸກເອັບເຟັກ ຟອນ ສະຕິກເກີ້ AI ລຶບພື້ນຫຼັງ ບໍ່ຕິດລາຍນ້ຳ" },
+    th: { badge: "ตัดต่อขั้นเทพ 🎬", desc: "ปลดล็อก Pro ทุกเอฟเฟกต์ ฟอนต์ สติกเกอร์ AI ลบพื้นหลัง ไม่มีลายน้ำ" },
+    en: { badge: "Pro Editing 🎬", desc: "Unlock all Pro effects, fonts, stickers, AI background removal & no watermark" },
+    zh: { badge: "专业剪辑 🎬", desc: "解锁全部Pro特效、字体、贴纸、AI抠图，无水印导出" }
+  },
+  lightroom: {
+    lo: { badge: "ຄຸມໂທນສີ Pro 🎨", desc: "ປົດລັອກພຣີເຊັດ ແລະ ເຄື່ອງມືແຕ່ງສີມືອາຊີບ ປັບແສງລະອຽດ ໃຊ້ງານໄດ້ທັນທີ" },
+    th: { badge: "คุมโทนสี Pro 🎨", desc: "ปลดล็อกพรีเซ็ตและเครื่องมือแต่งสีมืออาชีพ ปรับแสงละเอียด ใช้งานได้ทันที" },
+    en: { badge: "Pro Color Grade 🎨", desc: "Unlock Pro presets and advanced color grading tools, ready to use" },
+    zh: { badge: "专业调色 🎨", desc: "解锁专业预设与高级调色工具，精细光影调节，即开即用" }
+  },
+  superchinese: {
+    lo: { badge: "ຮຽນພາສາຈີນ AI 📚", desc: "ຮຽນພາສາຈີນຄົບທຸກບົດຮຽນ ຝຶກເວົ້າກັບ AI ວັດລະດັບ HSK ປົດລັອກ VIP 100%" },
+    th: { badge: "เรียนภาษาจีน AI 📚", desc: "เรียนภาษาจีนครบทุกบทเรียน ฝึกพูดกับ AI วัดระดับ HSK ปลดล็อก VIP 100%" },
+    en: { badge: "AI Chinese Tutor 📚", desc: "All Chinese lessons, AI speaking practice & HSK tests — 100% VIP unlocked" },
+    zh: { badge: "AI中文学习 📚", desc: "解锁全部中文课程、AI口语陪练与HSK水平测试，100% VIP" }
+  },
+  youtube: {
+    lo: { badge: "ບໍ່ມີໂຄສະນາ 🎵", desc: "ເບິ່ງວິດີໂອບໍ່ມີໂຄສະນາຂັ້ນ ຫຼິ້ນພື້ນຫຼັງປິດໜ້າຈໍໄດ້ ພ້ອມ YouTube Music" },
+    th: { badge: "ไม่มีโฆษณา 🎵", desc: "ดูวิดีโอไม่มีโฆษณาคั่น เล่นพื้นหลังปิดหน้าจอได้ พร้อม YouTube Music" },
+    en: { badge: "Ad-Free Music 🎵", desc: "Ad-free videos, background play with screen off & YouTube Music included" },
+    zh: { badge: "无广告畅享 🎵", desc: "视频无广告、支持息屏后台播放，包含 YouTube Music" }
+  },
+  netflix: {
+    lo: { badge: "ຊັດລະດັບ 4K 🍿", desc: "ເບິ່ງໜັງ ແລະ ຊີຣີ້ດັງຄົມຊັດ 4K Ultra HD ພາກໄທ/ຊັບໄທຄົບ ບໍ່ສະດຸດ" },
+    th: { badge: "ชัดระดับ 4K 🍿", desc: "ดูหนังและซีรีส์ดังคมชัด 4K Ultra HD พากย์ไทย/ซับไทยครบ ไม่สะดุด" },
+    en: { badge: "4K Ultra HD 🍿", desc: "Watch movies & hit series in smooth 4K Ultra HD with subtitles" },
+    zh: { badge: "4K超清画质 🍿", desc: "畅看热门电影剧集，4K超清画质，多语言字幕流畅播放" }
+  }
+};
+
+const ORDER_UI_I18N = {
+  lo: {
+    currency: "ກີບ",
+    storeOpen: "🟢 ເປີດໃຫ້ບໍລິການ",
+    storeClosed: "🌙 ປິດຮ້ານຊົ່ວຄາວ (ເປີດ 08:00 ຕອນເຊົ້າ)",
+    gimmickOn: "ກິມມິກ: ເປີດ",
+    gimmickOff: "ກິມມິກ: ປິດ",
+    musicOn: "🔊 ເພງເປີດ",
+    musicOff: "🔇 ເພງ",
+    stockPrefix: "📦 ສະຕ໋ອກ:",
+    stockReady: "📦 ພ້ອມສົ່ງ",
+    outOfStock: "❌ ໝົດສະຕ໋ອກ",
+    waitRestock: "⏳ ລໍຖ້າເຕີມ",
+    step1Pkg: "⏳ 1. ເລືອກໄລຍະເວລາ (ແພັກເກັດ):",
+    step2OS: "📱 2. ເລືອກລະບົບມືຖື:",
+    pleaseSelect: "ກະລຸນາເລືອກ",
+    pkgLabel: "ແພັກເກັດ",
+    addCart: "➕ ໃສ່ກະຕ່າ",
+    buyNow: "⚡ ສັ່ງເລີຍ",
+    osMissing: "⚠️ ຍັງບໍ່ເລືອກລະບົບ",
+    osSelectWarn: "📱 ກະລຸນາເລືອກລະບົບມືຖື (iOS ຫຼື Android) ກ່ອນເດີ້ ✨",
+    emptyCart: "🐱 ກະຕ່າຍັງວ່າງຢູ່ເດີ້<br/>ເລືອກແອັບ VIP ທີ່ມັກແລ້ວກົດ “ໃສ່ກະຕ່າ” ຫຼື “+ ເພີ່ມລາຍການ” ດ້ານລຸ່ມໄດ້ເລີຍ!",
+    cartSystem: "📱 ລະບົບ:",
+    cartSelectSystem: "⚠️ ກະລຸນາເລືອກລະບົບ:",
+    minBarText: (c, t) => `ລາຍການສັ່ງຊື້ (${c}) • ${t}`,
+    billCode: "ລະຫັດ:",
+    billNote: "📝 ໝາຍເຫດ:",
+    loadingBill: "ກຳລັງສະຫຼຸບບິນ...",
+    loadingBillSub: "ກະລຸນາລໍຖ້າບຶດໜຶ່ງເດີ້ 🐱✨",
+    waOpenTitle: "💚 ກຳລັງເປີດ WhatsApp ແອັດມິນ...",
+    waOpenSub: "ສົ່ງບິນອັດຕະໂນມັດທັນທີ 🚀✨",
+    fbOpenTitle: "💙 ກຳລັງຄັດລອກບິນ & ເປີດແຊັດ Facebook...",
+    fbOpenSub: "ຄັດລອກບິນແລ້ວ! ກົດວາງ (Paste) ໃນແຊັດເພສໄດ້ເລີຍ 😅✨",
+    ratingHasCredit: (n) => `✨ ທ່ານມີສິດກົດໃຫ້ດາວຄົງເຫຼືອ: ${n} ຄັ້ງ (ກົດເລືອກດາວໄດ້ເລີຍ!) ⭐`,
+    ratingNoCredit: "🔒 ກົດສັ່ງຊື້ສິນຄ້າ 1 ຄັ້ງ ເພື່ອຮັບສິດກົດໃຫ້ດາວ 1 ຄັ້ງ ✨",
+    promoCta: "ກົດເບິ່ງ ➔",
+    promoNext: "ຖັດໄປ",
+    unitDay: (n) => `${n} ວັນ`,
+    unitWeek: (n) => `${n} ອາທິດ`,
+    unitMonth: (n) => `${n} ເດືອນ`,
+    unitYear: (n) => `${n} ປີ`,
+    orderMsgHeader: "🌸 ສະບາຍດີ Pmellow.apps 🎀🐱\n🧾 ໃບບິນສັ່ງຊື້:",
+    orderMsgTotal: "💰 ຍອດລວມ:",
+    orderMsgFooter: "✨ ລໍຖ້າຮັບບັນຊີ VIP ເດີ້!",
+    adminWaMsg: "ສະບາຍດີແອັດມິນ Pmellow.apps 🎀🐱 ຕ້ອງການສອບຖາມຂໍ້ມູນແອັບ VIP ເດີ້ ✨",
+    langChanged: "🇱🇦 ປ່ຽນເປັນພາສາລາວແລ້ວ ✨"
+  },
+  th: {
+    currency: "กีบ",
+    storeOpen: "🟢 เปิดให้บริการ",
+    storeClosed: "🌙 ปิดร้านชั่วคราว (เปิด 08:00 น.)",
+    gimmickOn: "กิมมิก: เปิด",
+    gimmickOff: "กิมมิก: ปิด",
+    musicOn: "🔊 เพลงเปิด",
+    musicOff: "🔇 เพลง",
+    stockPrefix: "📦 สต็อก:",
+    stockReady: "📦 พร้อมส่ง",
+    outOfStock: "❌ หมดสต็อก",
+    waitRestock: "⏳ รอเติมของ",
+    step1Pkg: "⏳ 1. เลือกระยะเวลา (แพ็กเกจ):",
+    step2OS: "📱 2. เลือกระบบมือถือ:",
+    pleaseSelect: "กรุณาเลือก",
+    pkgLabel: "แพ็กเกจ",
+    addCart: "➕ ใส่ตะกร้า",
+    buyNow: "⚡ สั่งเลย",
+    osMissing: "⚠️ ยังไม่เลือกระบบ",
+    osSelectWarn: "📱 กรุณาเลือกระบบมือถือ (iOS หรือ Android) ก่อนนะครับ ✨",
+    emptyCart: "🐱 ตะกร้ายังว่างอยู่นะ<br/>เลือกแอป VIP ที่ชอบแล้วกด “ใส่ตะกร้า” หรือ “+ เพิ่มรายการ” ด้านล่างได้เลย!",
+    cartSystem: "📱 ระบบ:",
+    cartSelectSystem: "⚠️ กรุณาเลือกระบบ:",
+    minBarText: (c, t) => `รายการสั่งซื้อ (${c}) • ${t}`,
+    billCode: "รหัส:",
+    billNote: "📝 หมายเหตุ:",
+    loadingBill: "กำลังสรุปบิล...",
+    loadingBillSub: "กรุณารอสักครู่นะครับ 🐱✨",
+    waOpenTitle: "💚 กำลังเปิด WhatsApp แอดมิน...",
+    waOpenSub: "ส่งบิลอัตโนมัติทันที 🚀✨",
+    fbOpenTitle: "💙 กำลังคัดลอกบิล & เปิดแชท Facebook...",
+    fbOpenSub: "คัดลอกบิลแล้ว! กดวาง (Paste) ในแชทเพจได้เลย 😅✨",
+    ratingHasCredit: (n) => `✨ คุณมีสิทธิ์กดให้ดาวคงเหลือ: ${n} ครั้ง (กดเลือกดาวได้เลย!) ⭐`,
+    ratingNoCredit: "🔒 กดสั่งซื้อสินค้า 1 ครั้ง เพื่อรับสิทธิ์กดให้ดาว 1 ครั้ง ✨",
+    promoCta: "กดดู ➔",
+    promoNext: "ถัดไป",
+    unitDay: (n) => `${n} วัน`,
+    unitWeek: (n) => `${n} สัปดาห์`,
+    unitMonth: (n) => `${n} เดือน`,
+    unitYear: (n) => `${n} ปี`,
+    orderMsgHeader: "🌸 สวัสดี Pmellow.apps 🎀🐱\n🧾 ใบสั่งซื้อ:",
+    orderMsgTotal: "💰 ยอดรวม:",
+    orderMsgFooter: "✨ รอรับบัญชี VIP นะครับ!",
+    adminWaMsg: "สวัสดีแอดมิน Pmellow.apps 🎀🐱 ต้องการสอบถามข้อมูลแอป VIP ครับ ✨",
+    langChanged: "🇹🇭 เปลี่ยนเป็นภาษาไทยแล้ว ✨"
+  },
+  en: {
+    currency: "LAK",
+    storeOpen: "🟢 Open Now",
+    storeClosed: "🌙 Closed (Opens at 08:00 AM)",
+    gimmickOn: "Effects: ON",
+    gimmickOff: "Effects: OFF",
+    musicOn: "🔊 Music ON",
+    musicOff: "🔇 Music",
+    stockPrefix: "📦 Stock:",
+    stockReady: "📦 Ready",
+    outOfStock: "❌ Sold Out",
+    waitRestock: "⏳ Restocking",
+    step1Pkg: "⏳ 1. Choose duration (package):",
+    step2OS: "📱 2. Choose device OS:",
+    pleaseSelect: "Select OS",
+    pkgLabel: "Package",
+    addCart: "➕ Add to Cart",
+    buyNow: "⚡ Buy Now",
+    osMissing: "⚠️ OS not selected",
+    osSelectWarn: "📱 Please select your device OS (iOS or Android) first ✨",
+    emptyCart: "🐱 Your cart is empty<br/>Pick your favorite VIP app and tap “Add to Cart” or “+ Add item” below!",
+    cartSystem: "📱 OS:",
+    cartSelectSystem: "⚠️ Please select OS:",
+    minBarText: (c, t) => `Order items (${c}) • ${t}`,
+    billCode: "Order ID:",
+    billNote: "📝 Note:",
+    loadingBill: "Preparing your bill...",
+    loadingBillSub: "Just a moment please 🐱✨",
+    waOpenTitle: "💚 Opening Admin WhatsApp...",
+    waOpenSub: "Sending your order automatically 🚀✨",
+    fbOpenTitle: "💙 Copying bill & opening Facebook...",
+    fbOpenSub: "Bill copied! Simply Paste in the page chat 😅✨",
+    ratingHasCredit: (n) => `✨ You have ${n} rating credit(s) left (tap stars to rate!) ⭐`,
+    ratingNoCredit: "🔒 Place 1 order to unlock 1 star-rating credit ✨",
+    promoCta: "View ➔",
+    promoNext: "Next",
+    unitDay: (n) => `${n} ${n > 1 ? "Days" : "Day"}`,
+    unitWeek: (n) => `${n} ${n > 1 ? "Weeks" : "Week"}`,
+    unitMonth: (n) => `${n} ${n > 1 ? "Months" : "Month"}`,
+    unitYear: (n) => `${n} ${n > 1 ? "Years" : "Year"}`,
+    orderMsgHeader: "🌸 Hello Pmellow.apps 🎀🐱\n🧾 Order Bill:",
+    orderMsgTotal: "💰 Total:",
+    orderMsgFooter: "✨ Waiting to receive my VIP account!",
+    adminWaMsg: "Hello Pmellow.apps admin 🎀🐱 I'd like to inquire about VIP apps ✨",
+    langChanged: "🇬🇧 Switched to English ✨"
+  },
+  zh: {
+    currency: "基普",
+    storeOpen: "🟢 营业中",
+    storeClosed: "🌙 休息中 (08:00 开店)",
+    gimmickOn: "特效: 开启",
+    gimmickOff: "特效: 关闭",
+    musicOn: "🔊 音乐开",
+    musicOff: "🔇 音乐",
+    stockPrefix: "📦 库存:",
+    stockReady: "📦 现货",
+    outOfStock: "❌ 已售罄",
+    waitRestock: "⏳ 补货中",
+    step1Pkg: "⏳ 1. 选择时长 (套餐):",
+    step2OS: "📱 2. 选择手机系统:",
+    pleaseSelect: "请选择",
+    pkgLabel: "套餐",
+    addCart: "➕ 加入购物车",
+    buyNow: "⚡ 立即购买",
+    osMissing: "⚠️ 未选择系统",
+    osSelectWarn: "📱 请先选择手机系统 (iOS 或 Android) ✨",
+    emptyCart: "🐱 购物车还是空的<br/>选择喜欢的 VIP 应用，点击“加入购物车”或下方“+ 添加项目”！",
+    cartSystem: "📱 系统:",
+    cartSelectSystem: "⚠️ 请选择系统:",
+    minBarText: (c, t) => `订单 (${c}) • ${t}`,
+    billCode: "单号:",
+    billNote: "📝 备注:",
+    loadingBill: "正在生成账单...",
+    loadingBillSub: "请稍候片刻 🐱✨",
+    waOpenTitle: "💚 正在打开管理员 WhatsApp...",
+    waOpenSub: "自动发送账单 🚀✨",
+    fbOpenTitle: "💙 正在复制账单并打开 Facebook...",
+    fbOpenSub: "已复制账单！在主页私信粘贴发送即可 😅✨",
+    ratingHasCredit: (n) => `✨ 您还剩 ${n} 次评分机会（点击星星评分！）⭐`,
+    ratingNoCredit: "🔒 下单 1 次即可获得 1 次星星评分机会 ✨",
+    promoCta: "查看 ➔",
+    promoNext: "下一个",
+    unitDay: (n) => `${n} 天`,
+    unitWeek: (n) => `${n} 周`,
+    unitMonth: (n) => `${n} 个月`,
+    unitYear: (n) => `${n} 年`,
+    orderMsgHeader: "🌸 你好 Pmellow.apps 🎀🐱\n🧾 订单账单:",
+    orderMsgTotal: "💰 总计:",
+    orderMsgFooter: "✨ 等待接收 VIP 账号！",
+    adminWaMsg: "你好 Pmellow.apps 客服 🎀🐱 我想咨询 VIP 应用 ✨",
+    langChanged: "🇨🇳 已切换为中文 ✨"
+  }
+};
+
+function tUI(key) {
+  const pack = ORDER_UI_I18N[currentLang] || ORDER_UI_I18N.lo;
+  return pack[key] !== undefined ? pack[key] : ORDER_UI_I18N.lo[key];
+}
+
+function getProductText(p, field) {
+  if (!p) return "";
+  const entry = PRODUCT_I18N[p.id];
+  if (entry && entry[currentLang] && entry[currentLang][field]) {
+    return entry[currentLang][field];
+  }
+  return p[field] || "";
+}
+
+function getPkgLabel(pkOrLabel) {
+  const raw = typeof pkOrLabel === "object" && pkOrLabel !== null ? pkOrLabel.label : String(pkOrLabel || "");
+  const s = raw.trim().toLowerCase();
+  const numMatch = s.match(/(\d+)/);
+  const n = numMatch ? parseInt(numMatch[1], 10) : null;
+  if (n !== null) {
+    if (s.includes("ປີ") || s.includes("ปี") || s.includes("year") || s.includes("yr") || s.includes("年")) return tUI("unitYear")(n);
+    if (s.includes("ເດືອນ") || s.includes("เดือน") || s.includes("month") || s.includes("mo") || s.includes("月")) return tUI("unitMonth")(n);
+    if (s.includes("ອາທິດ") || s.includes("สัปดาห์") || s.includes("week") || s.includes("wk") || s.includes("周")) return tUI("unitWeek")(n);
+    if (s.includes("ວັນ") || s.includes("วัน") || s.includes("day") || s.includes("天")) return tUI("unitDay")(n);
+  }
+  return raw;
+}
+
+function setLanguage(lang) {
+  if (!["lo", "th", "en", "zh"].includes(lang)) return;
+  currentLang = lang;
+  try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+  document.documentElement.setAttribute("lang", lang);
+  checkStoreOpenStatus();
+  applyGimmickModeUI();
+  updateMusicButtonUI(music && !music.paused);
+  renderProducts();
+  updateCartUI(false);
+  populateAddMoreSelect();
+  renderShopRatingUI(false);
+  initMiniPromo2x2Widget();
+  const billOv = document.getElementById("billOverlay");
+  if (billOv && billOv.classList.contains("open")) refreshOpenBillContent();
+  showToast(tUI("langChanged"));
+}
 
 const BUILTIN_APP_ICONS={
   meitu:`<svg viewBox="0 0 100 100"><defs><linearGradient id="g_mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff85ad"/><stop offset="100%" stop-color="#ff4d88"/></linearGradient></defs><rect width="100" height="100" rx="26" fill="url(#g_mt)"/><path d="M24 68V35c0-4 5-6 8-3l18 20 18-20c3-3 8-1 8 3v33" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="77" cy="24" r="5" fill="#ffe6f0"/></svg>`,
@@ -1982,15 +2270,6 @@ let lastProductTxtFingerprint="";
 let productPollTimerId=null;
 let hasLoadedProductTxtOnce=false;
 
-/* =========================================================================
-   REAL-TIME PRODUCT.TXT PARSER & SYNC ENGINE
-   Supports:
-   1) JSON array or { products: [...] }
-   2) Pipe-delimited lines:
-      id | ຊື່ສິນຄ້າ | ປ້າຍກຳກັບ | ລາຍລະອຽດ | ສະຕ໋ອກ | ແພັກເກັດ:ລາຄາ, ແພັກເກັດ:ລາຄາ
-      (or 2-5 columns flexibly!)
-   3) Key-Value blocks separated by "---" or blank lines
-   ========================================================================= */
 function slugifyProductId(str,idx){
   const clean=String(str||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
   return clean||("prod_"+(idx+1));
@@ -2081,7 +2360,6 @@ function parseProductTxtContent(text){
   const cleaned=String(text||"").replace(/^\uFEFF/,"").trim();
   if(!cleaned)return null;
 
-  // 1) Try JSON first if starts with [ or {
   if(cleaned.startsWith("[")||cleaned.startsWith("{")){
     try{
       const parsed=JSON.parse(cleaned);
@@ -2091,52 +2369,29 @@ function parseProductTxtContent(text){
     }catch(e){}
   }
 
-  // Strip comment lines starting with # or //
   const rawLines=cleaned.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("#")&&!l.startsWith("//"));
   if(!rawLines.length)return null;
 
-  // 2) Check if Pipe-delimited lines exist (e.g., id | name | badge | desc | stock | packages)
   const pipeLines=rawLines.filter(l=>l.includes("|"));
   if(pipeLines.length>0){
     const result=[];
     pipeLines.forEach((line,idx)=>{
       const cols=line.split("|").map(c=>c.trim());
       if(cols.length>=6){
-        // Format: id | name | badge | desc | stock | packages
-        result.push(normalizeParsedProduct({
-          id:cols[0],
-          name:cols[1],
-          badge:cols[2],
-          desc:cols[3],
-          stock:cols[4],
-          packages:cols[5]
-        },idx));
+        result.push(normalizeParsedProduct({id:cols[0],name:cols[1],badge:cols[2],desc:cols[3],stock:cols[4],packages:cols[5]},idx));
       }else if(cols.length===5){
-        // Format: id | name | desc | stock | packages OR name | badge | desc | stock | packages
         const looksLikeId=/^[a-z0-9_-]+$/i.test(cols[0])&&!cols[0].includes(" ");
-        if(looksLikeId){
-          result.push(normalizeParsedProduct({id:cols[0],name:cols[1],desc:cols[2],stock:cols[3],packages:cols[4]},idx));
-        }else{
-          result.push(normalizeParsedProduct({name:cols[0],badge:cols[1],desc:cols[2],stock:cols[3],packages:cols[4]},idx));
-        }
+        if(looksLikeId)result.push(normalizeParsedProduct({id:cols[0],name:cols[1],desc:cols[2],stock:cols[3],packages:cols[4]},idx));
+        else result.push(normalizeParsedProduct({name:cols[0],badge:cols[1],desc:cols[2],stock:cols[3],packages:cols[4]},idx));
       }else if(cols.length===4){
-        // Format: id | name | stock | packages  OR  name | stock | packages | desc
         const looksLikeId=/^[a-z0-9_-]+$/i.test(cols[0])&&!cols[0].includes(" ");
-        if(looksLikeId){
-          result.push(normalizeParsedProduct({id:cols[0],name:cols[1],stock:cols[2],packages:cols[3]},idx));
-        }else{
-          result.push(normalizeParsedProduct({name:cols[0],stock:cols[1],packages:cols[2],desc:cols[3]},idx));
-        }
+        if(looksLikeId)result.push(normalizeParsedProduct({id:cols[0],name:cols[1],stock:cols[2],packages:cols[3]},idx));
+        else result.push(normalizeParsedProduct({name:cols[0],stock:cols[1],packages:cols[2],desc:cols[3]},idx));
       }else if(cols.length===3){
-        // Format: name | stock | packages  OR  name | packages | stock
         const col1HasPrice=/[:=]\s*\d/.test(cols[1]);
-        if(col1HasPrice){
-          result.push(normalizeParsedProduct({name:cols[0],packages:cols[1],stock:cols[2]},idx));
-        }else{
-          result.push(normalizeParsedProduct({name:cols[0],stock:cols[1],packages:cols[2]},idx));
-        }
+        if(col1HasPrice)result.push(normalizeParsedProduct({name:cols[0],packages:cols[1],stock:cols[2]},idx));
+        else result.push(normalizeParsedProduct({name:cols[0],stock:cols[1],packages:cols[2]},idx));
       }else if(cols.length===2){
-        // Format: name | packages
         result.push(normalizeParsedProduct({name:cols[0],packages:cols[1]},idx));
       }
     });
@@ -2144,7 +2399,6 @@ function parseProductTxtContent(text){
     if(valid.length)return valid;
   }
 
-  // 3) Key-Value Block format (separated by --- or blank lines)
   const blocks=cleaned.split(/\r?\n\s*(?:---+|===+)\s*\r?\n|\r?\n\s*\r?\n/);
   const kvProducts=[];
   blocks.forEach((blk,idx)=>{
@@ -2172,11 +2426,7 @@ function parseProductTxtContent(text){
 
 function buildProductsFingerprint(list){
   return JSON.stringify(list.map(p=>({
-    id:p.id,
-    name:p.name,
-    badge:p.badge,
-    desc:p.desc,
-    stock:p.stock,
+    id:p.id,name:p.name,badge:p.badge,desc:p.desc,stock:p.stock,
     packages:p.packages.map(pk=>({id:pk.id,label:pk.label,days:pk.days,price:pk.price}))
   })));
 }
@@ -2195,7 +2445,6 @@ function applyRealtimeProductsUpdate(newProducts,isSilentInitial){
   lastProductTxtFingerprint=fp;
   PRODUCTS=newProducts;
 
-  // Preserve valid selected package per product
   const nextSelectedPkg={};
   PRODUCTS.forEach(p=>{
     const prevPkgId=selectedPkgByProduct[p.id];
@@ -2204,7 +2453,6 @@ function applyRealtimeProductsUpdate(newProducts,isSilentInitial){
   });
   selectedPkgByProduct=nextSelectedPkg;
 
-  // Real-time sync existing items inside cart (update prices, names, stock caps)
   if(Array.isArray(cart)&&cart.length>0){
     let cartChanged=false;
     const updatedCart=[];
@@ -2213,57 +2461,31 @@ function applyRealtimeProductsUpdate(newProducts,isSilentInitial){
 
     for(const item of cart){
       const prod=prodById.get(item.productId);
-      if(!prod){
-        cartChanged=true;
-        continue;
-      }
-      if(typeof prod.stock==="number"&&prod.stock<=0){
-        cartChanged=true;
-        continue;
-      }
+      if(!prod){cartChanged=true;continue;}
+      if(typeof prod.stock==="number"&&prod.stock<=0){cartChanged=true;continue;}
       const pkg=prod.packages.find(pk=>pk.id===item.pkgId)||prod.packages.find(pk=>pk.label===item.pkgLabel)||prod.packages[0];
-      if(!pkg){
-        cartChanged=true;
-        continue;
-      }
+      if(!pkg){cartChanged=true;continue;}
       let nextQty=item.qty;
       if(typeof prod.stock==="number"){
         const alreadyUsed=usedByProduct[prod.id]||0;
         const remaining=Math.max(0,prod.stock-alreadyUsed);
-        if(remaining<=0){
-          cartChanged=true;
-          continue;
-        }
-        if(nextQty>remaining){
-          nextQty=remaining;
-          cartChanged=true;
-        }
+        if(remaining<=0){cartChanged=true;continue;}
+        if(nextQty>remaining){nextQty=remaining;cartChanged=true;}
         usedByProduct[prod.id]=alreadyUsed+nextQty;
       }
       if(item.name!==prod.name||item.pkgId!==pkg.id||item.pkgLabel!==pkg.label||item.price!==pkg.price||item.qty!==nextQty){
         cartChanged=true;
       }
-      updatedCart.push({
-        ...item,
-        name:prod.name,
-        pkgId:pkg.id,
-        pkgLabel:pkg.label,
-        price:pkg.price,
-        qty:nextQty
-      });
+      updatedCart.push({...item,name:prod.name,pkgId:pkg.id,pkgLabel:pkg.label,price:pkg.price,qty:nextQty});
     }
     if(cartChanged){
       cart=updatedCart;
       saveCart();
       updateCartUI(false);
-      // If Bill Overlay is currently open, refresh its items & total immediately!
       const billOv=document.getElementById("billOverlay");
       if(billOv&&billOv.classList.contains("open")){
-        if(cart.length===0){
-          closeBill();
-        }else{
-          refreshOpenBillContent();
-        }
+        if(cart.length===0)closeBill();
+        else refreshOpenBillContent();
       }
     }
   }
@@ -2273,7 +2495,7 @@ function applyRealtimeProductsUpdate(newProducts,isSilentInitial){
   initMiniPromo2x2Widget();
 
   const syncTxt=document.getElementById("liveProductSyncText");
-  if(syncTxt)syncTxt.textContent=`Live (${PRODUCTS.length} ແອັບ)`;
+  if(syncTxt)syncTxt.textContent=`Live (${PRODUCTS.length} apps)`;
 
   if(!isSilentInitial){
     showToast("🔄 ອັບເດດຂໍ້ມູນສິນຄ້າ, ສະຕ໋ອກ ແລະ ລາຄາ Real-Time ແລ້ວ ✨");
@@ -2285,9 +2507,7 @@ function fetchProductTxtOnce(isSilentInitial){
   const url=`${PRODUCT_TXT_FILE}?t=${Date.now()}`;
   const handleText=(rawText)=>{
     const parsed=parseProductTxtContent(rawText);
-    if(parsed&&parsed.length>0){
-      applyRealtimeProductsUpdate(parsed,isSilentInitial);
-    }
+    if(parsed&&parsed.length>0)applyRealtimeProductsUpdate(parsed,isSilentInitial);
   };
 
   if(typeof fetch==="function"&&window.location.protocol!=="file:"){
@@ -2321,10 +2541,7 @@ function startRealtimeProductTxtSync(){
 function manualRefreshProductTxt(e){
   if(e&&e.stopPropagation)e.stopPropagation();
   const pill=document.getElementById("liveProductSyncPill");
-  if(pill){
-    pill.style.transform="scale(0.92)";
-    setTimeout(()=>{pill.style.transform="";},140);
-  }
+  if(pill){pill.style.transform="scale(0.92)";setTimeout(()=>{pill.style.transform="";},140);}
   fetchProductTxtOnce(false);
   showToast("🔄 ກວດສອບອັບເດດຈາກ product.txt ແລ້ວ ✨");
 }
@@ -2337,30 +2554,23 @@ let selectedPkgByProduct={};
 let selectedOSByProduct={};
 let selectedCardFrameMode="xmas_santa";
 let gimmickEffectsEnabled=true;
-let promoBannerState="open"; // "open" | "minimized" | "closed"
+let promoBannerState="open";
 
 try{
   const savedOS=JSON.parse(localStorage.getItem(OS_MAP_STORAGE_KEY)||"{}");
   if(savedOS&&typeof savedOS==="object")selectedOSByProduct=savedOS;
 }catch(e){}
-
 try{
   const savedFrame=localStorage.getItem(CARD_FRAME_STYLE_KEY);
-  if(["xmas_santa","classic_pastel","rainbow_glow","crystal_ribbon","mixed_all"].includes(savedFrame)){
-    selectedCardFrameMode=savedFrame;
-  }
+  if(["xmas_santa","classic_pastel","rainbow_glow","crystal_ribbon","mixed_all"].includes(savedFrame))selectedCardFrameMode=savedFrame;
 }catch(e){}
-
 try{
   const savedGimmick=localStorage.getItem(GIMMICK_ENABLED_KEY);
   if(savedGimmick==="0")gimmickEffectsEnabled=false;
 }catch(e){}
-
 try{
   const savedBannerState=localStorage.getItem(PROMO_BANNER_STATE_KEY);
-  if(["open","minimized","closed"].includes(savedBannerState)){
-    promoBannerState=savedBannerState;
-  }
+  if(["open","minimized","closed"].includes(savedBannerState))promoBannerState=savedBannerState;
 }catch(e){}
 
 function saveOSSelections(){try{localStorage.setItem(OS_MAP_STORAGE_KEY,JSON.stringify(selectedOSByProduct))}catch(e){}}
@@ -2421,9 +2631,6 @@ function setCardFrameStyle(mode){
   showToast(labels[mode]||"✨ ປ່ຽນລາຍກອບເຟຣມແລ້ວ!");
 }
 
-/* =========================================================================
-   FLOATING MASCOT BUBBLE & BRAND LOGO GIMMICK
-   ========================================================================= */
 function popMascotBubble(el,text){
   if(!el)return;
   const r=el.getBoundingClientRect();
@@ -2436,9 +2643,7 @@ function popMascotBubble(el,text){
   b.style.opacity="0";
   document.body.appendChild(b);
 
-  if(gimmickEffectsEnabled){
-    burstClickSparkles(r.left+r.width/2,r.top+r.height/2);
-  }
+  if(gimmickEffectsEnabled)burstClickSparkles(r.left+r.width/2,r.top+r.height/2);
   const st=performance.now();
   function anim(now){
     const p=Math.min(1,(now-st)/1100);
@@ -2466,14 +2671,9 @@ function handleBrandLogoGimmick(e){
   const msg=BRAND_MAGIC_LINES[brandClickIdx%BRAND_MAGIC_LINES.length];
   brandClickIdx++;
   popMascotBubble(el,msg);
-  if(gimmickEffectsEnabled&&window.triggerCatFairyNow){
-    window.triggerCatFairyNow();
-  }
+  if(gimmickEffectsEnabled&&window.triggerCatFairyNow)window.triggerCatFairyNow();
 }
 
-/* =========================================================================
-   MANUAL ON/OFF GIMMICK TOGGLE + FLUFFY CLOUDS + CONTINUOUS SNOWFLAKES
-   ========================================================================= */
 function initAmbientFluffyClouds(){
   const layer=document.getElementById("ambientCloudsLayer");
   if(!layer)return;
@@ -2500,8 +2700,8 @@ function applyGimmickModeUI(){
     btn.classList.toggle("is-off",!gimmickEffectsEnabled);
     btn.setAttribute("aria-pressed",gimmickEffectsEnabled?"true":"false");
     btn.innerHTML=gimmickEffectsEnabled
-      ?'<span aria-hidden="true">✨</span><span>ກິມມິກ: ເປີດ</span>'
-      :'<span aria-hidden="true">💤</span><span>ກິມມິກ: ປິດ</span>';
+      ?`<span aria-hidden="true">✨</span><span>${tUI("gimmickOn")}</span>`
+      :`<span aria-hidden="true">💤</span><span>${tUI("gimmickOff")}</span>`;
   }
   if(snowLayer)snowLayer.classList.toggle("gimmick-hidden",!gimmickEffectsEnabled);
   if(cloudsLayer)cloudsLayer.classList.toggle("gimmick-hidden",!gimmickEffectsEnabled);
@@ -2515,30 +2715,20 @@ function toggleGimmickMode(e){
   if(gimmickEffectsEnabled){
     if(window.startAmbientSnowLoop)window.startAmbientSnowLoop();
     if(window.triggerCatFairyNow)window.triggerCatFairyNow();
-    showToast("✨ ເປີດກິມມິກແລ້ວ! ຫິມະວິບວັບ, ເມກຟຸ້ງໆ & ນາງຟ້າແມວພ້ອມບິນ ❄️🐱");
+    showToast("✨ " + tUI("gimmickOn"));
   }else{
     if(window.stopAmbientSnowLoop)window.stopAmbientSnowLoop();
-    showToast("💤 ປິດກິມມິກແລ້ວ • ໜ້າຈໍສະບາຍຕາ");
+    showToast("💤 " + tUI("gimmickOff"));
   }
 }
 
-/* =========================================================================
-   PROMO BANNER MINIMIZE & CLOSE/DELETE CONTROLS
-   ========================================================================= */
 function applyPromoBannerStateUI(){
   const dock=document.getElementById("miniPromo2x2Dock");
   const pill=document.getElementById("miniPromoMinimizedPill");
   if(!dock||!pill)return;
-  if(promoBannerState==="closed"){
-    dock.classList.add("is-hidden");
-    pill.classList.remove("show");
-  }else if(promoBannerState==="minimized"){
-    dock.classList.add("is-hidden");
-    pill.classList.add("show");
-  }else{
-    dock.classList.remove("is-hidden");
-    pill.classList.remove("show");
-  }
+  if(promoBannerState==="closed"){dock.classList.add("is-hidden");pill.classList.remove("show");}
+  else if(promoBannerState==="minimized"){dock.classList.add("is-hidden");pill.classList.add("show");}
+  else{dock.classList.remove("is-hidden");pill.classList.remove("show");}
 }
 function minimizePromo2x2(e){
   if(e&&e.stopPropagation)e.stopPropagation();
@@ -2563,32 +2753,22 @@ function closePromo2x2(e){
   showToast("🗑️ ປິດປ້າຍໂຄສະນາແລ້ວ");
 }
 
-/* =========================================================================
-   TOTAL ORDERS COUNTER & 5-STAR SHOP CREDIT RATING SYSTEM (SINGLE BLOCK)
-   ========================================================================= */
 const BASE_ORDERS_COUNT = 211;
 const BASE_RATING_VOTERS = 77;
-const BASE_RATING_TOTAL_STARS = 362; // 54 คนให้ 5 ดาว + 23 คนให้ 4 ดาว ≈ 4.7 ดาว
+const BASE_RATING_TOTAL_STARS = 362;
 
-const ORDERS_STORAGE_KEY =
-  typeof ORDERS_COUNT_KEY !== "undefined" ? ORDERS_COUNT_KEY : "shop_total_orders_v1";
-const RATING_STORAGE_KEY =
-  typeof RATING_STATE_KEY !== "undefined" ? RATING_STATE_KEY : "shop_rating_state_v1";
+const ORDERS_STORAGE_KEY = typeof ORDERS_COUNT_KEY !== "undefined" ? ORDERS_COUNT_KEY : "shop_total_orders_v1";
+const RATING_STORAGE_KEY = typeof RATING_STATE_KEY !== "undefined" ? RATING_STATE_KEY : "shop_rating_state_v1";
 
 let totalOrdersCount = BASE_ORDERS_COUNT;
 try {
   const savedOrders = parseInt(localStorage.getItem(ORDERS_STORAGE_KEY) || "0", 10);
-  if (Number.isFinite(savedOrders) && savedOrders >= BASE_ORDERS_COUNT) {
-    totalOrdersCount = savedOrders;
-  } else if (Number.isFinite(savedOrders) && savedOrders > 0) {
-    totalOrdersCount = BASE_ORDERS_COUNT + savedOrders;
-  }
+  if (Number.isFinite(savedOrders) && savedOrders >= BASE_ORDERS_COUNT) totalOrdersCount = savedOrders;
+  else if (Number.isFinite(savedOrders) && savedOrders > 0) totalOrdersCount = BASE_ORDERS_COUNT + savedOrders;
 } catch (e) {}
 
 function saveTotalOrdersCount() {
-  try {
-    localStorage.setItem(ORDERS_STORAGE_KEY, String(totalOrdersCount));
-  } catch (e) {}
+  try { localStorage.setItem(ORDERS_STORAGE_KEY, String(totalOrdersCount)); } catch (e) {}
 }
 
 function renderTotalOrdersUI(animate) {
@@ -2606,9 +2786,7 @@ function incrementTotalOrdersCount() {
   totalOrdersCount += 1;
   saveTotalOrdersCount();
   renderTotalOrdersUI(true);
-  if (typeof grantStarRatingCredit === "function") {
-    grantStarRatingCredit();
-  }
+  if (typeof grantStarRatingCredit === "function") grantStarRatingCredit();
 }
 
 function showTotalOrdersToast(e) {
@@ -2619,11 +2797,7 @@ function showTotalOrdersToast(e) {
     }
   }
   if (typeof showToast === "function") {
-    showToast(
-      totalOrdersCount > 0
-        ? `🧾 ຍອດສັ່ງຊື້ສຳເລັດສະສົມ: ${totalOrdersCount} ອໍເດີ້ 💖✨`
-        : `🧾 ຍັງບໍ່ມີຍອດສັ່ງຊື້ • ກົດສັ່ງແອັບ VIP ເລີຍ 🐱🎀`
-    );
+    showToast(`🧾 ${totalOrdersCount} orders 💖✨`);
   }
 }
 
@@ -2652,9 +2826,7 @@ try {
 } catch (e) {}
 
 function saveShopRatingState() {
-  try {
-    localStorage.setItem(RATING_STORAGE_KEY, JSON.stringify(shopRatingState));
-  } catch (e) {}
+  try { localStorage.setItem(RATING_STORAGE_KEY, JSON.stringify(shopRatingState)); } catch (e) {}
 }
 
 function renderShopRatingUI(triggerWave, chosenStars) {
@@ -2693,10 +2865,10 @@ function renderShopRatingUI(triggerWave, chosenStars) {
   if (creditPill) {
     if (shopRatingState.credits > 0) {
       creditPill.classList.add("has-credits");
-      creditPill.textContent = `✨ ທ່ານມີສິດກົດໃຫ້ດາວຄົງເຫຼືອ: ${shopRatingState.credits} ຄັ້ງ (ກົດເລືອກດາວໄດ້ເລີຍ!) ⭐`;
+      creditPill.textContent = tUI("ratingHasCredit")(shopRatingState.credits);
     } else {
       creditPill.classList.remove("has-credits");
-      creditPill.textContent = `🔒 ກົດສັ່ງຊື້ສິນຄ້າ 1 ຄັ້ງ ເພື່ອຮັບສິດກົດໃຫ້ດາວ 1 ຄັ້ງ ✨`;
+      creditPill.textContent = tUI("ratingNoCredit");
     }
   }
 }
@@ -2728,9 +2900,7 @@ function rateShopStar(stars) {
       void row.offsetWidth;
       row.classList.add("no-credit-shake");
     }
-    if (typeof showToast === "function") {
-      showToast("🔒 ກະລຸນາກົດສັ່ງຊື້ສິນຄ້າກ່ອນ 1 ຄັ້ງ ເພື່ອຮັບສິດໃຫ້ດາວເດີ້ 🐱💖");
-    }
+    if (typeof showToast === "function") showToast(tUI("ratingNoCredit"));
     return;
   }
   shopRatingState.credits -= 1;
@@ -2741,16 +2911,13 @@ function rateShopStar(stars) {
   renderShopRatingUI(true, s);
   const newAvg = (shopRatingState.totalStars / shopRatingState.voters).toFixed(1);
   if (typeof showToast === "function") {
-    showToast(`⭐ ຂອບໃຈທີ່ໃຫ້ ${s} ດາວ! ຄະແນນສະເລ່ຍ ${newAvg}/5.0 (${shopRatingState.voters} ຄົນ) 💖`);
+    showToast(`⭐ ${s}/5! (${newAvg}/5.0 • ${shopRatingState.voters}) 💖`);
   }
 }
 
 renderTotalOrdersUI(false);
 renderShopRatingUI(false);
 
-/* =========================================================================
-   MINI 2x2 FLOATING PROMO WIDGET (6s Auto-Slide)
-   ========================================================================= */
 let miniPromoIdx=0;
 let miniPromoIntervalId=null;
 let miniPromoAnimating=false;
@@ -2769,14 +2936,14 @@ function buildMiniPromo2x2GridHTML(prodIdx){
       <div class="mp2-app-price">${formatKip(startPkg.price)}</div>
     </div>
     <div class="mp2-cell mp2-cell-badge">
-      <div class="mp2-badge-txt">${p.badge}</div>
-      <div class="mp2-days-txt">⏳ ${startPkg.label}</div>
+      <div class="mp2-badge-txt">${getProductText(p,"badge")}</div>
+      <div class="mp2-days-txt">⏳ ${getPkgLabel(startPkg)}</div>
     </div>
     <div class="mp2-cell mp2-cell-next">
-      <span class="mp2-cta-txt">ກົດເບິ່ງ ➔</span>
+      <span class="mp2-cta-txt">${tUI("promoCta")}</span>
       <span class="mp2-next-hint">
         <span class="mp2-next-mini-icon">${nextP.icon}</span>
-        <span>ຖັດໄປ</span>
+        <span>${tUI("promoNext")}</span>
       </span>
     </div>
   `;
@@ -2839,7 +3006,7 @@ function handleMiniPromo2x2Click(){
     const r=card.getBoundingClientRect();
     if(gimmickEffectsEnabled)burstClickSparkles(r.left+r.width/2,r.top+60);
   }
-  showToast(`✨ ${p.name} • ເລືອກແພັກເກັດ ແລະ ລະບົບໄດ້ເລີຍ 💖`);
+  showToast(`✨ ${p.name} • ${tUI("step1Pkg")}`);
 }
 
 let isFirstOrderConfirmed=false;
@@ -2849,7 +3016,7 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]")}ca
 let toastTimer=null,isCartMinimized=false,cancelAnimRaf=null;
 
 function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart))}catch(e){}}
-function formatKip(n){return Number(n||0).toLocaleString("en-US")+" ກີບ"}
+function formatKip(n){return Number(n||0).toLocaleString("en-US")+" "+tUI("currency")}
 function showToast(msg){
   const t=document.getElementById("toast");
   if(!t)return;
@@ -2864,20 +3031,20 @@ function showToast(msg){
 function getOSBadgeHTML(os){
   if(os==="iOS")return`<span class="os-tag-pill ios"><svg class="os-mini-svg"><use href="#symAppleIcon"/></svg> iOS</span>`;
   if(os==="Android")return`<span class="os-tag-pill android"><svg class="os-mini-svg"><use href="#symAndroidIcon"/></svg> Android</span>`;
-  return`<span class="os-tag-pill" style="background:#fef3c7;color:#92400e;border-color:#fbbf24">⚠️ ຍັງບໍ່ເລືອກລະບົບ</span>`;
+  return`<span class="os-tag-pill" style="background:#fef3c7;color:#92400e;border-color:#fbbf24">${tUI("osMissing")}</span>`;
 }
 function promptSelectOSOnCard(productId){
   const card=document.getElementById("card_"+productId),osBox=document.getElementById("osBlock_"+productId);
   if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.remove("nudge-gentle");void card.offsetWidth;card.classList.add("nudge-gentle")}
   if(osBox){osBox.style.borderColor="#f43f5e";osBox.style.boxShadow="0 0 0 3px rgba(244,63,94,.24)";setTimeout(()=>{if(osBox){osBox.style.borderColor="";osBox.style.boxShadow=""}},1400)}
-  showToast("📱 ກະລຸນາເລືອກລະບົບມືຖື (iOS ຫຼື Android) ກ່ອນເດີ້ ✨");
+  showToast(tUI("osSelectWarn"));
 }
 
 function checkStoreOpenStatus(){
   const pill=document.getElementById("storeStatusPill");if(!pill)return;
   const now=new Date(),mins=now.getHours()*60+now.getMinutes();
-  if(mins>=480){pill.classList.remove("is-closed");pill.textContent="🟢 ເປີດໃຫ້ບໍລິການ"}
-  else{pill.classList.add("is-closed");pill.textContent="🌙 ປິດຮ້ານຊົ່ວຄາວ (ເປີດ 08:00 ຕອນເຊົ້າ)"}
+  if(mins>=480){pill.classList.remove("is-closed");pill.textContent=tUI("storeOpen");}
+  else{pill.classList.add("is-closed");pill.textContent=tUI("storeClosed");}
 }
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme",t);
@@ -2893,7 +3060,7 @@ function toggleThemeMode(e){
     const r=e.currentTarget.getBoundingClientRect();
     burstClickSparkles(r.left+r.width/2,r.top+r.height/2);
   }
-  showToast(next==="dark"?"🌙 ປ່ຽນເປັນ Dark Mode ພາສເທວແລ້ວ":"☀️ ປ່ຽນເປັນ Light Mode ພາສເທວແລ້ວ");
+  showToast(next==="dark"?"🌙 Dark Mode":"☀️ Light Mode");
 }
 
 function setupAppIcons(){
@@ -2924,17 +3091,12 @@ function initConcertLed(){
         if(offset<=-halfW)offset+=halfW;
         track.style.transform=`translate3d(${offset.toFixed(1)}px,0,0)`;
       }
-    }else{
-      lastTs=0;
-    }
+    }else lastTs=0;
     requestAnimationFrame(stepLed);
   }
   requestAnimationFrame(stepLed);
 }
 
-/* =========================================================================
-   CONTINUOUS RANDOM TWINKLING SNOWFLAKES & STARDUST ENGINE
-   ========================================================================= */
 (function initAmbientSnowEngine(){
   const layer=document.getElementById("ambientSnowLayer");
   if(!layer)return;
@@ -2950,18 +3112,12 @@ function initConcertLed(){
   window.addEventListener("resize",()=>{vw=window.innerWidth;vh=window.innerHeight},{passive:true});
 
   function spawnFlake(f,randomY){
-    f.x=Math.random()*vw;
-    f.y=randomY?(Math.random()*vh):(-20-Math.random()*80);
-    f.vy=22+Math.random()*36;
-    f.vx=(Math.random()-0.5)*16;
-    f.swayAmp=10+Math.random()*22;
-    f.swayFreq=0.8+Math.random()*1.4;
-    f.phase=Math.random()*Math.PI*2;
-    f.rot=Math.random()*360;
-    f.vrot=(Math.random()-0.5)*60;
-    f.scale=0.55+Math.random()*0.72;
-    f.twinkleFreq=2.2+Math.random()*3.2;
-    f.baseOp=0.5+Math.random()*0.48;
+    f.x=Math.random()*vw;f.y=randomY?(Math.random()*vh):(-20-Math.random()*80);
+    f.vy=22+Math.random()*36;f.vx=(Math.random()-0.5)*16;
+    f.swayAmp=10+Math.random()*22;f.swayFreq=0.8+Math.random()*1.4;
+    f.phase=Math.random()*Math.PI*2;f.rot=Math.random()*360;
+    f.vrot=(Math.random()-0.5)*60;f.scale=0.55+Math.random()*0.72;
+    f.twinkleFreq=2.2+Math.random()*3.2;f.baseOp=0.5+Math.random()*0.48;
   }
 
   for(let i=0;i<MAX_FLAKES;i++){
@@ -2970,60 +3126,32 @@ function initConcertLed(){
     el.innerHTML=SHAPES[i%SHAPES.length];
     layer.appendChild(el);
     const f={el,x:0,y:0,vy:0,vx:0,swayAmp:0,swayFreq:0,phase:0,rot:0,vrot:0,scale:1,twinkleFreq:1,baseOp:0.8};
-    spawnFlake(f,true);
-    flakes.push(f);
+    spawnFlake(f,true);flakes.push(f);
   }
 
   let snowRafId=null,lastTs=0;
   function tickSnow(ts){
-    if(!gimmickEffectsEnabled){
-      snowRafId=null;
-      return;
-    }
-    if(document.hidden){
-      lastTs=0;
-      snowRafId=requestAnimationFrame(tickSnow);
-      return;
-    }
+    if(!gimmickEffectsEnabled){snowRafId=null;return;}
+    if(document.hidden){lastTs=0;snowRafId=requestAnimationFrame(tickSnow);return;}
     if(!lastTs)lastTs=ts;
     const dt=Math.min(0.05,(ts-lastTs)/1000);
-    lastTs=ts;
-    const tSec=ts*0.001;
-
+    lastTs=ts;const tSec=ts*0.001;
     for(let i=0;i<flakes.length;i++){
       const f=flakes[i];
-      f.y+=f.vy*dt;
-      f.x+=f.vx*dt;
-      f.rot+=f.vrot*dt;
-      if(f.y>vh+24){
-        spawnFlake(f,false);
-      }
+      f.y+=f.vy*dt;f.x+=f.vx*dt;f.rot+=f.vrot*dt;
+      if(f.y>vh+24)spawnFlake(f,false);
       const swayX=Math.sin(tSec*f.swayFreq+f.phase)*f.swayAmp;
       const twinkle=0.55+0.45*Math.sin(tSec*f.twinkleFreq+f.phase);
-      const op=(f.baseOp*twinkle).toFixed(2);
       f.el.style.transform=`translate3d(${(f.x+swayX).toFixed(1)}px,${f.y.toFixed(1)}px,0) rotate(${f.rot.toFixed(1)}deg) scale(${f.scale.toFixed(2)})`;
-      f.el.style.opacity=op;
+      f.el.style.opacity=(f.baseOp*twinkle).toFixed(2);
     }
     snowRafId=requestAnimationFrame(tickSnow);
   }
-
-  window.startAmbientSnowLoop=function(){
-    if(snowRafId)cancelAnimationFrame(snowRafId);
-    lastTs=0;
-    snowRafId=requestAnimationFrame(tickSnow);
-  };
-  window.stopAmbientSnowLoop=function(){
-    if(snowRafId){cancelAnimationFrame(snowRafId);snowRafId=null;}
-  };
-
-  if(gimmickEffectsEnabled){
-    window.startAmbientSnowLoop();
-  }
+  window.startAmbientSnowLoop=function(){if(snowRafId)cancelAnimationFrame(snowRafId);lastTs=0;snowRafId=requestAnimationFrame(tickSnow);};
+  window.stopAmbientSnowLoop=function(){if(snowRafId){cancelAnimationFrame(snowRafId);snowRafId=null;}};
+  if(gimmickEffectsEnabled)window.startAmbientSnowLoop();
 })();
 
-/* =========================================================================
-   UPGRADED ULTRA-SMOOTH 90-120FPS ROYAL CAT + PIXIE FAIRY FLYBY ANIMATION
-   ========================================================================= */
 (function initCatFairyAnimation(){
   const layer=document.getElementById("periodicCatFairyLayer");if(!layer)return;
   const SPARK_POOL_SIZE=36,sparkPool=[];
@@ -3046,85 +3174,42 @@ function initConcertLed(){
   const actor=document.createElement("div");actor.className="cat-fairy-actor";
   actor.innerHTML=`<svg viewBox="0 0 244 172" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cfWingPastel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-        <stop offset="48%" stop-color="#f5d0fe" stop-opacity="0.92"/>
-        <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.94"/>
-      </linearGradient>
-      <linearGradient id="cfCapePastel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ff9ec2"/>
-        <stop offset="55%" stop-color="#f472b6"/>
-        <stop offset="100%" stop-color="#c084fc"/>
-      </linearGradient>
-      <linearGradient id="cfFairyDress" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#a7f3d0"/>
-        <stop offset="100%" stop-color="#34d399"/>
-      </linearGradient>
+      <linearGradient id="cfWingPastel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/><stop offset="48%" stop-color="#f5d0fe" stop-opacity="0.92"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.94"/></linearGradient>
+      <linearGradient id="cfCapePastel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff9ec2"/><stop offset="55%" stop-color="#f472b6"/><stop offset="100%" stop-color="#c084fc"/></linearGradient>
+      <linearGradient id="cfFairyDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
     </defs>
-
     <path d="M52 118 Q24 106 16 124 Q10 138 26 140 Q42 142 54 128" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
     <path d="M52 118 Q24 106 16 124 Q10 138 26 140 Q42 142 54 128" fill="none" stroke="#ff85ad" stroke-width="2.4" stroke-linecap="round"/>
     <path d="M16 124 Q11 134 23 139" fill="none" stroke="#ffb8d2" stroke-width="5" stroke-linecap="round"/>
-
     <g class="cf-wings-flutter" id="cfWingsGroup">
       <path d="M95 84 C68 38 30 34 36 68 C40 86 68 92 92 90 Z" fill="url(#cfWingPastel)" stroke="#c084fc" stroke-width="2"/>
       <path d="M93 90 C64 90 46 112 62 122 C74 129 88 112 96 98 Z" fill="url(#cfWingPastel)" stroke="#38bdf8" stroke-width="1.8"/>
-      <circle cx="56" cy="64" r="3" fill="#fde047"/>
-      <circle cx="67" cy="108" r="2.3" fill="#ff85ad"/>
+      <circle cx="56" cy="64" r="3" fill="#fde047"/><circle cx="67" cy="108" r="2.3" fill="#ff85ad"/>
     </g>
-
     <path d="M68 92 C78 78 112 80 124 96 C114 114 82 118 62 108 Z" fill="url(#cfCapePastel)" stroke="#ffffff" stroke-width="1.8"/>
-
     <ellipse cx="95" cy="108" rx="34" ry="23" fill="#ffffff" stroke="#ff7aa2" stroke-width="2.4"/>
     <ellipse cx="102" cy="112" rx="18" ry="12" fill="#fff5f8"/>
-
-    <g fill="#ffffff" stroke="#ff7aa2" stroke-width="2.2" stroke-linecap="round">
-      <ellipse cx="72" cy="127" rx="9" ry="6.5"/>
-      <ellipse cx="118" cy="127" rx="10" ry="6.5"/>
-      <ellipse cx="131" cy="116" rx="9.5" ry="6"/>
-    </g>
-    <circle cx="71" cy="128" r="2.4" fill="#ffb8d2"/>
-    <circle cx="119" cy="128" r="2.4" fill="#ffb8d2"/>
-
+    <g fill="#ffffff" stroke="#ff7aa2" stroke-width="2.2" stroke-linecap="round"><ellipse cx="72" cy="127" rx="9" ry="6.5"/><ellipse cx="118" cy="127" rx="10" ry="6.5"/><ellipse cx="131" cy="116" rx="9.5" ry="6"/></g>
+    <circle cx="71" cy="128" r="2.4" fill="#ffb8d2"/><circle cx="119" cy="128" r="2.4" fill="#ffb8d2"/>
     <path d="M77 91 Q98 99 120 89" fill="none" stroke="#ff5c93" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="102" cy="97" r="5.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.6"/>
-    <path d="M99.5 97 h5" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round"/>
-
+    <circle cx="102" cy="97" r="5.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.6"/><path d="M99.5 97 h5" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round"/>
     <g transform="translate(124,72)">
       <path d="M-24 -8 L-28 -34 L-8 -21 Q4 -25 16 -21 L34 -34 L30 -8 Q39 5 34 19 C26 32 -20 32 -28 19 Q-33 5 -24 -8 Z" fill="#ffffff" stroke="#ff6b9d" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M-21 -12 L-23 -27 L-11 -19 Z M25 -12 L27 -27 L15 -19 Z" fill="#ffb8d2"/>
-      <g transform="translate(3,-26)">
-        <polygon points="-13,4 -10,-10 -3,-2 2,-13 7,-2 14,-10 17,4" fill="#fde047" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round"/>
-        <circle cx="2" cy="-2" r="2.2" fill="#ff5c93"/>
-      </g>
-      <ellipse cx="-6" cy="4" rx="3.4" ry="4.4" fill="#4a3540"/>
-      <ellipse cx="14" cy="4" rx="3.4" ry="4.4" fill="#4a3540"/>
-      <circle cx="-7.2" cy="2.4" r="1.4" fill="#ffffff"/>
-      <circle cx="12.8" cy="2.4" r="1.4" fill="#ffffff"/>
-      <ellipse cx="-14" cy="10" rx="4.5" ry="2.4" fill="#ff9ec2" opacity="0.9"/>
-      <ellipse cx="22" cy="10" rx="4.5" ry="2.4" fill="#ff9ec2" opacity="0.9"/>
-      <path d="M2 8 Q4 6 6 8 Q4 10.5 2 8 Z" fill="#ff6b9d"/>
-      <path d="M-2 12 Q1 15 4 12 Q7 15 10 12" fill="none" stroke="#4a3540" stroke-width="2" stroke-linecap="round"/>
+      <g transform="translate(3,-26)"><polygon points="-13,4 -10,-10 -3,-2 2,-13 7,-2 14,-10 17,4" fill="#fde047" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round"/><circle cx="2" cy="-2" r="2.2" fill="#ff5c93"/></g>
+      <ellipse cx="-6" cy="4" rx="3.4" ry="4.4" fill="#4a3540"/><ellipse cx="14" cy="4" rx="3.4" ry="4.4" fill="#4a3540"/>
+      <circle cx="-7.2" cy="2.4" r="1.4" fill="#ffffff"/><circle cx="12.8" cy="2.4" r="1.4" fill="#ffffff"/>
+      <ellipse cx="-14" cy="10" rx="4.5" ry="2.4" fill="#ff9ec2" opacity="0.9"/><ellipse cx="22" cy="10" rx="4.5" ry="2.4" fill="#ff9ec2" opacity="0.9"/>
+      <path d="M2 8 Q4 6 6 8 Q4 10.5 2 8 Z" fill="#ff6b9d"/><path d="M-2 12 Q1 15 4 12 Q7 15 10 12" fill="none" stroke="#4a3540" stroke-width="2" stroke-linecap="round"/>
       <path d="M-32 4 l9 2 M-32 10 l9-1 M36 4 l-9 2 M36 10 l-9-1" stroke="#ff85ad" stroke-width="1.7" stroke-linecap="round"/>
-      <g transform="translate(24,-14) rotate(22)">
-        <path d="M0 0 L-8 -4.5 Q-10.5 0 -8 4.5 Z M0 0 L8 -4.5 Q10.5 0 8 4.5 Z" fill="#ff5c93" stroke="#fff" stroke-width="1"/>
-        <circle r="2.6" fill="#ffe0ec"/>
-      </g>
+      <g transform="translate(24,-14) rotate(22)"><path d="M0 0 L-8 -4.5 Q-10.5 0 -8 4.5 Z M0 0 L8 -4.5 Q10.5 0 8 4.5 Z" fill="#ff5c93" stroke="#fff" stroke-width="1"/><circle r="2.6" fill="#ffe0ec"/></g>
     </g>
-
     <g transform="translate(174,36)">
-      <g class="cf-fairy-mini-wings" id="cfFairyMiniWings">
-        <path d="M18 26 C4 10 -4 16 4 28 C8 34 15 32 18 29 Z" fill="#ffffff" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.4"/>
-        <path d="M24 26 C38 10 46 16 38 28 C34 34 27 32 24 29 Z" fill="#ffffff" fill-opacity="0.92" stroke="#f5d0fe" stroke-width="1.4"/>
-      </g>
+      <g class="cf-fairy-mini-wings" id="cfFairyMiniWings"><path d="M18 26 C4 10 -4 16 4 28 C8 34 15 32 18 29 Z" fill="#ffffff" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.4"/><path d="M24 26 C38 10 46 16 38 28 C34 34 27 32 24 29 Z" fill="#ffffff" fill-opacity="0.92" stroke="#f5d0fe" stroke-width="1.4"/></g>
       <path d="M14 29 L28 29 L32 43 L10 43 Z" fill="url(#cfFairyDress)" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
-      <circle cx="21" cy="18" r="9.5" fill="#fff5eb" stroke="#ff85ad" stroke-width="1.6"/>
-      <path d="M11 17 C11 8 31 8 31 17 C28 13 14 13 11 17 Z" fill="#ff85ad"/>
-      <circle cx="21" cy="7" r="4" fill="#ff6b9d"/>
-      <circle cx="18" cy="18" r="1.4" fill="#4a3540"/>
-      <circle cx="24" cy="18" r="1.4" fill="#4a3540"/>
-      <ellipse cx="15.5" cy="20.5" rx="2" ry="1.1" fill="#ff9ec2"/>
-      <ellipse cx="26.5" cy="20.5" rx="2" ry="1.1" fill="#ff9ec2"/>
+      <circle cx="21" cy="18" r="9.5" fill="#fff5eb" stroke="#ff85ad" stroke-width="1.6"/><path d="M11 17 C11 8 31 8 31 17 C28 13 14 13 11 17 Z" fill="#ff85ad"/>
+      <circle cx="21" cy="7" r="4" fill="#ff6b9d"/><circle cx="18" cy="18" r="1.4" fill="#4a3540"/><circle cx="24" cy="18" r="1.4" fill="#4a3540"/>
+      <ellipse cx="15.5" cy="20.5" rx="2" ry="1.1" fill="#ff9ec2"/><ellipse cx="26.5" cy="20.5" rx="2" ry="1.1" fill="#ff9ec2"/>
       <path d="M19.5 21.5 Q21 23 22.5 21.5" fill="none" stroke="#4a3540" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="29" y1="31" x2="43" y2="17" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
       <polygon points="44,10 46,15 51,16 47,19.5 48,24.5 44,22 40,24.5 41,19.5 37,16 42,15" fill="#fde047" stroke="#f59e0b" stroke-width="1"/>
@@ -3132,8 +3217,7 @@ function initConcertLed(){
   </svg>`;
   layer.appendChild(actor);
 
-  const wingsGroup=document.getElementById("cfWingsGroup");
-  const fairyMiniWings=document.getElementById("cfFairyMiniWings");
+  const wingsGroup=document.getElementById("cfWingsGroup"),fairyMiniWings=document.getElementById("cfFairyMiniWings");
   let isFlying=false,lastSparkTime=0;
   function launchCatFairyFlyby(){
     if(isFlying||document.hidden||!gimmickEffectsEnabled)return;
@@ -3144,15 +3228,9 @@ function initConcertLed(){
     const duration=6200,startTime=performance.now();
     actor.style.visibility="visible";
     function step(now){
-      if(!gimmickEffectsEnabled){
-        actor.style.visibility="hidden";actor.style.opacity="0";actor.style.transform="translate3d(-9999px,-9999px,0)";
-        isFlying=false;return;
-      }
+      if(!gimmickEffectsEnabled){actor.style.visibility="hidden";actor.style.opacity="0";actor.style.transform="translate3d(-9999px,-9999px,0)";isFlying=false;return;}
       const p=(now-startTime)/duration;
-      if(p>=1){
-        actor.style.visibility="hidden";actor.style.opacity="0";actor.style.transform="translate3d(-9999px,-9999px,0)";
-        isFlying=false;return;
-      }
+      if(p>=1){actor.style.visibility="hidden";actor.style.opacity="0";actor.style.transform="translate3d(-9999px,-9999px,0)";isFlying=false;return;}
       const ease=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
       const x=startX+(endX-startX)*ease;
       const y=y0+(y1-y0)*ease+Math.sin(p*Math.PI)*arcH+Math.sin(p*Math.PI*6)*7;
@@ -3160,19 +3238,9 @@ function initConcertLed(){
       const opacity=p<.08?p/.08:(p>.9?(1-p)/.1:1);
       actor.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scaleX(${dirScale}) rotate(${tilt.toFixed(2)}deg)`;
       actor.style.opacity=opacity.toFixed(3);
-      if(wingsGroup){
-        const wingAngle=Math.sin(now*0.036)*26;
-        wingsGroup.style.transform=`rotate(${wingAngle.toFixed(1)}deg)`;
-      }
-      if(fairyMiniWings){
-        const miniAngle=Math.sin(now*0.052)*28;
-        fairyMiniWings.style.transform=`rotate(${miniAngle.toFixed(1)}deg)`;
-      }
-      if(now-lastSparkTime>65){
-        lastSparkTime=now;
-        spawnPooledSpark(x+(goRight?52:192),y+88,now);
-        spawnPooledSpark(x+(goRight?218:26),y+52,now);
-      }
+      if(wingsGroup)wingsGroup.style.transform=`rotate(${(Math.sin(now*0.036)*26).toFixed(1)}deg)`;
+      if(fairyMiniWings)fairyMiniWings.style.transform=`rotate(${(Math.sin(now*0.052)*28).toFixed(1)}deg)`;
+      if(now-lastSparkTime>65){lastSparkTime=now;spawnPooledSpark(x+(goRight?52:192),y+88,now);spawnPooledSpark(x+(goRight?218:26),y+52,now);}
       requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -3193,9 +3261,6 @@ function initConcertLed(){
   setInterval(()=>{if(!document.hidden&&gimmickEffectsEnabled)launchCatFairyFlyby()},15000);
 })();
 
-/* =========================================================================
-   CLICK SPARKLES POOL (Respects Gimmick Toggle)
-   ========================================================================= */
 const CLICK_POOL_SIZE=24,clickSparkPool=[],RING_POOL_SIZE=4,ringPool=[];
 !function initClickPools(){
   const shapes=[`<svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ff7aa2"/></svg>`,`<svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#34d399"/></svg>`,`<svg viewBox="0 0 16 16"><path d="M8 14s-5.5-3.6-5.5-7.4A3.3 3.3 0 0 1 8 4.4a3.3 3.3 0 0 1 5.5 2.2C13.5 10.4 8 14 8 14z" fill="#ff9ec2"/></svg>`,`<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#fde047"/></svg>`];
@@ -3217,27 +3282,21 @@ function burstClickSparkles(x,y){
 }
 document.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;burstClickSparkles(e.clientX,e.clientY)},{passive:true});
 
-/* =========================================================================
-   MUSIC & MEDIA PLAYBACK
-   ========================================================================= */
 const music=document.getElementById("bgMusic"),musicBtn=document.getElementById("musicBtn"),promoVideo=document.getElementById("promoVideo");
 let musicUnlocked=false;
-function updateMusicButtonUI(isPlaying){if(!musicBtn)return;if(isPlaying){musicBtn.textContent="🔊 ເພງເປີດ";musicBtn.classList.add("is-playing")}else{musicBtn.textContent="🔇 ເພງ";musicBtn.classList.remove("is-playing")}}
+function updateMusicButtonUI(isPlaying){if(!musicBtn)return;if(isPlaying){musicBtn.textContent=tUI("musicOn");musicBtn.classList.add("is-playing")}else{musicBtn.textContent=tUI("musicOff");musicBtn.classList.remove("is-playing")}}
 function ensureVideoPlay(){if(promoVideo&&promoVideo.paused){promoVideo.muted=true;promoVideo.play().catch(()=>{})}}
 function startMusicAuto(){if(!music)return;music.volume=.45;const p=music.play();if(p&&typeof p.then==="function"){p.then(()=>{musicUnlocked=true;updateMusicButtonUI(true)}).catch(()=>{updateMusicButtonUI(false)})}}
 function unlockMusicOnFirstInteraction(){ensureVideoPlay();if(!musicUnlocked&&music&&music.paused)startMusicAuto();if(musicUnlocked){["pointerdown","touchstart","keydown","click"].forEach(evt=>document.removeEventListener(evt,unlockMusicOnFirstInteraction))}}
 ["pointerdown","touchstart","keydown","click"].forEach(evt=>document.addEventListener(evt,unlockMusicOnFirstInteraction,{passive:true}));
 function toggleMusic(e){
   if(e)e.stopPropagation();ensureVideoPlay();if(!music)return;
-  if(music.paused){music.volume=.45;music.play().then(()=>{musicUnlocked=true;updateMusicButtonUI(true);showToast("🎵 ເປີດເພງບັນຍາກາດຮ້ານແລ້ວ ✨")}).catch(()=>showToast("⚠️ ກະລຸນາແຕະໜ້າຈໍອີກຄັ້ງເພື່ອເປີດສຽງເພງ"))}
-  else{music.pause();updateMusicButtonUI(false);showToast("🔇 ປິດສຽງເພງແລ້ວ")}
+  if(music.paused){music.volume=.45;music.play().then(()=>{musicUnlocked=true;updateMusicButtonUI(true);showToast(tUI("musicOn"))}).catch(()=>{})}
+  else{music.pause();updateMusicButtonUI(false);showToast(tUI("musicOff"))}
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden)document.body.classList.add("is-page-hidden");else{document.body.classList.remove("is-page-hidden");ensureVideoPlay();fetchProductTxtOnce(false)}});
 window.addEventListener("focus",()=>fetchProductTxtOnce(false),{passive:true});
 
-/* =========================================================================
-   PRODUCTS RENDERING & INTERACTIONS (WITH REAL-TIME STOCK & PRICES)
-   ========================================================================= */
 function renderProducts(changedIdsSet){
   const grid=document.getElementById("productGrid");if(!grid)return;
   let html="";
@@ -3251,10 +3310,10 @@ function renderProducts(changedIdsSet){
     const isOutOfStock=(typeof p.stock==="number"&&p.stock<=0);
     const isRecentlyUpdated=changedIdsSet&&changedIdsSet.has(p.id);
     const stockBadgeHTML=(typeof p.stock==="number")
-      ?(p.stock>0?`<span class="stock-pill in-stock">📦 ສະຕ໋ອກ: ${p.stock}</span>`:`<span class="stock-pill out-stock">❌ ໝົດສະຕ໋ອກ</span>`)
-      :`<span class="stock-pill in-stock">📦 ພ້ອມສົ່ງ</span>`;
+      ?(p.stock>0?`<span class="stock-pill in-stock">${tUI("stockPrefix")} ${p.stock}</span>`:`<span class="stock-pill out-stock">${tUI("outOfStock")}</span>`)
+      :`<span class="stock-pill in-stock">${tUI("stockReady")}</span>`;
 
-    const pkgs=p.packages.map(pk=>`<button type="button" class="pkg-btn ${pk.id===activePkg.id?"active":""}" onclick="selectPkg('${p.id}','${pk.id}')">${pk.label}</button>`).join("");
+    const pkgs=p.packages.map(pk=>`<button type="button" class="pkg-btn ${pk.id===activePkg.id?"active":""}" onclick="selectPkg('${p.id}','${pk.id}')">${getPkgLabel(pk)}</button>`).join("");
     html+=`<article class="product-card${isOutOfStock?" is-out-of-stock":""}" id="card_${p.id}" data-frame="${frameType}">
       ${frameDecor}
       <div class="product-card-surface">
@@ -3262,22 +3321,22 @@ function renderProducts(changedIdsSet){
           <div class="card-header">
             <div class="app-icon-wrap"><div class="app-icon">${p.icon}</div></div>
             <div class="card-badges-col">
-              <span class="app-badge">${p.badge}</span>
+              <span class="app-badge">${getProductText(p,"badge")}</span>
               ${stockBadgeHTML}
             </div>
           </div>
           <h4 class="product-title">${p.name} <svg width="20" height="15" aria-hidden="true"><use href="#symCatTop"/></svg></h4>
-          <p class="product-desc">${p.desc}</p>
+          <p class="product-desc">${getProductText(p,"desc")}</p>
         </div>
         <div class="card-body-bottom">
           <div class="pkg-section-block">
-            <div class="pkg-section-heading">⏳ 1. ເລືອກໄລຍະເວລາ (ແພັກເກັດ):</div>
+            <div class="pkg-section-heading">${tUI("step1Pkg")}</div>
             <div class="pkg-list" id="pkgs_${p.id}">${pkgs}</div>
           </div>
           <div class="card-os-block" id="osBlock_${p.id}">
             <div class="card-os-heading">
-              <span>📱 2. ເລືອກລະບົບມືຖື:</span>
-              <span class="card-os-status-tag" id="osStatus_${p.id}">${curOS?`✅ ${curOS}`:"ກະລຸນາເລືອກ"}</span>
+              <span>${tUI("step2OS")}</span>
+              <span class="card-os-status-tag" id="osStatus_${p.id}">${curOS?`✅ ${curOS}`:tUI("pleaseSelect")}</span>
             </div>
             <div class="card-os-group" id="osGroup_${p.id}">
               <button type="button" class="card-os-btn ${curOS==="iOS"?"active":""}" onclick="selectCardOS('${p.id}','iOS')">
@@ -3289,12 +3348,12 @@ function renderProducts(changedIdsSet){
             </div>
           </div>
           <div class="price-row${isRecentlyUpdated?" price-updated":""}" id="priceRow_${p.id}">
-            <span class="price-label" id="pkgLabel_${p.id}">ແພັກເກັດ ${activePkg.label}${curOS?` (${curOS})`:""}</span>
+            <span class="price-label" id="pkgLabel_${p.id}">${tUI("pkgLabel")} ${getPkgLabel(activePkg)}${curOS?` (${curOS})`:""}</span>
             <span class="price-value" id="priceVal_${p.id}">${formatKip(activePkg.price)}</span>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn-add" ${isOutOfStock?"disabled":""} onclick="addToCart('${p.id}',false,this)">${isOutOfStock?"❌ ໝົດສະຕ໋ອກ":"➕ ໃສ່ກະຕ່າ"}</button>
-            <button type="button" class="btn-buy" ${isOutOfStock?"disabled":""} onclick="addToCart('${p.id}',true,this)">${isOutOfStock?"⏳ ລໍຖ້າເຕີມ":"⚡ ສັ່ງເລີຍ"}</button>
+            <button type="button" class="btn-add" ${isOutOfStock?"disabled":""} onclick="addToCart('${p.id}',false,this)">${isOutOfStock?tUI("outOfStock"):tUI("addCart")}</button>
+            <button type="button" class="btn-buy" ${isOutOfStock?"disabled":""} onclick="addToCart('${p.id}',true,this)">${isOutOfStock?tUI("waitRestock"):tUI("buyNow")}</button>
           </div>
         </div>
       </div>
@@ -3311,7 +3370,7 @@ function selectPkg(pid,pkgId){
   const wrap=document.getElementById("pkgs_"+pid);
   if(wrap)wrap.querySelectorAll(".pkg-btn").forEach((b,i)=>b.classList.toggle("active",p.packages[i].id===pkgId));
   const lbl=document.getElementById("pkgLabel_"+pid),val=document.getElementById("priceVal_"+pid),row=document.getElementById("priceRow_"+pid);
-  if(lbl)lbl.textContent=`ແພັກເກັດ ${pk.label}${curOS?` (${curOS})`:""}`;
+  if(lbl)lbl.textContent=`${tUI("pkgLabel")} ${getPkgLabel(pk)}${curOS?` (${curOS})`:""}`;
   if(val)val.textContent=formatKip(pk.price);
   if(row){row.classList.remove("price-updated");void row.offsetWidth;row.classList.add("price-updated")}
 }
@@ -3321,8 +3380,8 @@ function selectCardOS(pid,os){
   const grp=document.getElementById("osGroup_"+pid);
   if(grp)grp.querySelectorAll(".card-os-btn").forEach(b=>b.classList.toggle("active",b.textContent.trim()===os));
   const st=document.getElementById("osStatus_"+pid);if(st)st.textContent=`✅ ${os}`;
-  const lbl=document.getElementById("pkgLabel_"+pid);if(lbl&&pk)lbl.textContent=`ແພັກເກັດ ${pk.label} (${os})`;
-  showToast(`📱 ເລືອກລະບົບ ${os} ສຳລັບ ${p?p.name:"ແອັບ"} ແລ້ວ ✨`);
+  const lbl=document.getElementById("pkgLabel_"+pid);if(lbl&&pk)lbl.textContent=`${tUI("pkgLabel")} ${getPkgLabel(pk)} (${os})`;
+  showToast(`📱 ${os} • ${p?p.name:""} ✨`);
 }
 
 function animateItemToCart(sourceEl){
@@ -3356,14 +3415,8 @@ function animateItemToCart(sourceEl){
 
 function executeAddToCart(pid,buyNow,sourceEl){
   const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  if(typeof p.stock==="number"&&p.stock<=0){
-    showToast(`❌ ຂໍອະໄພ ${p.name} ສິນຄ້າໝົດສະຕ໋ອກຊົ່ວຄາວ!`);
-    return;
-  }
-  if(typeof p.stock==="number"&&getProductQtyInCart(pid)>=p.stock){
-    showToast(`⚠️ ${p.name} ມີສະຕ໋ອກຄົງເຫຼືອສູງສຸດ ${p.stock} ລາຍການເທົ່ານັ້ນ!`);
-    return;
-  }
+  if(typeof p.stock==="number"&&p.stock<=0){showToast(`${tUI("outOfStock")} ${p.name}`);return;}
+  if(typeof p.stock==="number"&&getProductQtyInCart(pid)>=p.stock){showToast(`⚠️ ${p.name} max ${p.stock}`);return;}
   const pk=p.packages.find(x=>x.id===selectedPkgByProduct[pid])||p.packages[0];if(!pk)return;
   const chosenOS=selectedOSByProduct[pid]||"";
   if(!chosenOS){promptSelectOSOnCard(pid);return}
@@ -3372,7 +3425,7 @@ function executeAddToCart(pid,buyNow,sourceEl){
   saveCart();isCartMinimized=false;updateCartUI(true);
   if(sourceEl)animateItemToCart(sourceEl);
   if(buyNow)setTimeout(()=>toggleCart(true),210);
-  else showToast(`💖 ເພີ່ມ ${p.name} (${pk.label} • ${chosenOS}) ແລ້ວ!`);
+  else showToast(`💖 ${p.name} (${getPkgLabel(pk)} • ${chosenOS})!`);
 }
 
 function openFirstOrderPopup(pid,buyNow,sourceEl){
@@ -3383,7 +3436,7 @@ function openFirstOrderPopup(pid,buyNow,sourceEl){
   pendingFirstOrderAction={pid,buyNow,sourceEl};
   const ov=document.getElementById("firstOrderOverlay"),loadSt=document.getElementById("firstOrderLoadingStage"),confSt=document.getElementById("firstOrderConfirmStage");
   const pctEl=document.getElementById("firstOrderPctText"),fillEl=document.getElementById("firstOrderProgressFill"),lblEl=document.getElementById("firstOrderItemLabel");
-  if(lblEl)lblEl.textContent=`${p.name} • ${pk.label} (${chosenOS}) • ${formatKip(pk.price)}`;
+  if(lblEl)lblEl.textContent=`${p.name} • ${getPkgLabel(pk)} (${chosenOS}) • ${formatKip(pk.price)}`;
   if(loadSt)loadSt.style.display="flex";if(confSt)confSt.style.display="none";if(pctEl)pctEl.textContent="0%";if(fillEl)fillEl.style.width="0%";
   if(ov)ov.classList.add("open");
   if(firstOrderAnimRaf)cancelAnimationFrame(firstOrderAnimRaf);
@@ -3396,7 +3449,7 @@ function openFirstOrderPopup(pid,buyNow,sourceEl){
   }
   firstOrderAnimRaf=requestAnimationFrame(tick);
 }
-function cancelFirstOrderPopup(){if(firstOrderAnimRaf)cancelAnimationFrame(firstOrderAnimRaf);const ov=document.getElementById("firstOrderOverlay");if(ov)ov.classList.remove("open");pendingFirstOrderAction=null;showToast("🌸 ກັບມາເລືອກແອັບຕໍ່ໄດ້ເລີຍ!")}
+function cancelFirstOrderPopup(){if(firstOrderAnimRaf)cancelAnimationFrame(firstOrderAnimRaf);const ov=document.getElementById("firstOrderOverlay");if(ov)ov.classList.remove("open");pendingFirstOrderAction=null;}
 function confirmFirstOrderToCart(){
   const ov=document.getElementById("firstOrderOverlay");if(ov)ov.classList.remove("open");
   isFirstOrderConfirmed=true;try{localStorage.setItem(FIRST_ORDER_CONFIRMED_KEY,"1")}catch(e){}
@@ -3409,7 +3462,7 @@ function openRepeatOrderPopup(pid,buyNow,sourceEl){
   if(!chosenOS){promptSelectOSOnCard(pid);return}
   pendingRepeatAction={pid,buyNow,sourceEl};
   const prev=document.getElementById("repeatOrderItemPreview"),ov=document.getElementById("repeatOrderOverlay");
-  if(prev)prev.textContent=`${p.name} (${pk.label} • ${chosenOS})`;
+  if(prev)prev.textContent=`${p.name} (${getPkgLabel(pk)} • ${chosenOS})`;
   if(ov)ov.classList.add("open");
 }
 function closeRepeatOrderPopup(){const ov=document.getElementById("repeatOrderOverlay");if(ov)ov.classList.remove("open");pendingRepeatAction=null}
@@ -3418,17 +3471,11 @@ function goToCartFromRepeat(){closeRepeatOrderPopup();toggleCart(true)}
 
 function addToCart(pid,buyNow,sourceEl){
   const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  if(typeof p.stock==="number"&&p.stock<=0){
-    showToast(`❌ ຂໍອະໄພ ${p.name} ສິນຄ້າໝົດສະຕ໋ອກຊົ່ວຄາວ!`);
-    return;
-  }
+  if(typeof p.stock==="number"&&p.stock<=0){showToast(`${tUI("outOfStock")} ${p.name}`);return;}
   const pk=p.packages.find(x=>x.id===selectedPkgByProduct[pid])||p.packages[0];if(!pk)return;
   const chosenOS=selectedOSByProduct[pid]||"";
   if(!chosenOS){promptSelectOSOnCard(pid);return}
-  if(typeof p.stock==="number"&&getProductQtyInCart(pid)>=p.stock){
-    showToast(`⚠️ ${p.name} ມີສະຕ໋ອກຄົງເຫຼືອສູງສຸດ ${p.stock} ລາຍການເທົ່ານັ້ນ!`);
-    return;
-  }
+  if(typeof p.stock==="number"&&getProductQtyInCart(pid)>=p.stock){showToast(`⚠️ ${p.name} max ${p.stock}`);return;}
   const already=cart.find(c=>c.productId===pid&&c.pkgId===pk.id&&(c.os||"")===chosenOS);
   if(already){openRepeatOrderPopup(pid,buyNow,sourceEl);return}
   if(!isFirstOrderConfirmed&&cart.length===0){openFirstOrderPopup(pid,buyNow,sourceEl);return}
@@ -3442,9 +3489,9 @@ function updateCartUI(bump){
   if(c2){c2.textContent=count;if(bump){c2.classList.add("bump");setTimeout(()=>c2.classList.remove("bump"),140)}}
   if(tot)tot.textContent=formatKip(total);
   const minBar=document.getElementById("minimizedOrderBar"),minTxt=document.getElementById("minimizedBarText");
-  if(minBar){if(isCartMinimized&&count>0){if(minTxt)minTxt.textContent=`ລາຍການສັ່ງຊື້ (${count}) • ${formatKip(total)}`;minBar.classList.add("show")}else minBar.classList.remove("show")}
+  if(minBar){if(isCartMinimized&&count>0){if(minTxt)minTxt.textContent=tUI("minBarText")(count,formatKip(total));minBar.classList.add("show")}else minBar.classList.remove("show")}
   if(!box)return;
-  if(cart.length===0){box.innerHTML=`<div class="empty-cart">🐱 ກະຕ່າຍັງວ່າງຢູ່ເດີ້<br/>ເລືອກແອັບ VIP ທີ່ມັກແລ້ວກົດ “ໃສ່ກະຕ່າ” ຫຼື “+ ເພີ່ມລາຍການ” ດ້ານລຸ່ມໄດ້ເລີຍ!</div>`;return}
+  if(cart.length===0){box.innerHTML=`<div class="empty-cart">${tUI("emptyCart")}</div>`;return}
 
   box.innerHTML=cart.map((item,idx)=>{
     const curOS=item.os||"";
@@ -3453,7 +3500,7 @@ function updateCartUI(bump){
     return `<div class="cart-item${!curOS?" os-missing-highlight":""}" id="cartItemRow_${idx}">
       <div class="cart-item-top">
         <div class="item-info">
-          <strong>${item.name} (${item.pkgLabel})</strong>
+          <strong>${item.name} (${getPkgLabel(item.pkgLabel)})</strong>
           <span>${formatKip(item.price)} x ${item.qty} = ${formatKip(item.price*item.qty)}</span>
         </div>
         <div class="qty-controls">
@@ -3464,7 +3511,7 @@ function updateCartUI(bump){
       </div>
       <div class="cart-item-os-bar">
         <span class="cart-os-bar-label ${!curOS?"is-unselected":""}">
-          ${curOS?`📱 ລະບົບ: ${curOS}`:"⚠️ ກະລຸນາເລືອກລະບົບ:"}
+          ${curOS?`${tUI("cartSystem")} ${curOS}`:tUI("cartSelectSystem")}
         </span>
         <div class="cart-os-mini-btns">
           <button type="button" class="cart-os-mini-btn ${isIOS?"active-ios":""}" onclick="setCartItemOS(${idx},'iOS')" aria-pressed="${isIOS}">
@@ -3481,42 +3528,25 @@ function updateCartUI(bump){
 
 function setCartItemOS(idx,os){
   const item=cart[idx];if(!item)return;
-  item.os=os;
-  selectedOSByProduct[item.productId]=os;
-  saveOSSelections();
-  saveCart();
-  updateCartUI(false);
-  renderProducts();
-  showToast(`📱 ຕັ້ງລະບົບ ${os} ສຳລັບ ${item.name} ແລ້ວ ✨`);
+  item.os=os;selectedOSByProduct[item.productId]=os;
+  saveOSSelections();saveCart();updateCartUI(false);renderProducts();
+  showToast(`📱 ${os} • ${item.name} ✨`);
 }
-
 function applyOSToAllCartItems(os){
-  if(cart.length===0){showToast("🛒 ກະລຸນາເພີ່ມແອັບລົງກະຕ່າກ່ອນເດີ້");return}
-  cart.forEach(item=>{
-    item.os=os;
-    selectedOSByProduct[item.productId]=os;
-  });
-  saveOSSelections();
-  saveCart();
-  updateCartUI(false);
-  renderProducts();
-  showToast(`📱 ຕັ້ງລະບົບ ${os} ໃຫ້ທຸກແອັບໃນບິນແລ້ວ ✨`);
+  if(cart.length===0){showToast(tUI("emptyCart").replace(/<[^>]+>/g," "));return}
+  cart.forEach(item=>{item.os=os;selectedOSByProduct[item.productId]=os;});
+  saveOSSelections();saveCart();updateCartUI(false);renderProducts();
+  showToast(`📱 ${os} applied to all items ✨`);
 }
-
 function changeQty(idx,delta){
   if(!cart[idx])return;
   if(delta>0){
-    const pid=cart[idx].productId;
-    const prod=PRODUCTS.find(p=>p.id===pid);
-    if(prod&&typeof prod.stock==="number"&&getProductQtyInCart(pid)>=prod.stock){
-      showToast(`⚠️ ${prod.name} ມີສະຕ໋ອກຄົງເຫຼືອສູງສຸດ ${prod.stock} ລາຍການເທົ່ານັ້ນ!`);
-      return;
-    }
+    const pid=cart[idx].productId,prod=PRODUCTS.find(p=>p.id===pid);
+    if(prod&&typeof prod.stock==="number"&&getProductQtyInCart(pid)>=prod.stock){showToast(`⚠️ ${prod.name} max ${prod.stock}`);return;}
   }
   cart[idx].qty+=delta;
   if(cart[idx].qty<=0)cart.splice(idx,1);
-  saveCart();
-  updateCartUI(false);
+  saveCart();updateCartUI(false);
 }
 
 function populateAddMoreSelect(){
@@ -3525,7 +3555,7 @@ function populateAddMoreSelect(){
   PRODUCTS.forEach(p=>{
     const isOut=(typeof p.stock==="number"&&p.stock<=0);
     p.packages.forEach(pk=>{
-      opts+=`<option value="${p.id}|${pk.id}" ${isOut?"disabled":""}>${p.name} - ${pk.label} (${formatKip(pk.price)})${isOut?" [ໝົດສະຕ໋ອກ]":""}</option>`;
+      opts+=`<option value="${p.id}|${pk.id}" ${isOut?"disabled":""}>${p.name} - ${getPkgLabel(pk)} (${formatKip(pk.price)})${isOut?` [${tUI("outOfStock")}]`:""}</option>`;
     });
   });
   sel.innerHTML=opts;
@@ -3538,21 +3568,15 @@ function toggleAddMorePicker(){
 function addSelectedAppFromCart(){
   const sel=document.getElementById("addMoreAppSelect");if(!sel||!sel.value)return;
   const[pid,pkgId]=sel.value.split("|"),p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  if(typeof p.stock==="number"&&p.stock<=0){
-    showToast(`❌ ຂໍອະໄພ ${p.name} ໝົດສະຕ໋ອກ!`);
-    return;
-  }
-  if(typeof p.stock==="number"&&getProductQtyInCart(pid)>=p.stock){
-    showToast(`⚠️ ${p.name} ມີສະຕ໋ອກຄົງເຫຼືອສູງສຸດ ${p.stock} ລາຍການເທົ່ານັ້ນ!`);
-    return;
-  }
+  if(typeof p.stock==="number"&&p.stock<=0){showToast(`${tUI("outOfStock")} ${p.name}`);return;}
+  if(typeof p.stock==="number"&&getProductQtyInCart(pid)>=p.stock){showToast(`⚠️ ${p.name} max ${p.stock}`);return;}
   const pk=p.packages.find(x=>x.id===pkgId)||p.packages[0];if(!pk)return;
   const chosenOS=selectedOSByProduct[pid]||"iOS";
   selectedOSByProduct[pid]=chosenOS;saveOSSelections();
   const existing=cart.find(c=>c.productId===pid&&c.pkgId===pk.id&&(c.os||"")===chosenOS);
   if(existing)existing.qty+=1;else cart.push({productId:pid,name:p.name,pkgId:pk.id,pkgLabel:pk.label,price:pk.price,qty:1,os:chosenOS});
   saveCart();updateCartUI(true);renderProducts();
-  showToast(`➕ ເພີ່ມ ${p.name} (${pk.label} • ${chosenOS}) ແລ້ວ ✨`);
+  showToast(`➕ ${p.name} (${getPkgLabel(pk)} • ${chosenOS}) ✨`);
 }
 
 function toggleCart(open){
@@ -3563,7 +3587,7 @@ function toggleCart(open){
 function minimizeCartSheet(){
   const m=document.getElementById("cartModal"),s=document.getElementById("cartSheet");if(!m||!s)return;
   s.classList.add("sliding-down");
-  setTimeout(()=>{m.classList.remove("open");s.classList.remove("sliding-down");if(cart.length>0){isCartMinimized=true;updateCartUI(false);showToast("🔽 ຫຍໍ້ລາຍການສັ່ງຊື້ແລ້ວ (ແຕະແຖບຂວາລຸ່ມເພື່ອກັບມາ)")}},150);
+  setTimeout(()=>{m.classList.remove("open");s.classList.remove("sliding-down");if(cart.length>0){isCartMinimized=true;updateCartUI(false);}},150);
 }
 function restoreMinimizedCart(){isCartMinimized=false;toggleCart(true)}
 
@@ -3571,7 +3595,7 @@ function promptCancelOrder(e){
   if(e)e.stopPropagation();
   if(cart.length===0){isCartMinimized=false;updateCartUI(false);toggleCart(false);return}
   const ov=document.getElementById("cancelConfirmOverlay"),loadSt=document.getElementById("cancelLoadingStage"),qSt=document.getElementById("cancelQuestionStage"),arc=document.getElementById("cancelCircleArc"),pctEl=document.getElementById("cancelCirclePct"),sumEl=document.getElementById("cancelItemSummary");
-  if(sumEl){const cnt=cart.reduce((s,i)=>s+i.qty,0),tot=cart.reduce((s,i)=>s+i.price*i.qty,0);sumEl.textContent=`ລາຍການທັງໝົດ ${cnt} ແອັບ (${formatKip(tot)})`}
+  if(sumEl){const cnt=cart.reduce((s,i)=>s+i.qty,0),tot=cart.reduce((s,i)=>s+i.price*i.qty,0);sumEl.textContent=tUI("minBarText")(cnt,formatKip(tot));}
   if(loadSt)loadSt.style.display="flex";if(qSt)qSt.style.display="none";if(pctEl)pctEl.textContent="0%";
   const circ=251.327;if(arc)arc.style.strokeDashoffset=circ;if(ov)ov.classList.add("open");
   if(cancelAnimRaf)cancelAnimationFrame(cancelAnimRaf);
@@ -3589,17 +3613,16 @@ function confirmExecuteCancelOrder(){
   closeCancelConfirmModal();cart=[];isCartMinimized=false;isFirstOrderConfirmed=false;
   try{localStorage.removeItem(FIRST_ORDER_CONFIRMED_KEY)}catch(e){}
   saveCart();updateCartUI(false);toggleCart(false);
-  showToast("🗑️ ຍົກເລີກລາຍການສັ່ງຊື້ຮຽບຮ້ອຍແລ້ວ");
 }
 
 function openAdminModal(){const m=document.getElementById("adminModal");if(m)m.classList.add("open")}
 function closeAdminModal(){const m=document.getElementById("adminModal");if(m)m.classList.remove("open")}
-function openAdminFacebook(){closeAdminModal();showToast("📘 ກຳລັງເປີດເພສ Facebook Pmellow.apps...");window.open(FACEBOOK_PAGE_URL,"_blank","noopener,noreferrer")}
-function openAdminWhatsApp(){closeAdminModal();const msg="ສະບາຍດີແອັດມິນ Pmellow.apps 🎀🐱 ຕ້ອງການສອບຖາມຂໍ້ມູນແອັບ VIP ເດີ້ ✨";showToast("💚 ກຳລັງເປີດແຊັດ WhatsApp ແອັດມິນ...");window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer")}
+function openAdminFacebook(){closeAdminModal();window.open(FACEBOOK_PAGE_URL,"_blank","noopener,noreferrer")}
+function openAdminWhatsApp(){closeAdminModal();const msg=tUI("adminWaMsg");window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer")}
 
 function buildBillRowsHTML(note){
-  const rows=cart.map(i=>`<div class="bill-row"><div><strong>${i.name}</strong><div style="font-size:.82rem;color:var(--text-muted)">ແພັກເກັດ ${i.pkgLabel} • ${i.os} x ${i.qty}</div></div><strong>${formatKip(i.price*i.qty)}</strong></div>`).join("");
-  return rows+(note?`<div style="font-size:.84rem;color:var(--pink-dark);padding-top:4px">📝 ໝາຍເຫດ: ${note}</div>`:"");
+  const rows=cart.map(i=>`<div class="bill-row"><div><strong>${i.name}</strong><div style="font-size:.82rem;color:var(--text-muted)">${tUI("pkgLabel")} ${getPkgLabel(i.pkgLabel)} • ${i.os} x ${i.qty}</div></div><strong>${formatKip(i.price*i.qty)}</strong></div>`).join("");
+  return rows+(note?`<div style="font-size:.84rem;color:var(--pink-dark);padding-top:4px">${tUI("billNote")} ${note}</div>`:"");
 }
 function refreshOpenBillContent(){
   const noteInput=document.getElementById("customerNote");
@@ -3612,23 +3635,25 @@ function refreshOpenBillContent(){
 }
 
 function checkoutWhatsApp(){
-  if(cart.length===0){showToast("🛒 ກະລຸນາເລືອກແອັບກ່ອນສັ່ງຊື້ເດີ້");return}
+  if(cart.length===0){showToast(tUI("emptyCart").replace(/<[^>]+>/g," "));return}
   const missingIdx=cart.findIndex(item=>!item.os);
   if(missingIdx!==-1){
     const row=document.getElementById("cartItemRow_"+missingIdx);
     if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.remove("os-missing-highlight");void row.offsetWidth;row.classList.add("os-missing-highlight")}
-    showToast(`📱 ກະລຸນາເລືອກ iOS ຫຼື Android ໃຫ້ ${cart[missingIdx].name} ກ່ອນອອກບິນ ✨`);
+    showToast(tUI("osSelectWarn"));
     return;
   }
   const load=document.getElementById("loadingOverlay"),lTxt=document.getElementById("loadingText"),lSub=document.getElementById("loadingSubText"),bar=document.getElementById("waRedirectBar");
-  if(lTxt)lTxt.textContent="ກຳລັງສະຫຼຸບບິນ...";if(lSub)lSub.textContent="ກະລຸນາລໍຖ້າບຶດໜຶ່ງເດີ້ 🐱✨";if(bar)bar.style.display="none";
+  if(lTxt)lTxt.textContent=tUI("loadingBill");if(lSub)lSub.textContent=tUI("loadingBillSub");if(bar)bar.style.display="none";
   load.classList.add("open");
   setTimeout(()=>{load.classList.remove("open");openBill()},240);
 }
 function openBill(){
   const d=new Date(),code="PM"+String(d.getTime()).slice(-5);
-  document.getElementById("billCode").textContent="ລະຫັດ: #"+code;
-  document.getElementById("billDate").textContent=d.toLocaleDateString("lo-LA")+" "+d.toLocaleTimeString("lo-LA",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("billCode").textContent=tUI("billCode")+" #"+code;
+  const localeMap={lo:"lo-LA",th:"th-TH",en:"en-US",zh:"zh-CN"};
+  const loc=localeMap[currentLang]||"lo-LA";
+  document.getElementById("billDate").textContent=d.toLocaleDateString(loc)+" "+d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"});
   refreshOpenBillContent();
   document.getElementById("billOverlay").classList.add("open");
 }
@@ -3640,56 +3665,41 @@ function copyTextToClipboardSafe(text){
   }
   try{
     const ta=document.createElement("textarea");
-    ta.value=text;
-    ta.setAttribute("readonly","");
-    ta.style.position="fixed";
-    ta.style.left="-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
+    ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.left="-9999px";
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
   }catch(e){}
 }
 
 function submitOrderFinal(channel){
   const chosenChannel=(channel==="facebook")?"facebook":"whatsapp";
-  const code=document.getElementById("billCode").textContent.replace("ລະຫັດ: ",""),note=document.getElementById("customerNote").value.trim(),total=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  const lines=cart.map((i,n)=>`${n+1}. ${i.name} (${i.pkgLabel} | ${i.os}) x${i.qty} = ${formatKip(i.price*i.qty)}`).join("\n");
-  const msg=`🌸 ສະບາຍດີ Pmellow.apps 🎀🐱\n🧾 ໃບບິນສັ່ງຊື້: ${code}\n--------------------\n${lines}\n--------------------\n💰 ຍອດລວມ: ${formatKip(total)}${note?`\n📝 ໝາຍເຫດ: ${note}`:""}\n✨ ລໍຖ້າຮັບບັນຊີ VIP ເດີ້!`;
+  const codeRaw=document.getElementById("billCode").textContent;
+  const code=codeRaw.replace(/^.*?#/,"#");
+  const note=document.getElementById("customerNote").value.trim(),total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const lines=cart.map((i,n)=>`${n+1}. ${i.name} (${getPkgLabel(i.pkgLabel)} | ${i.os}) x${i.qty} = ${formatKip(i.price*i.qty)}`).join("\n");
+  const msg=`${tUI("orderMsgHeader")} ${code}\n--------------------\n${lines}\n--------------------\n${tUI("orderMsgTotal")} ${formatKip(total)}${note?`\n${tUI("billNote")} ${note}`:""}\n${tUI("orderMsgFooter")}`;
 
   closeBill();
   const load=document.getElementById("loadingOverlay"),lTxt=document.getElementById("loadingText"),lSub=document.getElementById("loadingSubText"),bar=document.getElementById("waRedirectBar");
 
   if(chosenChannel==="facebook"){
     copyTextToClipboardSafe(msg);
-    if(lTxt)lTxt.textContent="💙 ກຳລັງຄັດລອກບິນ & ເປີດແຊັດ Facebook...";
-    if(lSub)lSub.textContent="ຄັດລອກບິນແລ້ວ! ກົດວາງ (Paste) ໃນແຊັດເພສໄດ້ເລີຍ 😅✨";
+    if(lTxt)lTxt.textContent=tUI("fbOpenTitle");
+    if(lSub)lSub.textContent=tUI("fbOpenSub");
   }else{
-    if(lTxt)lTxt.textContent="💚 ກຳລັງເປີດ WhatsApp ແອັດມິນ...";
-    if(lSub)lSub.textContent="ສົ່ງບິນອັດຕະໂນມັດທັນທີ 🚀✨";
+    if(lTxt)lTxt.textContent=tUI("waOpenTitle");
+    if(lSub)lSub.textContent=tUI("waOpenSub");
   }
   if(bar){bar.style.display="block";const f=bar.querySelector(".wa-redirect-bar-fill");if(f){f.style.animation="none";void f.offsetWidth;f.style.animation=""}}
   load.classList.add("open");
 
   incrementTotalOrdersCount();
-
   cart=[];saveCart();updateCartUI(false);toggleCart(false);
 
   if(chosenChannel==="facebook"){
-    showToast(`🎉 ຄັດລອກບິນແລ້ວ! ກຳລັງພາໄປແຊັດ Facebook • +1 ສິດໃຫ້ດາວ ⭐`);
-    setTimeout(()=>{
-      load.classList.remove("open");
-      if(bar)bar.style.display="none";
-      window.open(FACEBOOK_PAGE_URL,"_blank","noopener,noreferrer");
-    },260);
+    setTimeout(()=>{load.classList.remove("open");if(bar)bar.style.display="none";window.open(FACEBOOK_PAGE_URL,"_blank","noopener,noreferrer");},260);
   }else{
     const waUrl=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    showToast(`🎉 ສັ່ງຊື້ສຳເລັດ! ຍອດສັ່ງລວມ ${totalOrdersCount} • ໄດ້ຮັບ +1 ສິດໃຫ້ດາວ ⭐`);
-    setTimeout(()=>{
-      load.classList.remove("open");
-      if(bar)bar.style.display="none";
-      window.location.href=waUrl;
-    },240);
+    setTimeout(()=>{load.classList.remove("open");if(bar)bar.style.display="none";window.location.href=waUrl;},240);
   }
 }
 
