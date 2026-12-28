@@ -2564,129 +2564,189 @@ function closePromo2x2(e){
 }
 
 /* =========================================================================
-   TOTAL ORDERS COUNTER & 5-STAR SHOP CREDIT RATING SYSTEM
+   TOTAL ORDERS COUNTER & 5-STAR SHOP CREDIT RATING SYSTEM (SINGLE BLOCK)
    ========================================================================= */
-let totalOrdersCount=0;
-try{
-  const savedOrders=parseInt(localStorage.getItem(ORDERS_COUNT_KEY)||"0",10);
-  if(Number.isFinite(savedOrders)&&savedOrders>=0)totalOrdersCount=savedOrders;
-}catch(e){}
+const BASE_ORDERS_COUNT = 211;
+const BASE_RATING_VOTERS = 77;
+const BASE_RATING_TOTAL_STARS = 362; // 54 คนให้ 5 ดาว + 23 คนให้ 4 ดาว ≈ 4.7 ดาว
 
-function saveTotalOrdersCount(){try{localStorage.setItem(ORDERS_COUNT_KEY,String(totalOrdersCount))}catch(e){}}
-function renderTotalOrdersUI(animate){
-  const el=document.getElementById("totalOrdersCount");
-  const pill=document.getElementById("floatingOrderStatsBtn");
-  if(el)el.textContent=totalOrdersCount;
-  if(pill&&animate){
+const ORDERS_STORAGE_KEY =
+  typeof ORDERS_COUNT_KEY !== "undefined" ? ORDERS_COUNT_KEY : "shop_total_orders_v1";
+const RATING_STORAGE_KEY =
+  typeof RATING_STATE_KEY !== "undefined" ? RATING_STATE_KEY : "shop_rating_state_v1";
+
+let totalOrdersCount = BASE_ORDERS_COUNT;
+try {
+  const savedOrders = parseInt(localStorage.getItem(ORDERS_STORAGE_KEY) || "0", 10);
+  if (Number.isFinite(savedOrders) && savedOrders >= BASE_ORDERS_COUNT) {
+    totalOrdersCount = savedOrders;
+  } else if (Number.isFinite(savedOrders) && savedOrders > 0) {
+    totalOrdersCount = BASE_ORDERS_COUNT + savedOrders;
+  }
+} catch (e) {}
+
+function saveTotalOrdersCount() {
+  try {
+    localStorage.setItem(ORDERS_STORAGE_KEY, String(totalOrdersCount));
+  } catch (e) {}
+}
+
+function renderTotalOrdersUI(animate) {
+  const el = document.getElementById("totalOrdersCount");
+  const pill = document.getElementById("floatingOrderStatsBtn");
+  if (el) el.textContent = totalOrdersCount;
+  if (pill && animate) {
     pill.classList.remove("is-counted");
     void pill.offsetWidth;
     pill.classList.add("is-counted");
   }
 }
-function incrementTotalOrdersCount(){
-  totalOrdersCount+=1;
+
+function incrementTotalOrdersCount() {
+  totalOrdersCount += 1;
   saveTotalOrdersCount();
   renderTotalOrdersUI(true);
-  grantStarRatingCredit();
-}
-function showTotalOrdersToast(e){
-  if(e){
-    const r=e.currentTarget.getBoundingClientRect();
-    if(gimmickEffectsEnabled)burstClickSparkles(r.left+r.width/2,r.top+r.height/2);
+  if (typeof grantStarRatingCredit === "function") {
+    grantStarRatingCredit();
   }
-  showToast(totalOrdersCount>0?`🧾 ຍອດສັ່ງຊື້ສຳເລັດສະສົມ: ${totalOrdersCount} ອໍເດີ້ 💖✨`:`🧾 ຍັງບໍ່ມີຍອດສັ່ງຊື້ • ກົດສັ່ງແອັບ VIP ເລີຍ 🐱🎀`);
 }
 
-let shopRatingState={totalStars:0,voters:0,credits:0,lastStars:0};
-try{
-  const savedRating=JSON.parse(localStorage.getItem(RATING_STATE_KEY)||"null");
-  if(savedRating&&typeof savedRating==="object"){
-    shopRatingState.totalStars=Math.max(0,Number(savedRating.totalStars)||0);
-    shopRatingState.voters=Math.max(0,Number(savedRating.voters)||0);
-    shopRatingState.credits=Math.max(0,Number(savedRating.credits)||0);
-    shopRatingState.lastStars=Math.max(0,Math.min(5,Number(savedRating.lastStars)||0));
+function showTotalOrdersToast(e) {
+  if (e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (typeof gimmickEffectsEnabled !== "undefined" && gimmickEffectsEnabled && typeof burstClickSparkles === "function") {
+      burstClickSparkles(r.left + r.width / 2, r.top + r.height / 2);
+    }
   }
-}catch(e){}
+  if (typeof showToast === "function") {
+    showToast(
+      totalOrdersCount > 0
+        ? `🧾 ຍອດສັ່ງຊື້ສຳເລັດສະສົມ: ${totalOrdersCount} ອໍເດີ້ 💖✨`
+        : `🧾 ຍັງບໍ່ມີຍອດສັ່ງຊື້ • ກົດສັ່ງແອັບ VIP ເລີຍ 🐱🎀`
+    );
+  }
+}
 
-function saveShopRatingState(){try{localStorage.setItem(RATING_STATE_KEY,JSON.stringify(shopRatingState))}catch(e){}}
-function grantStarRatingCredit(){
-  shopRatingState.credits=(Number(shopRatingState.credits)||0)+1;
-  saveShopRatingState();
-  renderShopRatingUI(false);
-}
-function previewRatingStars(count){
-  if(shopRatingState.credits<=0)return;
-  document.querySelectorAll(".rating-star-btn").forEach(btn=>{
-    const s=Number(btn.dataset.star);
-    btn.classList.toggle("is-preview",s<=count);
-  });
-}
-function clearPreviewRatingStars(){
-  document.querySelectorAll(".rating-star-btn").forEach(btn=>btn.classList.remove("is-preview"));
-}
-function renderShopRatingUI(triggerWave,chosenStars){
-  const avgEl=document.getElementById("ratingAvgDisplay");
-  const votersEl=document.getElementById("ratingVotersCount");
-  const creditPill=document.getElementById("ratingCreditPill");
-  const avg=shopRatingState.voters>0?(shopRatingState.totalStars/shopRatingState.voters):0;
-  if(avgEl)avgEl.textContent=avg.toFixed(1);
-  if(votersEl)votersEl.textContent=shopRatingState.voters;
+let shopRatingState = {
+  totalStars: BASE_RATING_TOTAL_STARS,
+  voters: BASE_RATING_VOTERS,
+  credits: 0,
+  lastStars: 5
+};
 
-  const litCount=chosenStars||(shopRatingState.voters>0?Math.round(avg):0);
-  const starBtns=document.querySelectorAll(".rating-star-btn");
-  starBtns.forEach((btn,idx)=>{
-    const starNum=Number(btn.dataset.star);
+try {
+  const savedRating = JSON.parse(localStorage.getItem(RATING_STORAGE_KEY) || "null");
+  if (savedRating && typeof savedRating === "object") {
+    const svTotal = Math.max(0, Number(savedRating.totalStars) || 0);
+    const svVoters = Math.max(0, Number(savedRating.voters) || 0);
+    if (svVoters >= BASE_RATING_VOTERS && svTotal >= BASE_RATING_TOTAL_STARS) {
+      shopRatingState.totalStars = svTotal;
+      shopRatingState.voters = svVoters;
+    } else if (svVoters > 0) {
+      shopRatingState.totalStars = BASE_RATING_TOTAL_STARS + svTotal;
+      shopRatingState.voters = BASE_RATING_VOTERS + svVoters;
+    }
+    shopRatingState.credits = Math.max(0, Number(savedRating.credits) || 0);
+    shopRatingState.lastStars = Math.max(0, Math.min(5, Number(savedRating.lastStars) || 5));
+  }
+} catch (e) {}
+
+function saveShopRatingState() {
+  try {
+    localStorage.setItem(RATING_STORAGE_KEY, JSON.stringify(shopRatingState));
+  } catch (e) {}
+}
+
+function renderShopRatingUI(triggerWave, chosenStars) {
+  const avgEl = document.getElementById("ratingAvgDisplay");
+  const votersEl = document.getElementById("ratingVotersCount");
+  const creditPill = document.getElementById("ratingCreditPill");
+  const avg = shopRatingState.voters > 0 ? (shopRatingState.totalStars / shopRatingState.voters) : 0;
+  if (avgEl) avgEl.textContent = avg.toFixed(1);
+  if (votersEl) votersEl.textContent = shopRatingState.voters;
+
+  const litCount = chosenStars || (shopRatingState.voters > 0 ? Math.round(avg) : 0);
+  const starBtns = document.querySelectorAll(".rating-star-btn");
+  starBtns.forEach((btn, idx) => {
+    const starNum = Number(btn.dataset.star);
     btn.classList.remove("is-preview");
-    if(!triggerWave){
-      btn.classList.toggle("is-lit",starNum<=litCount);
-    }else{
-      btn.classList.remove("is-lit","is-wave-pop");
-      if(starNum<=chosenStars){
-        setTimeout(()=>{
-          btn.classList.add("is-lit","is-wave-pop");
-          const ring=document.createElement("span");
-          ring.className="star-burst-ring";
+    if (!triggerWave) {
+      btn.classList.toggle("is-lit", starNum <= litCount);
+    } else {
+      btn.classList.remove("is-lit", "is-wave-pop");
+      if (starNum <= chosenStars) {
+        setTimeout(() => {
+          btn.classList.add("is-lit", "is-wave-pop");
+          const ring = document.createElement("span");
+          ring.className = "star-burst-ring";
           btn.appendChild(ring);
-          setTimeout(()=>ring.remove(),480);
-          const r=btn.getBoundingClientRect();
-          if(gimmickEffectsEnabled)burstClickSparkles(r.left+r.width/2,r.top+r.height/2);
-        },idx*85);
+          setTimeout(() => ring.remove(), 480);
+          const r = btn.getBoundingClientRect();
+          if (typeof gimmickEffectsEnabled !== "undefined" && gimmickEffectsEnabled && typeof burstClickSparkles === "function") {
+            burstClickSparkles(r.left + r.width / 2, r.top + r.height / 2);
+          }
+        }, idx * 85);
       }
     }
   });
 
-  if(creditPill){
-    if(shopRatingState.credits>0){
+  if (creditPill) {
+    if (shopRatingState.credits > 0) {
       creditPill.classList.add("has-credits");
-      creditPill.textContent=`✨ ທ່ານມີສິດກົດໃຫ້ດາວຄົງເຫຼືອ: ${shopRatingState.credits} ຄັ້ງ (ກົດເລືອກດາວໄດ້ເລີຍ!) ⭐`;
-    }else{
+      creditPill.textContent = `✨ ທ່ານມີສິດກົດໃຫ້ດາວຄົງເຫຼືອ: ${shopRatingState.credits} ຄັ້ງ (ກົດເລືອກດາວໄດ້ເລີຍ!) ⭐`;
+    } else {
       creditPill.classList.remove("has-credits");
-      creditPill.textContent=`🔒 ກົດສັ່ງຊື້ສິນຄ້າ 1 ຄັ້ງ ເພື່ອຮັບສິດກົດໃຫ້ດາວ 1 ຄັ້ງ ✨`;
+      creditPill.textContent = `🔒 ກົດສັ່ງຊື້ສິນຄ້າ 1 ຄັ້ງ ເພື່ອຮັບສິດກົດໃຫ້ດາວ 1 ຄັ້ງ ✨`;
     }
   }
 }
 
-function rateShopStar(stars,btnEl){
-  const s=Math.max(1,Math.min(5,Number(stars)||5));
-  if(shopRatingState.credits<=0){
-    const row=document.getElementById("floatingStarsRow");
-    if(row){
+function grantStarRatingCredit() {
+  shopRatingState.credits = (Number(shopRatingState.credits) || 0) + 1;
+  saveShopRatingState();
+  renderShopRatingUI(false);
+}
+
+function previewRatingStars(count) {
+  if (shopRatingState.credits <= 0) return;
+  document.querySelectorAll(".rating-star-btn").forEach((btn) => {
+    const s = Number(btn.dataset.star);
+    btn.classList.toggle("is-preview", s <= count);
+  });
+}
+
+function clearPreviewRatingStars() {
+  document.querySelectorAll(".rating-star-btn").forEach((btn) => btn.classList.remove("is-preview"));
+}
+
+function rateShopStar(stars) {
+  const s = Math.max(1, Math.min(5, Number(stars) || 5));
+  if (shopRatingState.credits <= 0) {
+    const row = document.getElementById("floatingStarsRow");
+    if (row) {
       row.classList.remove("no-credit-shake");
       void row.offsetWidth;
       row.classList.add("no-credit-shake");
     }
-    showToast("🔒 ກະລຸນາກົດສັ່ງຊື້ສິນຄ້າກ່ອນ 1 ຄັ້ງ ເພື່ອຮັບສິດໃຫ້ດາວເດີ້ 🐱💖");
+    if (typeof showToast === "function") {
+      showToast("🔒 ກະລຸນາກົດສັ່ງຊື້ສິນຄ້າກ່ອນ 1 ຄັ້ງ ເພື່ອຮັບສິດໃຫ້ດາວເດີ້ 🐱💖");
+    }
     return;
   }
-  shopRatingState.credits-=1;
-  shopRatingState.totalStars+=s;
-  shopRatingState.voters+=1;
-  shopRatingState.lastStars=s;
+  shopRatingState.credits -= 1;
+  shopRatingState.totalStars += s;
+  shopRatingState.voters += 1;
+  shopRatingState.lastStars = s;
   saveShopRatingState();
-  renderShopRatingUI(true,s);
-  const newAvg=(shopRatingState.totalStars/shopRatingState.voters).toFixed(1);
-  showToast(`⭐ ຂອບໃຈທີ່ໃຫ້ ${s} ດາວ! ຄະແນນສະເລ່ຍ ${newAvg}/5.0 (${shopRatingState.voters} ຄົນ) 💖`);
+  renderShopRatingUI(true, s);
+  const newAvg = (shopRatingState.totalStars / shopRatingState.voters).toFixed(1);
+  if (typeof showToast === "function") {
+    showToast(`⭐ ຂອບໃຈທີ່ໃຫ້ ${s} ດາວ! ຄະແນນສະເລ່ຍ ${newAvg}/5.0 (${shopRatingState.voters} ຄົນ) 💖`);
+  }
 }
+
+renderTotalOrdersUI(false);
+renderShopRatingUI(false);
 
 /* =========================================================================
    MINI 2x2 FLOATING PROMO WIDGET (6s Auto-Slide)
